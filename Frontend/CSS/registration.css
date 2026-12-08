@@ -18,10 +18,9 @@ select {
 }
 .registrationShell {
   display: grid;
-  grid-template-columns: minmax(
-      var(--sizeRegistrationBrandMin),
-      var(--ratioRegistrationBrand)
-    ) minmax(var(--space0), var(--ratioRegistrationForm));
+  grid-template-columns:
+    minmax(var(--sizeRegistrationBrandMin), var(--ratioRegistrationBrand))
+    minmax(var(--space0), var(--ratioRegistrationForm));
   min-block-size: var(--sizeViewport);
   max-inline-size: var(--sizePageMax);
   margin-inline: auto;
@@ -41,6 +40,7 @@ select {
     var(--sizeBrandPanelBottom);
   background: var(--gradientRoadSky);
 }
+
 .registrationBrandLockup {
   display: inline-flex;
   align-self: stretch;
@@ -184,19 +184,75 @@ select {
   flex-direction: column;
   gap: var(--space5);
 }
-.registrationForm[hidden], .registrationHeader[hidden], .registrationResult[hidden] { display: none; }
-.registrationReview { padding-block-start: var(--space2); }
-.registrationReview[hidden] { display: none; }
-.registrationReview h2 { margin: var(--space2) var(--space0); font-family: var(--fontFamilyDisplay); font-size: var(--fontSizeSection); font-weight: var(--fontWeightSemibold); letter-spacing: -0.04em; }
-.reviewIntro { margin: var(--space0) var(--space0) var(--space5); color: var(--colorInkMuted); font-size: var(--fontSizeSmall); }
-.reviewDetails { display: grid; grid-template-columns: repeat(2, minmax(var(--space0), 1fr)); gap: var(--space3); margin: var(--space0); padding: var(--space4); border: var(--borderThin) solid var(--colorLineSoft); border-radius: var(--radiusMedium); background: var(--colorSurfaceSoft); }
-.reviewDetails div { min-inline-size: var(--space0); }
-.reviewDetails dt { color: var(--colorInkMuted); font-size: var(--fontSizeTiny); }
-.reviewDetails dd { overflow-wrap: anywhere; margin: var(--space1) var(--space0) var(--space0); color: var(--colorInk); font-size: var(--fontSizeSmall); font-weight: var(--fontWeightSemibold); }
-.reviewActions { display: flex; gap: var(--space3); margin-block-start: var(--space5); }
-.reviewActions .registrationSubmit { flex: 1; }
-.reviewEdit { min-block-size: var(--sizeButton); padding-inline: var(--space5); border: var(--borderThin) solid var(--colorLine); border-radius: var(--radiusSmall); background: var(--colorPanel); color: var(--colorInk); font-size: var(--fontSizeSmall); font-weight: var(--fontWeightSemibold); cursor: pointer; }
-.reviewEdit:hover { background: var(--colorSurfaceSoft); }
+.registrationForm[hidden],
+.registrationHeader[hidden],
+.registrationResult[hidden] {
+  display: none;
+}
+.registrationReview {
+  padding-block-start: var(--space2);
+}
+.registrationReview[hidden] {
+  display: none;
+}
+.registrationReview h2 {
+  margin: var(--space2) var(--space0);
+  font-family: var(--fontFamilyDisplay);
+  font-size: var(--fontSizeSection);
+  font-weight: var(--fontWeightSemibold);
+  letter-spacing: -0.04em;
+}
+.reviewIntro {
+  margin: var(--space0) var(--space0) var(--space5);
+  color: var(--colorInkMuted);
+  font-size: var(--fontSizeSmall);
+}
+.reviewDetails {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(var(--space0), 1fr));
+  gap: var(--space3);
+  margin: var(--space0);
+  padding: var(--space4);
+  border: var(--borderThin) solid var(--colorLineSoft);
+  border-radius: var(--radiusMedium);
+  background: var(--colorSurfaceSoft);
+}
+.reviewDetails div {
+  min-inline-size: var(--space0);
+}
+.reviewDetails dt {
+  color: var(--colorInkMuted);
+  font-size: var(--fontSizeTiny);
+}
+.reviewDetails dd {
+  overflow-wrap: anywhere;
+  margin: var(--space1) var(--space0) var(--space0);
+  color: var(--colorInk);
+  font-size: var(--fontSizeSmall);
+  font-weight: var(--fontWeightSemibold);
+}
+.reviewActions {
+  display: flex;
+  gap: var(--space3);
+  margin-block-start: var(--space5);
+}
+.reviewActions .registrationSubmit {
+  flex: 1;
+}
+.reviewEdit {
+  min-block-size: var(--sizeButton);
+  padding-inline: var(--space5);
+  border: var(--borderThin) solid var(--colorLine);
+  border-radius: var(--radiusSmall);
+  background: var(--colorPanel);
+  color: var(--colorInk);
+  font-size: var(--fontSizeSmall);
+  font-weight: var(--fontWeightSemibold);
+  cursor: pointer;
+}
+.reviewEdit:hover {
+  background: var(--colorSurfaceSoft);
+}
 .formSection {
   display: grid;
   grid-template-columns: repeat(2, minmax(var(--space0), 1fr));
@@ -229,7 +285,11 @@ select {
 .registrationField .requiredMark {
   color: var(--colorDanger);
 }
-.registrationField .fieldLabel { display: inline-flex; align-items: center; gap: var(--space1); }
+.registrationField .fieldLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space1);
+}
 .registrationField .fieldHint {
   color: var(--colorInkMuted);
   font-size: var(--fontSizeMicro);
@@ -252,11 +312,37 @@ select {
   font-size: var(--fontSizeSmall);
   font-weight: var(--fontWeightRegular);
 }
-.registrationField select { appearance: none; padding-inline-end: var(--space12); }
-.selectControl { position: relative; display: block; inline-size: var(--sizeFull); }
-.selectArrow { position: absolute; inset-block: var(--borderThin); inset-inline-end: var(--borderThin); display: grid; inline-size: var(--space10); place-items: center; border-inline-start: var(--borderThin) solid var(--colorLineStrong); border-radius: var(--space0) var(--radiusSmall) var(--radiusSmall) var(--space0); background: var(--colorPanel); color: var(--colorInkMuted); pointer-events: none; }
-.selectArrow svg { inline-size: var(--space5); block-size: var(--space5); }
-.selectControl:focus-within .selectArrow { border-inline-start-color: var(--colorBrandDeep); color: var(--colorBrandDeep); }
+.registrationField select {
+  appearance: none;
+  padding-inline-end: var(--space12);
+}
+.selectControl {
+  position: relative;
+  display: block;
+  inline-size: var(--sizeFull);
+}
+.selectArrow {
+  position: absolute;
+  inset-block: var(--borderThin);
+  inset-inline-end: var(--borderThin);
+  display: grid;
+  inline-size: var(--space10);
+  place-items: center;
+  border-inline-start: var(--borderThin) solid var(--colorLineStrong);
+  border-radius: var(--space0) var(--radiusSmall) var(--radiusSmall)
+    var(--space0);
+  background: var(--colorPanel);
+  color: var(--colorInkMuted);
+  pointer-events: none;
+}
+.selectArrow svg {
+  inline-size: var(--space5);
+  block-size: var(--space5);
+}
+.selectControl:focus-within .selectArrow {
+  border-inline-start-color: var(--colorBrandDeep);
+  color: var(--colorBrandDeep);
+}
 .registrationField input::placeholder {
   color: var(--colorPlaceholder);
 }
