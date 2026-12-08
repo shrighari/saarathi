@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4fbff" />
+    <meta
+      name="description"
+      content="Saarathi — a connected workspace for driving schools, instructors, and learners."
+    />
+    <title>Sign in · Saarathi</title>
+    <link rel="stylesheet" href="../CSS/root.css" />
+    <link rel="stylesheet" href="../CSS/login.css" />
+  </head>
+  <body>
+    <!-- Main login shell: keep regular account entry here and reserve support access for its separate product. -->
+    <main class="loginShell">
+      <!-- Brand panel: update the copy and artwork here while keeping the shared Saarathi visual language. -->
+      <section class="brandPanel" aria-labelledby="brandTitle">
+        <div class="brandPanelGlow" aria-hidden="true"></div>
+        <div class="brandHeader">
+          <img
+            class="brandLogo"
+            src="../Assets/Images/saarathi-logo.png"
+            alt="Saarathi"
+          />
+          <span class="brandHeaderLabel">DRIVING SCHOOL PLATFORM</span>
+        </div>
+        <div class="brandStory">
+          <p class="eyebrow">ONE JOURNEY. EVERY MILESTONE.</p>
+          <h1 id="brandTitle">
+            A clearer road<br /><span>to confident driving.</span>
+          </h1>
+          <p class="brandDescription">
+            Bring school operations, instructor schedules, and learner progress
+            into one connected place.
+          </p>
+        </div>
+        <div class="roadGraphic" aria-hidden="true">
+          <div class="roadSurface"></div>
+          <span class="milestoneMarker markerOne">01</span>
+          <span class="milestoneMarker markerTwo">02</span>
+          <span class="milestoneMarker markerThree">03</span>
+          <span class="milestoneMarker markerFour">04</span>
+        </div>
+        <div class="brandFooter">
+          <span class="brandFooterMark">S</span>
+          <span>Every learner has a way forward.</span>
+        </div>
+      </section>
+      <!-- Admin portal sign-in: this page is reserved for driving-school administrators. -->
+      <section class="formPanel" aria-labelledby="formTitle">
+        <div class="formContent">
+          <div class="mobileBrand">
+            <img src="../Assets/Images/saarathi-logo.png" alt="Saarathi" />
+          </div>
+          <p class="formEyebrow">ADMIN PORTAL</p>
+          <h2 id="formTitle">Welcome back</h2>
+          <p class="formIntro">
+            Manage your driving school with Saarathi.
+          </p>
+          <!-- Login form: wire these fields to the approved authentication API when the backend is ready. -->
+          <form class="loginForm" id="loginForm" method="post" action="./index.html" novalidate>
+            <div class="identityHeading">
+              <label class="fieldLabel" id="identityLabel" for="identityInput"
+                >Mobile number</label
+              >
+              <div
+                class="identitySwitch"
+                role="group"
+                aria-label="Sign-in identifier type"
+              >
+                <button
+                  class="identityOption isActive"
+                  id="mobileOption"
+                  type="button"
+                  aria-pressed="true"
+                >
+                  Mobile
+                </button>
+                <button
+                  class="identityOption"
+                  id="icOption"
+                  type="button"
+                  aria-pressed="false"
+                >
+                  IC number
+                </button>
+              </div>
+            </div>
+            <div class="inputWrap">
+              <span class="inputIcon" aria-hidden="true"
+                ><svg viewBox="0 0 24 24">
+                  <path
+                    d="M7 3.5h10A1.5 1.5 0 0 1 18.5 5v14a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5ZM10 17.5h4"
+                  /></svg
+              ></span>
+              <input
+                id="identityInput"
+                name="loginId"
+                type="text"
+                autocomplete="username"
+                placeholder="Enter your mobile number"
+                aria-describedby="identityHint"
+                required
+              />
+            </div>
+            <p class="fieldHint" id="identityHint">
+              Use the mobile number registered with your institution.
+            </p>
+            <div class="passwordHeading">
+              <label class="fieldLabel" for="passwordInput">Password</label>
+              <button class="textButton" id="forgotPassword" type="button">
+                Forgot password?
+              </button>
+            </div>
+            <div class="inputWrap">
+              <span class="inputIcon" aria-hidden="true"
+                ><svg viewBox="0 0 24 24">
+                  <rect x="4.5" y="10" width="15" height="10" rx="2" />
+                  <path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v2" /></svg
+              ></span>
+              <input
+                id="passwordInput"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                placeholder="Enter your password"
+                required
+              />
+              <button
+                class="visibilityButton"
+                id="togglePassword"
+                type="button"
+                aria-label="Show password"
+                aria-pressed="false"
+              >
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"
+                  />
+                  <circle cx="12" cy="12" r="2.5" />
+                </svg>
+              </button>
+            </div>
+            <div class="formOptions">
+              <label class="rememberOption"
+                ><input type="checkbox" id="rememberMe" /><span
+                  class="customCheck"
+                  aria-hidden="true"
+                ></span
+                ><span>Keep me signed in</span></label
+              >
+            </div>
+            <button class="submitButton" type="submit">
+              <span>Sign in</span>
+            </button>
+            <p
+              class="formFeedback"
+              id="formFeedback"
+              role="status"
+              aria-live="polite"
+            ></p>
+          </form>
+          <div class="registrationPrompt">
+            <span>New to Saarathi?</span>
+            <a
+              class="registrationButton"
+              id="registrationButton"
+              href="./registration.html"
+            >
+              Register your driving school
+            </a>
+          </div>
+        </div>
+        <footer class="formFooter">
+          <span>© <span id="currentYear"></span> Saarathi</span
+          ><span class="footerDivider"></span
+          ><span>Driving progress, together.</span>
+        </footer>
+      </section>
+    </main>
+    <script src="../JavaScript/login.js" defer></script>
+  </body>
+</html>
+
+
+

@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4fbff" />
+    <meta
+      name="description"
+      content="Register a driving school with Saarathi."
+    />
+    <title>Register your driving school · Saarathi</title>
+    <link rel="stylesheet" href="../CSS/root.css" />
+    <link rel="stylesheet" href="../CSS/registration.css" />
+  </head>
+  <body>
+    <!-- School registration: collect institution and owner details before backend verification is available. -->
+    <main class="registrationShell">
+      <aside class="registrationBrand">
+        <a
+          class="registrationBrandLockup"
+          href="./index.html"
+          aria-label="Saarathi sign in"
+        >
+          <img src="../Assets/Images/secondLogo.png" alt="Saarathi" />
+        </a>
+        <div class="registrationBrandCopy">
+          <p class="registrationEyebrow">A BETTER ROAD FOR EVERY SCHOOL</p>
+          <h1>Bring your school<br />into one <span>clear view.</span></h1>
+          <p>
+            Manage learners, instructors, classes, and exam journeys from one
+            connected workspace.
+          </p>
+        </div>
+        <div class="registrationSteps" aria-label="Registration steps">
+          <span class="registrationStep isCurrent" id="registrationStepOne"
+            ><i>1</i><span>School details</span></span
+          >
+          <span class="stepLine"></span>
+          <span class="registrationStep" id="registrationStepTwo"
+            ><i>2</i><span>Review</span></span
+          >
+          <span class="stepLine"></span>
+          <span class="registrationStep" id="registrationStepThree"
+            ><i>3</i><span>Approval</span></span
+          >
+        </div>
+        <p class="registrationBrandFooter">
+          Built for driving schools in India and Sri Lanka.
+        </p>
+      </aside>
+      <section class="registrationPanel" aria-labelledby="registrationTitle">
+        <div class="registrationContent">
+          <a class="backToLogin" href="./index.html"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m15 18-6-6 6-6M9 12h12" /></svg
+            >Back to sign in</a
+          >
+          <div class="registrationHeader">
+            <p class="registrationFormEyebrow">SCHOOL ONBOARDING</p>
+            <h2 id="registrationTitle">Set up your school</h2>
+            <p>
+              Tell us a little about your institution and its primary
+              administrator.
+            </p>
+          </div>
+          <!-- BACKEND HANDOFF: POST institution, administrator, and consent fields to /api/institutions/register; map address-level1 to institution.region, validate uniqueness, hash the password, create institutionId and membership, and return pending_review without echoing secrets. -->
+          <form
+            class="registrationForm"
+            id="registrationForm"
+            method="post"
+            action="./registration.html"
+            novalidate
+          >
+            <fieldset class="formSection">
+              <legend>Driving school details</legend>
+              <label class="registrationField fieldWide" for="institutionName"
+                ><span class="fieldLabel">Registered school name <span class="requiredMark" aria-hidden="true">*</span></span
+                ><input
+                  id="institutionName"
+                  name="institutionName"
+                  autocomplete="organization"
+                  placeholder="e.g. Jaffna Road Academy"
+                  required
+              /></label>
+              <label class="registrationField fieldWide" for="displayName"
+                ><span class="fieldLabel">Display name <span class="requiredMark" aria-hidden="true">*</span></span
+                ><input
+                  id="displayName"
+                  name="displayName"
+                  placeholder="Name students will see in Saarathi"
+                  required
+              /></label>
+              <label class="registrationField" for="institutionCountry"
+                ><span class="fieldLabel">Country <span class="requiredMark" aria-hidden="true">*</span></span
+                ><span class="selectControl"><select id="institutionCountry" name="country" autocomplete="section-institution country-name" required>
+                  <option value="" disabled selected>Select country</option>
+                  <option value="Sri Lanka">Sri Lanka</option>
+                  <option value="India">India</option>
+                </select><span class="selectArrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5" /></svg></span></span></label
+              >
+              <label class="registrationField" for="institutionRegion"
+                ><span class="fieldLabel"><span id="regionLabel">Province / State</span> <span class="requiredMark" aria-hidden="true">*</span></span
+                ><input
+                  id="institutionRegion"
+                  name="address-level1"
+                  autocomplete="section-institution address-level1"
+                  placeholder="e.g. Northern Province"
+                  required
+              /></label>
+              <label class="registrationField fieldWide" for="institutionCity"
+                ><span class="fieldLabel">Town or city <span class="requiredMark" aria-hidden="true">*</span></span
+                ><input
+                  id="institutionCity"
+                  name="city"
+                  autocomplete="section-institution address-level2"
+                  placeholder="e.g. Jaffna"
+                  required
+              /></label>
+            </fieldset>
+            <fieldset class="formSection adminSection">
+              <legend>Primary administrator</legend>
+              <label class="registrationField fieldWide" for="adminFullName"
+                ><span class="fieldLabel">Full name <span class="requiredMark" aria-hidden="true">*</span></span
+                ><input
+                  id="adminFullName"
+                  name="adminFullName"
+                  autocomplete="name"
+                  placeholder="Administrator’s full name"
+                  required
+              /></label>
+              <label class="registrationField" for="adminEmail"
+                ><span class="fieldLabel">Work email <span class="requiredMark" aria-hidden="true">*</span></span
+                ><input
+                  id="adminEmail"
+                  name="adminEmail"
+                  type="email"
+                  autocomplete="email"
+                  placeholder="name@drivingschool.com"
+                  required
+              /></label>
+              <label class="registrationField" for="adminMobile"
+                ><span class="fieldLabel">Mobile number <span class="requiredMark" aria-hidden="true">*</span></span
+                ><input
+                  id="adminMobile"
+                  name="adminMobile"
+                  type="tel"
+                  autocomplete="tel"
+                  placeholder="Include country code"
+                  required
+              /></label>
+              <label class="registrationField" for="adminPassword"
+                ><span class="fieldLabel">Create password <span class="requiredMark" aria-hidden="true">*</span></span
+                ><input
+                  id="adminPassword"
+                  name="adminPassword"
+                  type="password"
+                  autocomplete="new-password"
+                  minlength="8"
+                  placeholder="At least 8 characters"
+                  required
+              /></label>
+              <label class="registrationField" for="confirmPassword"
+                ><span class="fieldLabel">Confirm password <span class="requiredMark" aria-hidden="true">*</span></span
+                ><input
+                  id="confirmPassword"
+                  name="confirmPassword"
+                  type="password"
+                  autocomplete="new-password"
+                  minlength="8"
+                  placeholder="Enter it again"
+                  required
+              /></label>
+            </fieldset>
+            <label class="registrationConsent" for="termsAccepted"
+              ><input
+                id="termsAccepted"
+                name="termsAccepted"
+                type="checkbox"
+                required
+              /><span
+                >I confirm I’m authorized to register this driving school on
+                behalf of the institution.</span
+              ></label
+            >
+            <p
+              class="registrationFeedback"
+              id="registrationFeedback"
+              role="status"
+              aria-live="polite"
+            ></p>
+            <button class="registrationSubmit" type="submit">
+              Continue to review
+            </button>
+            <p class="registrationSecurityNote">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="4" y="10" width="16" height="11" rx="2" />
+                <path d="M8 10V7a4 4 0 1 1 8 0v3" /></svg
+              >Your school ID will be assigned after review.
+            </p>
+          </form>
+          <section
+            class="registrationReview"
+            id="registrationReview"
+            aria-labelledby="reviewTitle"
+            hidden
+          >
+            <p class="registrationFormEyebrow">STEP 2 OF 3 · REVIEW</p>
+            <h2 id="reviewTitle" tabindex="-1">Check your details</h2>
+            <p class="reviewIntro">
+              Confirm the school and administrator information before
+              continuing.
+            </p>
+            <dl class="reviewDetails">
+              <div>
+                <dt>Registered school</dt>
+                <dd id="reviewInstitutionName"></dd>
+              </div>
+              <div>
+                <dt>Display name</dt>
+                <dd id="reviewDisplayName"></dd>
+              </div>
+              <div>
+                <dt>Country</dt>
+                <dd id="reviewCountry"></dd>
+              </div>
+              <div>
+                <dt>Province / State</dt>
+                <dd id="reviewRegion"></dd>
+              </div>
+              <div>
+                <dt>Town / city</dt>
+                <dd id="reviewCity"></dd>
+              </div>
+              <div>
+                <dt>Primary administrator</dt>
+                <dd id="reviewAdminName"></dd>
+              </div>
+              <div>
+                <dt>Work email</dt>
+                <dd id="reviewAdminEmail"></dd>
+              </div>
+              <div>
+                <dt>Mobile number</dt>
+                <dd id="reviewAdminMobile"></dd>
+              </div>
+            </dl>
+            <div class="reviewActions">
+              <button class="reviewEdit" id="editRegistration" type="button">
+                Edit details</button
+              ><button
+                class="registrationSubmit"
+                id="submitRegistrationRequest"
+                type="button"
+              >
+                Submit registration request
+              </button>
+            </div>
+          </section>
+          <section
+            class="registrationResult"
+            id="registrationResult"
+            aria-labelledby="resultTitle"
+            hidden
+          >
+            <span class="resultMark"
+              ><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m5 12 4 4L19 6" /></svg
+            ></span>
+            <p class="registrationFormEyebrow">REQUEST PREPARED</p>
+            <h2 id="resultTitle" tabindex="-1">
+              Registration request prepared
+            </h2>
+            <p id="resultSummary">
+              The live service will review and confirm your registration.
+            </p>
+            <div class="resultNotice">
+              <strong>Preview only</strong
+              ><span
+                >Nothing has been sent or saved. The backend team should connect
+                this step to the institution registration API and review
+                workflow.</span
+              >
+            </div>
+            <a class="resultBackLink" href="./index.html">Return to sign in</a>
+          </section>
+        </div>
+        <footer class="registrationFooter">
+          <span>© <span id="registrationYear"></span> Saarathi</span
+          ><span class="footerDivider"></span
+          ><span>Driving progress, together.</span>
+        </footer>
+      </section>
+    </main>
+    <script src="../JavaScript/registration.js" defer></script>
+  </body>
+</html>

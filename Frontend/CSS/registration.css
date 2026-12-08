@@ -1,0 +1,440 @@
+/* School onboarding page: mirror the Saarathi login visual language and shared token system. */
+html,
+body {
+  min-block-size: 100%;
+  margin: var(--space0);
+}
+body {
+  background: var(--colorCanvas);
+  color: var(--colorInk);
+  font-family: var(--fontFamilyBody);
+  font-size: var(--fontSizeBase);
+  line-height: var(--lineHeightBody);
+}
+button,
+input,
+select {
+  font: inherit;
+}
+.registrationShell {
+  display: grid;
+  grid-template-columns: minmax(
+      var(--sizeRegistrationBrandMin),
+      var(--ratioRegistrationBrand)
+    ) minmax(var(--space0), var(--ratioRegistrationForm));
+  min-block-size: var(--sizeViewport);
+  max-inline-size: var(--sizePageMax);
+  margin-inline: auto;
+  background: var(--colorPanel);
+  box-shadow: var(--shadowCard);
+}
+/* Brand panel: give school onboarding a calm, recognizable Saarathi frame. */
+.registrationBrand {
+  position: sticky;
+  inset-block-start: var(--space0);
+  display: flex;
+  box-sizing: border-box;
+  min-block-size: var(--sizeViewport);
+  flex-direction: column;
+  overflow: hidden;
+  padding: var(--sizeBrandPanelTop) var(--sizePanelInset)
+    var(--sizeBrandPanelBottom);
+  background: var(--gradientRoadSky);
+}
+.registrationBrandLockup {
+  display: inline-flex;
+  align-self: stretch;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space3);
+  color: var(--colorInk);
+  text-decoration: none;
+}
+.registrationBrandLockup img {
+  inline-size: var(--sizeLogo);
+  block-size: var(--sizeLogo);
+  border-radius: var(--radiusSmall);
+  object-fit: contain;
+}
+.registrationBrandCopy {
+  max-inline-size: var(--sizeContentMax);
+  margin-block-start: var(--sizeHeroTopSpace);
+}
+.registrationEyebrow,
+.registrationFormEyebrow {
+  margin: var(--space0);
+  color: var(--colorBrandDeep);
+  font-size: var(--fontSizeTiny);
+  font-weight: var(--fontWeightBold);
+  letter-spacing: 0.16em;
+}
+.registrationBrandCopy h1 {
+  margin: var(--space5) var(--space0) var(--space4);
+  font-family: var(--fontFamilyDisplay);
+  font-size: var(--fontSizeTitle);
+  font-weight: var(--fontWeightSemibold);
+  letter-spacing: -0.055em;
+  line-height: var(--lineHeightTight);
+}
+.registrationBrandCopy h1 span {
+  color: var(--colorBrandDeep);
+}
+.registrationBrandCopy > p:last-child {
+  max-inline-size: var(--sizeBrandDescription);
+  margin: var(--space0);
+  color: var(--colorInkMuted);
+  font-size: var(--fontSizeLarge);
+  line-height: 1.7;
+}
+.registrationSteps {
+  display: flex;
+  align-items: center;
+  gap: var(--space3);
+  margin-block-start: auto;
+  padding-block-end: var(--space8);
+}
+.registrationStep {
+  display: flex;
+  align-items: center;
+  gap: var(--space2);
+  color: var(--colorInkMuted);
+  font-size: var(--fontSizeTiny);
+  white-space: nowrap;
+}
+.registrationStep i {
+  display: grid;
+  inline-size: var(--space6);
+  block-size: var(--space6);
+  place-items: center;
+  border: var(--borderThin) solid var(--colorLineStrong);
+  border-radius: var(--radiusPill);
+  background: var(--colorPanel);
+  color: var(--colorInkMuted);
+  font-size: var(--fontSizeMicro);
+  font-style: normal;
+  font-weight: var(--fontWeightBold);
+}
+.registrationStep.isCurrent {
+  color: var(--colorInk);
+  font-weight: var(--fontWeightSemibold);
+}
+.registrationStep.isCurrent i {
+  border-color: var(--colorBrand);
+  background: var(--colorBrand);
+  color: var(--colorInk);
+}
+.stepLine {
+  inline-size: var(--space6);
+  block-size: var(--borderThin);
+  background: var(--colorLineStrong);
+}
+.registrationBrandFooter {
+  margin: var(--space0);
+  color: var(--colorInkMuted);
+  font-size: var(--fontSizeTiny);
+}
+/* Registration form: keep required school and primary administrator details grouped and easy to scan. */
+.registrationPanel {
+  display: flex;
+  min-inline-size: var(--space0);
+  flex-direction: column;
+  padding: var(--space6) var(--sizeRegistrationInset);
+  background: var(--colorPanel);
+}
+.registrationContent {
+  inline-size: min(var(--sizeFull), var(--sizeRegistrationForm));
+  margin: var(--space0) auto;
+  padding-block: var(--space4) var(--space8);
+}
+.backToLogin {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space2);
+  color: var(--colorInkMuted);
+  font-size: var(--fontSizeSmall);
+  text-decoration: none;
+}
+.backToLogin:hover {
+  color: var(--colorBlue);
+}
+.backToLogin svg {
+  inline-size: var(--space5);
+  block-size: var(--space5);
+}
+.registrationHeader {
+  margin-block: var(--space8) var(--space6);
+}
+.registrationHeader h2,
+.registrationResult h2 {
+  margin: var(--space2) var(--space0);
+  font-family: var(--fontFamilyDisplay);
+  font-size: var(--fontSizeSection);
+  font-weight: var(--fontWeightSemibold);
+  letter-spacing: -0.04em;
+  line-height: var(--lineHeightTight);
+}
+.registrationHeader > p:last-child,
+.registrationResult > p:not(.registrationFormEyebrow) {
+  margin: var(--space0);
+  color: var(--colorInkMuted);
+  font-size: var(--fontSizeSmall);
+}
+.registrationForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space5);
+}
+.registrationForm[hidden], .registrationHeader[hidden], .registrationResult[hidden] { display: none; }
+.registrationReview { padding-block-start: var(--space2); }
+.registrationReview[hidden] { display: none; }
+.registrationReview h2 { margin: var(--space2) var(--space0); font-family: var(--fontFamilyDisplay); font-size: var(--fontSizeSection); font-weight: var(--fontWeightSemibold); letter-spacing: -0.04em; }
+.reviewIntro { margin: var(--space0) var(--space0) var(--space5); color: var(--colorInkMuted); font-size: var(--fontSizeSmall); }
+.reviewDetails { display: grid; grid-template-columns: repeat(2, minmax(var(--space0), 1fr)); gap: var(--space3); margin: var(--space0); padding: var(--space4); border: var(--borderThin) solid var(--colorLineSoft); border-radius: var(--radiusMedium); background: var(--colorSurfaceSoft); }
+.reviewDetails div { min-inline-size: var(--space0); }
+.reviewDetails dt { color: var(--colorInkMuted); font-size: var(--fontSizeTiny); }
+.reviewDetails dd { overflow-wrap: anywhere; margin: var(--space1) var(--space0) var(--space0); color: var(--colorInk); font-size: var(--fontSizeSmall); font-weight: var(--fontWeightSemibold); }
+.reviewActions { display: flex; gap: var(--space3); margin-block-start: var(--space5); }
+.reviewActions .registrationSubmit { flex: 1; }
+.reviewEdit { min-block-size: var(--sizeButton); padding-inline: var(--space5); border: var(--borderThin) solid var(--colorLine); border-radius: var(--radiusSmall); background: var(--colorPanel); color: var(--colorInk); font-size: var(--fontSizeSmall); font-weight: var(--fontWeightSemibold); cursor: pointer; }
+.reviewEdit:hover { background: var(--colorSurfaceSoft); }
+.formSection {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(var(--space0), 1fr));
+  gap: var(--space4);
+  margin: var(--space0);
+  padding: var(--space0);
+  border: 0;
+}
+.formSection legend {
+  grid-column: 1 / -1;
+  inline-size: var(--sizeFull);
+  margin-block-end: var(--space1);
+  padding-block-end: var(--space2);
+  border-block-end: var(--borderThin) solid var(--colorLineSoft);
+  font-size: var(--fontSizeSmall);
+  font-weight: var(--fontWeightSemibold);
+}
+.adminSection legend {
+  margin-block-start: var(--space2);
+}
+.registrationField {
+  display: flex;
+  min-inline-size: var(--space0);
+  flex-direction: column;
+  gap: var(--space2);
+  color: var(--colorInk);
+  font-size: var(--fontSizeTiny);
+  font-weight: var(--fontWeightSemibold);
+}
+.registrationField .requiredMark {
+  color: var(--colorDanger);
+}
+.registrationField .fieldLabel { display: inline-flex; align-items: center; gap: var(--space1); }
+.registrationField .fieldHint {
+  color: var(--colorInkMuted);
+  font-size: var(--fontSizeMicro);
+  font-weight: var(--fontWeightRegular);
+}
+.fieldWide {
+  grid-column: 1 / -1;
+}
+.registrationField input,
+.registrationField select {
+  box-sizing: border-box;
+  inline-size: var(--sizeFull);
+  min-block-size: var(--sizeInput);
+  padding: var(--space3) var(--space4);
+  border: var(--borderThin) solid var(--colorLineStrong);
+  border-radius: var(--radiusSmall);
+  outline: 0;
+  background: var(--colorPanel);
+  color: var(--colorInk);
+  font-size: var(--fontSizeSmall);
+  font-weight: var(--fontWeightRegular);
+}
+.registrationField select { appearance: none; padding-inline-end: var(--space12); }
+.selectControl { position: relative; display: block; inline-size: var(--sizeFull); }
+.selectArrow { position: absolute; inset-block: var(--borderThin); inset-inline-end: var(--borderThin); display: grid; inline-size: var(--space10); place-items: center; border-inline-start: var(--borderThin) solid var(--colorLineStrong); border-radius: var(--space0) var(--radiusSmall) var(--radiusSmall) var(--space0); background: var(--colorPanel); color: var(--colorInkMuted); pointer-events: none; }
+.selectArrow svg { inline-size: var(--space5); block-size: var(--space5); }
+.selectControl:focus-within .selectArrow { border-inline-start-color: var(--colorBrandDeep); color: var(--colorBrandDeep); }
+.registrationField input::placeholder {
+  color: var(--colorPlaceholder);
+}
+.registrationField input:focus,
+.registrationField select:focus {
+  border-color: var(--colorBrandDeep);
+  box-shadow: 0 0 0 var(--borderMedium) var(--colorBrandWash);
+}
+.registrationField input.isInvalid,
+.registrationField select.isInvalid {
+  border-color: var(--colorDanger);
+}
+.registrationConsent {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space3);
+  color: var(--colorInkMuted);
+  font-size: var(--fontSizeTiny);
+}
+.registrationConsent input {
+  inline-size: var(--space4);
+  block-size: var(--space4);
+  flex: 0 0 auto;
+  accent-color: var(--colorBrandDeep);
+}
+.registrationFeedback {
+  min-block-size: var(--space4);
+  margin: calc(-1 * var(--space3)) var(--space0) var(--space0);
+  color: var(--colorDanger);
+  font-size: var(--fontSizeTiny);
+}
+.registrationSubmit {
+  display: flex;
+  min-block-size: var(--sizeButton);
+  align-items: center;
+  justify-content: center;
+  gap: var(--space3);
+  border: 0;
+  border-radius: var(--radiusSmall);
+  background: var(--colorBrand);
+  color: var(--colorInk);
+  font-weight: var(--fontWeightSemibold);
+  box-shadow: var(--shadowBrand);
+  cursor: pointer;
+}
+.registrationSubmit:hover {
+  background: var(--colorBrandDeep);
+}
+.registrationSecurityNote {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space2);
+  margin: var(--space0);
+  color: var(--colorInkMuted);
+  font-size: var(--fontSizeTiny);
+}
+.registrationSecurityNote svg {
+  inline-size: var(--space4);
+  block-size: var(--space4);
+  color: var(--colorSuccess);
+}
+.registrationFooter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space3);
+  margin-block-start: auto;
+  padding-block: var(--space4);
+  color: var(--colorInkMuted);
+  font-size: var(--fontSizeTiny);
+}
+.footerDivider {
+  inline-size: var(--borderThin);
+  block-size: var(--space3);
+  background: var(--colorLineStrong);
+}
+/* Completion state: explain the handoff and provide a clear return to the sign-in screen. */
+.registrationResult {
+  max-inline-size: var(--sizeRegistrationForm);
+  margin-block-start: var(--space16);
+  padding: var(--space8);
+  border: var(--borderThin) solid var(--colorLineSoft);
+  border-radius: var(--radiusCard);
+  background: var(--colorPanel);
+  box-shadow: var(--shadowSurface);
+  text-align: center;
+}
+.resultMark {
+  display: grid;
+  inline-size: var(--sizeRegistrationMark);
+  block-size: var(--sizeRegistrationMark);
+  margin: var(--space0) auto var(--space5);
+  place-items: center;
+  border-radius: var(--radiusPill);
+  background: var(--colorSuccessWash);
+  color: var(--colorSuccess);
+}
+.resultMark svg {
+  inline-size: var(--space8);
+  block-size: var(--space8);
+}
+.registrationResult .registrationFormEyebrow {
+  color: var(--colorSuccess);
+}
+.resultNotice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space1);
+  margin-block: var(--space6);
+  padding: var(--space4);
+  border-radius: var(--radiusSmall);
+  background: var(--colorSurfaceWarm);
+  color: var(--colorInkMuted);
+  font-size: var(--fontSizeTiny);
+  text-align: start;
+}
+.resultNotice strong {
+  color: var(--colorWarning);
+}
+.resultBackLink {
+  display: inline-flex;
+  min-block-size: var(--space10);
+  align-items: center;
+  justify-content: center;
+  padding-inline: var(--space5);
+  border-radius: var(--radiusSmall);
+  background: var(--colorBrand);
+  color: var(--colorInk);
+  font-size: var(--fontSizeSmall);
+  font-weight: var(--fontWeightSemibold);
+  text-decoration: none;
+}
+:focus-visible {
+  outline: var(--borderMedium) solid var(--colorBrandDeep);
+  outline-offset: var(--space1);
+}
+@media (max-width: 58rem) {
+  .registrationShell {
+    grid-template-columns: 1fr;
+  }
+  .registrationBrand {
+    position: relative;
+    min-block-size: auto;
+    padding: var(--space4) var(--sizeRegistrationInset);
+  }
+  .registrationBrandCopy,
+  .registrationSteps,
+  .registrationBrandFooter {
+    display: none;
+  }
+  .registrationBrandLockup img {
+    inline-size: var(--space10);
+    block-size: var(--space10);
+  }
+  .registrationPanel {
+    padding-block-start: var(--space4);
+  }
+}
+@media (max-width: 38rem) {
+  .registrationPanel {
+    padding-inline: var(--space4);
+  }
+  .registrationHeader {
+    margin-block: var(--space6) var(--space5);
+  }
+  .formSection {
+    grid-template-columns: 1fr;
+    gap: var(--space3);
+  }
+  .fieldWide {
+    grid-column: auto;
+  }
+  .registrationResult {
+    margin-block-start: var(--space8);
+    padding: var(--space5);
+  }
+  .registrationFooter {
+    flex-wrap: wrap;
+  }
+}

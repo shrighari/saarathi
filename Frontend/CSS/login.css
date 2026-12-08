@@ -1,0 +1,620 @@
+/* Login canvas and two-panel layout: use root.css tokens so later portals share the same frame. */
+html,
+body {
+  min-block-size: 100%;
+  margin: var(--space0);
+}
+body {
+  background: var(--colorCanvas);
+  color: var(--colorInk);
+  font-family: var(--fontFamilyBody);
+  font-size: var(--fontSizeBase);
+  line-height: var(--lineHeightBody);
+}
+button,
+input {
+  font: inherit;
+}
+button {
+  color: inherit;
+}
+.loginShell {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(var(--sizeInputWide), 0.98fr);
+  min-block-size: var(--sizeViewport);
+  max-inline-size: var(--sizePageMax);
+  margin-inline: auto;
+  background: var(--colorPanel);
+  box-shadow: var(--shadowCard);
+}
+/* Brand panel: the route motif uses layered strokes as a quiet visual signature, not an interactive map. */
+.brandPanel {
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  min-block-size: var(--sizeViewport);
+  flex-direction: column;
+  overflow: hidden;
+  padding: var(--sizeBrandPanelTop) var(--sizePanelInset)
+    var(--sizeBrandPanelBottom);
+  background: var(--gradientRoadSky);
+  color: var(--colorInk);
+  isolation: isolate;
+}
+.brandPanelGlow {
+  position: absolute;
+  z-index: -1;
+  inset: 38% -18% -42% 18%;
+  border: var(--borderThin) solid var(--colorWhite06);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 var(--space8) var(--colorWhite025),
+    0 0 0 var(--space16) var(--colorWhite018);
+}
+.brandPanelGlow {
+  display: none;
+}
+.brandHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space3);
+}
+.brandLogo {
+  display: block;
+  inline-size: var(--sizeHeroLogo);
+  block-size: var(--sizeHeroLogo);
+  border-radius: var(--radiusSmall);
+  object-fit: contain;
+  background: var(--colorWhite);
+}
+.brandHeaderLabel {
+  color: var(--colorInkMuted);
+  font-size: var(--fontSizeTiny);
+  font-weight: var(--fontWeightSemibold);
+  letter-spacing: 0.16em;
+}
+.brandStory {
+  z-index: 1;
+  inline-size: min(var(--sizeFull), var(--sizeBrandStoryWidth));
+  margin: var(--sizeBrandStoryTop) auto var(--space0);
+  text-align: center;
+}
+.eyebrow,
+.formEyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space2);
+  margin: var(--space0);
+  color: var(--colorBrand);
+  font-size: var(--fontSizeTiny);
+  font-weight: var(--fontWeightBold);
+  letter-spacing: 0.18em;
+}
+.brandStory .eyebrow {
+  justify-content: center;
+}
+.brandStory h1 {
+  margin: var(--space5) var(--space0) var(--space4);
+  font-family: var(--fontFamilyDisplay);
+  font-size: var(--fontSizeTitle);
+  font-weight: var(--fontWeightSemibold);
+  letter-spacing: -0.055em;
+  line-height: var(--lineHeightTight);
+}
+.brandStory h1 span {
+  color: var(--colorBrand);
+}
+.brandDescription {
+  max-inline-size: var(--sizeBrandDescription);
+  margin: var(--space0) auto;
+  color: var(--colorInkMuted);
+  font-size: var(--fontSizeLarge);
+  line-height: 1.7;
+}
+/* Road artwork: spacing and strokes remain token-driven for easy adaptation to the final brand mark. */
+.roadGraphic {
+  position: relative;
+  flex: 1 1 auto;
+  min-block-size: var(--sizeRoadSceneMin);
+  margin-block-start: var(--sizeRoadGraphicGap);
+  pointer-events: none;
+}
+.roadSurface {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 50%;
+  inline-size: var(--sizeRoadWidthBottom);
+  background: var(--gradientRoadSurface);
+  clip-path: polygon(
+    calc(50% - var(--sizeRoadWidthTop)) 0,
+    calc(50% + var(--sizeRoadWidthTop)) 0,
+    100% 100%,
+    0 100%
+  );
+  transform: translateX(-50%);
+}
+.roadSurface::after {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 50%;
+  inline-size: var(--sizeRoadLine);
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--colorRoadMark) 0 var(--sizeRoadDash),
+    transparent var(--sizeRoadDash) var(--sizeRoadGap)
+  );
+  content: "";
+  transform: translateX(-50%);
+}
+.milestoneMarker {
+  position: absolute;
+  display: grid;
+  inline-size: var(--sizeRoadMarker);
+  block-size: var(--sizeRoadMarkerHeight);
+  place-items: center;
+  border: var(--borderMedium) solid var(--colorWhite);
+  border-radius: var(--radiusSmall);
+  background: var(--colorBrand);
+  color: var(--colorInk);
+  font-size: var(--fontSizeTiny);
+  font-weight: var(--fontWeightBold);
+  box-shadow: var(--shadowMilestone);
+}
+.milestoneMarker::after {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-start: 50%;
+  inline-size: var(--sizeRoadMarkerPostWidth);
+  block-size: var(--sizeRoadMarkerPost);
+  background: var(--colorRoadEdge);
+  content: "";
+  transform: translateX(-50%);
+}
+.markerOne {
+  inset-block-start: var(--sizeRoadMarkerOneTop);
+  inset-inline-start: var(--sizeRoadMarkerOneInset);
+}
+.markerTwo {
+  inset-block-start: var(--sizeRoadMarkerTwoTop);
+  inset-inline-end: var(--sizeRoadMarkerTwoInset);
+}
+.markerThree {
+  inset-block-start: var(--sizeRoadMarkerThreeTop);
+  inset-inline-start: var(--sizeRoadMarkerThreeInset);
+}
+.markerFour {
+  inset-block-start: var(--sizeRoadMarkerFourTop);
+  inset-inline-end: var(--sizeRoadMarkerFourInset);
+}
+.brandHeader,
+.brandStory,
+.brandFooter {
+  position: relative;
+  z-index: 1;
+}
+.brandFooter {
+  color: var(--colorInkMuted);
+}
+.brandFooter {
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space3);
+  margin-block-start: auto;
+  color: var(--colorInkMuted);
+  font-size: var(--fontSizeSmall);
+}
+.brandFooterMark {
+  display: grid;
+  inline-size: var(--space8);
+  block-size: var(--space8);
+  place-items: center;
+  border: var(--borderThin) solid var(--colorBrand30);
+  border-radius: var(--radiusPill);
+  color: var(--colorBrandDeep);
+  font-size: var(--fontSizeSmall);
+  font-weight: var(--fontWeightBold);
+}
+/* Form panel: centralize interactions around one restrained card-like surface and shared field rhythm. */
+.formPanel {
+  display: flex;
+  min-inline-size: 0;
+  flex-direction: column;
+  padding: var(--space8) var(--sizeFormInset);
+  background: var(--colorPanel);
+}
+.formContent {
+  inline-size: min(var(--sizeFull), var(--sizeFormContent));
+  margin: auto;
+  padding-block: var(--space10);
+}
+.mobileBrand {
+  display: none;
+}
+.formEyebrow {
+  color: var(--colorBrandDeep);
+}
+.formContent h2 {
+  margin: var(--space4) var(--space0) var(--space2);
+  font-family: var(--fontFamilyDisplay);
+  font-size: var(--fontSizeSection);
+  font-weight: var(--fontWeightSemibold);
+  letter-spacing: -0.045em;
+  line-height: var(--lineHeightTight);
+}
+.formIntro {
+  margin: var(--space2) var(--space0) var(--space0);
+  color: var(--colorInkMuted);
+  font-size: var(--fontSizeSmall);
+}
+/* Login form fields: input dimensions and colors refer to the root token sheet for consistent portal styling. */
+.loginForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space3);
+  margin-block-start: var(--space8);
+}
+.identityHeading,
+.passwordHeading {
+  display: flex;
+  min-block-size: var(--space8);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space3);
+}
+.fieldLabel {
+  color: var(--colorInk);
+  font-size: var(--fontSizeSmall);
+  font-weight: var(--fontWeightSemibold);
+}
+.identitySwitch {
+  display: flex;
+  align-items: center;
+  gap: var(--space1);
+  padding: var(--space1);
+  border-radius: var(--radiusPill);
+  background: var(--colorCanvas);
+}
+.identityOption {
+  padding: var(--space1) var(--space3);
+  border: var(--borderThin) solid transparent;
+  border-radius: var(--radiusPill);
+  background: transparent;
+  color: var(--colorInkMuted);
+  cursor: pointer;
+  font-size: var(--fontSizeTiny);
+  transition:
+    color var(--transitionFast),
+    background var(--transitionFast);
+}
+.identityOption.isActive {
+  border-color: var(--colorLine);
+  background: var(--colorPanel);
+  color: var(--colorInk);
+  box-shadow: var(--shadowSelected);
+}
+.inputWrap {
+  display: flex;
+  min-block-size: var(--sizeInput);
+  align-items: center;
+  gap: var(--space3);
+  padding-inline: var(--space4);
+  border: var(--borderThin) solid var(--colorLineStrong);
+  border-radius: var(--radiusSmall);
+  background: var(--colorPanel);
+  transition:
+    border-color var(--transitionFast),
+    box-shadow var(--transitionFast);
+}
+.inputWrap:focus-within {
+  border-color: var(--colorBrandDeep);
+  box-shadow: 0 0 0 var(--borderMedium) var(--colorBrandWash);
+}
+.inputIcon {
+  display: grid;
+  inline-size: var(--sizeIcon);
+  block-size: var(--sizeIcon);
+  flex: 0 0 auto;
+  color: var(--colorInkMuted);
+}
+.inputIcon svg,
+.visibilityButton svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--iconStrokeWidth);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.inputWrap input {
+  inline-size: 100%;
+  min-inline-size: 0;
+  block-size: var(--sizeInput);
+  padding: var(--space0);
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--colorInk);
+  font-size: var(--fontSizeSmall);
+}
+.inputWrap input::placeholder {
+  color: var(--colorPlaceholder);
+}
+.fieldHint {
+  margin: var(--space0) var(--space0) var(--space2);
+  color: var(--colorInkMuted);
+  font-size: var(--fontSizeTiny);
+}
+.textButton {
+  padding: var(--space1);
+  border: 0;
+  background: transparent;
+  color: var(--colorInkMuted);
+  cursor: pointer;
+  font-size: var(--fontSizeTiny);
+  font-weight: var(--fontWeightMedium);
+}
+.textButton:hover {
+  color: var(--colorInk);
+}
+.visibilityButton {
+  display: grid;
+  inline-size: var(--space6);
+  block-size: var(--space6);
+  flex: 0 0 auto;
+  place-items: center;
+  padding: var(--space0);
+  border: 0;
+  background: transparent;
+  color: var(--colorInkMuted);
+  cursor: pointer;
+}
+.formOptions {
+  display: flex;
+  min-block-size: var(--space8);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space3);
+  margin-block: var(--space2) var(--space4);
+  color: var(--colorInkMuted);
+  font-size: var(--fontSizeTiny);
+}
+.rememberOption {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space2);
+  cursor: pointer;
+}
+.rememberOption input {
+  position: absolute;
+  inline-size: var(--space4);
+  block-size: var(--space4);
+  opacity: var(--space0);
+}
+.customCheck {
+  display: grid;
+  inline-size: var(--space4);
+  block-size: var(--space4);
+  place-items: center;
+  border: var(--borderThin) solid var(--colorLineStrong);
+  border-radius: var(--space1);
+  background: var(--colorPanel);
+}
+.rememberOption input:checked + .customCheck {
+  border-color: var(--colorBrandDeep);
+  background: var(--colorBrand);
+}
+.rememberOption input:checked + .customCheck::after {
+  inline-size: var(--space2);
+  block-size: var(--space1);
+  border-block-end: var(--borderMedium) solid var(--colorInk);
+  border-inline-start: var(--borderMedium) solid var(--colorInk);
+  content: "";
+  transform: rotate(-45deg) translateY(calc(-1 * var(--space1)));
+}
+.rememberOption input:focus-visible + .customCheck {
+  outline: var(--borderMedium) solid var(--colorBrandDeep);
+  outline-offset: var(--space1);
+}
+.submitButton {
+  display: flex;
+  min-block-size: var(--sizeButton);
+  align-items: center;
+  justify-content: center;
+  gap: var(--space3);
+  border: 0;
+  border-radius: var(--radiusSmall);
+  background: var(--colorBrand);
+  color: var(--colorInk);
+  cursor: pointer;
+  font-size: var(--fontSizeBase);
+  font-weight: var(--fontWeightSemibold);
+  box-shadow: var(--shadowBrand);
+  transition:
+    background var(--transitionFast),
+    transform var(--transitionFast),
+    box-shadow var(--transitionFast);
+}
+.submitButton:hover {
+  background: var(--colorBrandDeep);
+  box-shadow: var(--shadowBrandHover);
+  transform: translateY(calc(-1 * var(--space1)));
+}
+.submitButton:active {
+  transform: translateY(var(--space0));
+}
+.formFeedback {
+  min-block-size: var(--space4);
+  margin: var(--space2) var(--space0) var(--space0);
+  color: var(--colorInkMuted);
+  font-size: var(--fontSizeTiny);
+}
+.formFeedback.isError {
+  color: var(--colorDanger);
+}
+.formFooter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space3);
+  padding-block: var(--space4);
+  color: var(--colorInkMuted);
+  font-size: var(--fontSizeTiny);
+}
+.footerDivider {
+  inline-size: var(--borderThin);
+  block-size: var(--space3);
+  background: var(--colorLineStrong);
+}
+/* Registration link: keep school onboarding visible below the admin sign-in action. */
+.registrationPrompt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space1);
+  margin-block-start: var(--space4);
+  color: var(--colorInkMuted);
+  font-size: var(--fontSizeSmall);
+}
+.registrationButton {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space2);
+  border: 0;
+  background: transparent;
+  color: var(--colorBrandDeep);
+  cursor: pointer;
+  font-weight: var(--fontWeightSemibold);
+  text-decoration: none;
+}
+.registrationButton:hover {
+  color: var(--colorInk);
+  text-decoration: underline;
+}
+/* Keyboard focus and narrow layouts: keep every control accessible across desktop, tablet, and phone. */
+:focus-visible {
+  outline: var(--borderMedium) solid var(--colorBrandDeep);
+  outline-offset: var(--space1);
+}
+@media (max-width: 68rem) {
+  .loginShell {
+    grid-template-columns: minmax(0, 0.9fr) minmax(
+        var(--sizeInputMedium),
+        1.1fr
+      );
+  }
+  .brandPanel {
+    padding-inline: var(--space8);
+  }
+  .formPanel {
+    padding-inline: var(--space8);
+  }
+}
+@media (max-width: 54rem) {
+  .loginShell {
+    grid-template-columns: 1fr;
+  }
+  .brandPanel {
+    display: none;
+    min-block-size: auto;
+    padding: var(--space6) var(--space6) var(--space8);
+  }
+  .brandLogo {
+    inline-size: var(--space12);
+    block-size: var(--space12);
+  }
+  .brandHeaderLabel {
+    font-size: var(--fontSizeTiny);
+  }
+  .brandStory {
+    margin-block-start: var(--space8);
+  }
+  .brandStory h1 {
+    font-size: clamp(var(--fontSizeSection), 7vw, 2.5rem);
+  }
+  .brandDescription {
+    max-inline-size: var(--sizeFormContentWide);
+    font-size: var(--fontSizeSmall);
+  }
+  .roadGraphic {
+    inset-block-end: var(--space0);
+    block-size: 50%;
+    opacity: 0.38;
+  }
+  .brandFooter {
+    margin-block-start: var(--space8);
+  }
+  .formPanel {
+    padding: var(--space4) var(--space6) var(--space3);
+  }
+  .formContent {
+    padding-block: var(--space8);
+  }
+  .mobileBrand {
+    display: flex;
+    justify-content: center;
+    margin-block-end: var(--space6);
+  }
+  .mobileBrand img {
+    inline-size: var(--sizeMobileLogo);
+    block-size: var(--sizeMobileLogo);
+    border-radius: var(--radiusSmall);
+    object-fit: contain;
+    background: var(--colorWhite);
+  }
+}
+@media (max-width: 32rem) {
+  .brandPanel {
+    padding: var(--space4) var(--space4) var(--space5);
+  }
+  .brandLogo {
+    inline-size: var(--space10);
+    block-size: var(--space10);
+  }
+  .brandHeader {
+    gap: var(--space3);
+  }
+  .brandHeaderLabel {
+    font-size: 0.625rem;
+    letter-spacing: 0.12em;
+  }
+  .brandStory {
+    margin-block-start: var(--space6);
+  }
+  .brandStory h1 {
+    margin-block: var(--space3);
+    font-size: var(--fontSizeSection);
+  }
+  .brandDescription {
+    font-size: var(--fontSizeSmall);
+  }
+  .roadGraphic {
+    block-size: 42%;
+  }
+  .brandFooter {
+    margin-block-start: var(--space6);
+    font-size: var(--fontSizeTiny);
+  }
+  .formPanel {
+    padding-inline: var(--space4);
+  }
+  .formContent {
+    padding-block: var(--space6);
+  }
+  .formFooter {
+    flex-wrap: wrap;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: var(--space0) !important;
+    animation-duration: var(--space0) !important;
+    animation-iteration-count: 1 !important;
+  }
+}
