@@ -54,7 +54,13 @@ loginForm.addEventListener("submit", (event) => {
     password: passwordInput.value,
     rememberMe: document.getElementById("rememberMe").checked,
   };
-  // Keep this payload in memory only; replace the demo redirect with server authentication and institution selection for multi-school accounts.
+  // Keep only the display identity in this tab for the frontend preview; never store the password or an authentication token here.
+  try {
+    sessionStorage.setItem("saarathiPreviewIdentity", JSON.stringify({ loginId: loginPayload.loginId, loginType: loginPayload.loginType }));
+  } catch {
+    // Continue the preview if browser storage is unavailable; production identity comes from the authenticated profile API.
+  }
+  // BACKEND HANDOFF: use the authenticated /api/auth/me profile for the real display name and memberships instead of this preview identity.
   void loginPayload;
   formFeedback.textContent = "Demo mode: opening the Admin preview. Credentials are not verified.";
   // Replace this preview redirect with the auth response route; use institution selection when the user has multiple memberships.

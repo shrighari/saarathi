@@ -10,7 +10,21 @@ const studentRows = document.querySelectorAll("[data-student-row]");
 const emptySearch = document.getElementById("emptySearch");
 const currentSection = document.getElementById("currentSection");
 const accountMenu = document.getElementById("accountMenu");
+const accountDisplayName = document.getElementById("accountDisplayName");
+const accountType = document.getElementById("accountType");
+const signOutLink = document.getElementById("signOutLink");
 let toastTimer;
+
+// Show the actual sign-in identifier in this frontend preview until the profile API supplies the account name.
+try {
+  const previewIdentity = JSON.parse(sessionStorage.getItem("saarathiPreviewIdentity") || "null");
+  if (previewIdentity?.loginId) {
+    accountDisplayName.textContent = previewIdentity.loginId;
+    accountType.textContent = `${previewIdentity.loginType === "ic" ? "IC number" : "Mobile number"} · Administrator`;
+  }
+} catch {
+  accountDisplayName.textContent = "Administrator account";
+}
 
 // Toasts explain prototype controls without implying that data has been saved or sent.
 function showToast(message) {
@@ -66,6 +80,7 @@ document.getElementById("exportButton").addEventListener("click", () => showToas
 document.getElementById("accountMenuButton").addEventListener("click", () => {
   accountMenu.hidden = !accountMenu.hidden;
 });
+signOutLink.addEventListener("click", () => sessionStorage.removeItem("saarathiPreviewIdentity"));
 document.querySelectorAll(".rowMore").forEach((rowButton) => rowButton.addEventListener("click", () => showToast("Student record actions will be available in the student workspace.")));
 
 // Format the date using the device locale until institution time-zone settings are introduced.

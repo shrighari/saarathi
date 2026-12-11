@@ -28,7 +28,7 @@
           class="institutionPicker"
           id="institutionPicker"
           type="button"
-          aria-label="Current institution: Jaffna Road Academy"
+          aria-label="Current institution"
         >
           <span class="institutionIcon" aria-hidden="true"
             ><svg viewBox="0 0 24 24">
@@ -37,8 +37,8 @@
               /></svg
           ></span>
           <span class="institutionText"
-            ><strong>Jaffna Road Academy</strong
-            ><small>Jaffna, Sri Lanka</small></span
+            ><strong id="institutionName">Your driving school</strong
+            ><small id="institutionLocation">Current institution</small></span
           >
           <span class="pickerArrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5" /></svg></span>
         </button>
@@ -115,10 +115,10 @@
               <path d="M7 17 17 7M8 7h9v9" /></svg
           ></a>
           <div class="accountCard" id="accountCard">
-            <span class="profileAvatar">AK</span
+            <span class="profileAvatar">AD</span
             ><span class="accountText"
-              ><strong>Anjali Kumar</strong
-              ><small>School administrator</small></span
+              ><strong id="accountDisplayName">Administrator account</strong
+              ><small id="accountType">Admin portal</small></span
             ><button
               class="moreButton"
               id="accountMenuButton"
@@ -133,7 +133,7 @@
             </button>
             <!-- BACKEND HANDOFF: POST /api/auth/logout and clear the server session before returning to sign in. -->
             <div class="accountMenu" id="accountMenu" hidden>
-              <a href="./index.html">Sign out</a>
+              <a id="signOutLink" href="./index.html">Sign out</a>
             </div>
           </div>
         </div>
@@ -179,15 +179,15 @@
                 /></svg
               ><span class="notificationDot"></span>
             </button>
-            <span class="topAvatar">AK</span>
+            <span class="topAvatar" id="topAvatar">AD</span>
           </div>
         </header>
-        <!-- BACKEND HANDOFF: guard this route for the admin role; load GET /api/institutions/current/dashboard and enforce tenant scope from the authenticated session, never a client-supplied institution ID. -->
+        <!-- BACKEND HANDOFF: guard this route for the admin role; load GET /api/auth/me and GET /api/institutions/current/dashboard, then bind the real profile, institution, counts, and records using the authenticated session scope. -->
         <main class="dashboardMain">
           <section class="welcomeHeader">
             <div>
               <p class="pageEyebrow" id="pageDate">Loading date</p>
-              <h1>Good morning, Anjali <span class="waveMark">✦</span></h1>
+              <h1>Welcome back, Administrator <span class="waveMark">✦</span></h1>
               <p class="welcomeCopy">
                 Here’s what’s happening at your school today.
               </p>
@@ -302,12 +302,12 @@
                   <span class="lessonTime">09:00<small>AM</small></span
                   ><span class="lessonLine lessonLineAmber"></span
                   ><span class="lessonDetails"
-                    ><strong>Ravi Suresh</strong
+                    ><strong>Student 01</strong
                     ><small>Car · Lesson 08 of 12</small></span
                   ><span class="lessonInstructor"
                     ><span class="miniAvatar avatarBlue">PK</span
                     ><span
-                      ><strong>Priya K.</strong
+                      ><strong>Instructor 01</strong
                       ><small>Training car 01</small></span
                     ></span
                   ><span class="lessonStatus statusInProgress"
@@ -318,12 +318,12 @@
                   <span class="lessonTime">10:30<small>AM</small></span
                   ><span class="lessonLine lessonLineMint"></span
                   ><span class="lessonDetails"
-                    ><strong>Meena Rajan</strong
+                    ><strong>Student 02</strong
                     ><small>Bike · Lesson 04 of 10</small></span
                   ><span class="lessonInstructor"
                     ><span class="miniAvatar avatarRose">DM</span
                     ><span
-                      ><strong>Dev M.</strong
+                      ><strong>Instructor 02</strong
                       ><small>Training bike 03</small></span
                     ></span
                   ><span class="lessonStatus statusUpcoming">Upcoming</span>
@@ -332,12 +332,12 @@
                   <span class="lessonTime">11:00<small>AM</small></span
                   ><span class="lessonLine lessonLineBlue"></span
                   ><span class="lessonDetails"
-                    ><strong>Arun Perera</strong
+                    ><strong>Student 03</strong
                     ><small>Car · Trial lesson</small></span
                   ><span class="lessonInstructor"
                     ><span class="miniAvatar avatarGold">SK</span
                     ><span
-                      ><strong>Sanjay K.</strong
+                      ><strong>Instructor 03</strong
                       ><small>Training car 02</small></span
                     ></span
                   ><span class="lessonStatus statusUpcoming">Upcoming</span>
@@ -346,12 +346,12 @@
                   <span class="lessonTime">01:30<small>PM</small></span
                   ><span class="lessonLine lessonLineLilac"></span
                   ><span class="lessonDetails"
-                    ><strong>Harini Silva</strong
+                    ><strong>Student 04</strong
                     ><small>Auto · Lesson 06 of 12</small></span
                   ><span class="lessonInstructor"
                     ><span class="miniAvatar avatarBlue">PK</span
                     ><span
-                      ><strong>Priya K.</strong
+                      ><strong>Instructor 01</strong
                       ><small>Training auto 01</small></span
                     ></span
                   ><span class="lessonStatus statusUpcoming">Upcoming</span>
@@ -472,16 +472,16 @@
                   <tr data-student-row>
                     <td>
                       <span class="studentIdentity"
-                        ><span class="tableAvatar avatarBlue">RS</span
+                        ><span class="tableAvatar avatarBlue">01</span
                         ><span
-                          ><strong>Ravi Suresh</strong
-                          ><small>ravi.s@email.com</small></span
+                        ><strong>Student 01</strong
+                        ><small>Student account 01</small></span
                         ></span
                       >
                     </td>
-                    <td>JRA-2026-084</td>
+                    <td>STU-001</td>
                     <td><span class="courseTag">Car · Class B</span></td>
-                    <td>Priya Kumar</td>
+                    <td>Instructor 01</td>
                     <td>
                       <span class="tableStatus statusActive">Active</span>
                     </td>
@@ -489,7 +489,7 @@
                     <td>
                       <button
                         class="rowMore"
-                        aria-label="Actions for Ravi Suresh"
+                        aria-label="Actions for Student 01"
                         type="button"
                       >
                         •••
@@ -499,16 +499,16 @@
                   <tr data-student-row>
                     <td>
                       <span class="studentIdentity"
-                        ><span class="tableAvatar avatarRose">MR</span
+                        ><span class="tableAvatar avatarRose">02</span
                         ><span
-                          ><strong>Meena Rajan</strong
-                          ><small>meena.r@email.com</small></span
+                        ><strong>Student 02</strong
+                        ><small>Student account 02</small></span
                         ></span
                       >
                     </td>
-                    <td>JRA-2026-083</td>
+                    <td>STU-002</td>
                     <td><span class="courseTag">Bike · Class A</span></td>
-                    <td>Dev Menon</td>
+                    <td>Instructor 02</td>
                     <td>
                       <span class="tableStatus statusActive">Active</span>
                     </td>
@@ -516,7 +516,7 @@
                     <td>
                       <button
                         class="rowMore"
-                        aria-label="Actions for Meena Rajan"
+                        aria-label="Actions for Student 02"
                         type="button"
                       >
                         •••
@@ -526,16 +526,16 @@
                   <tr data-student-row>
                     <td>
                       <span class="studentIdentity"
-                        ><span class="tableAvatar avatarGold">AP</span
+                        ><span class="tableAvatar avatarGold">03</span
                         ><span
-                          ><strong>Arun Perera</strong
-                          ><small>arun.p@email.com</small></span
+                        ><strong>Student 03</strong
+                        ><small>Student account 03</small></span
                         ></span
                       >
                     </td>
-                    <td>JRA-2026-082</td>
+                    <td>STU-003</td>
                     <td><span class="courseTag">Car · Class B</span></td>
-                    <td>Sanjay Kumar</td>
+                    <td>Instructor 03</td>
                     <td>
                       <span class="tableStatus statusReview">Review</span>
                     </td>
@@ -543,7 +543,7 @@
                     <td>
                       <button
                         class="rowMore"
-                        aria-label="Actions for Arun Perera"
+                        aria-label="Actions for Student 03"
                         type="button"
                       >
                         •••
