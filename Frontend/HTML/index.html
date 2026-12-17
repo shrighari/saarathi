@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- File purpose: provides the Saarathi administrator sign-in screen and its accessible form controls. -->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -21,7 +22,7 @@
         <div class="brandHeader">
           <img
             class="brandLogo"
-            src="../Assets/Images/saarathi-logo.png"
+            src="../Assets/Images/saarathiLogo.png"
             alt="Saarathi"
           />
           <span class="brandHeaderLabel">DRIVING SCHOOL PLATFORM</span>
@@ -52,15 +53,19 @@
       <section class="formPanel" aria-labelledby="formTitle">
         <div class="formContent">
           <div class="mobileBrand">
-            <img src="../Assets/Images/saarathi-logo.png" alt="Saarathi" />
+            <img src="../Assets/Images/saarathiLogo.png" alt="Saarathi" />
           </div>
           <p class="formEyebrow">ADMIN PORTAL</p>
           <h2 id="formTitle">Welcome back</h2>
-          <p class="formIntro">
-            Manage your driving school with Saarathi.
-          </p>
+          <p class="formIntro">Manage your driving school with Saarathi.</p>
           <!-- Login form: wire these fields to the approved authentication API when the backend is ready. -->
-          <form class="loginForm" id="loginForm" method="post" action="./index.html" novalidate>
+          <form
+            class="loginForm"
+            id="loginForm"
+            method="post"
+            action="./index.html"
+            novalidate
+          >
             <div class="identityHeading">
               <label class="fieldLabel" id="identityLabel" for="identityInput"
                 >Mobile number</label
@@ -180,9 +185,7 @@
         </footer>
       </section>
     </main>
+    <script src="../JavaScript/variables.js" defer></script>
     <script src="../JavaScript/login.js" defer></script>
   </body>
 </html>
-
-
-

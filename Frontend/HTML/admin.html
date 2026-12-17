@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- File purpose: renders the administrator dashboard and its navigation, summaries, alerts, and recent student records. -->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -19,16 +20,15 @@
         <a class="brandLockup" href="./admin.html" aria-label="Saarathi home">
           <img
             class="appLogo"
-            src="../Assets/Images/saarathi-logo.png"
+            src="../Assets/Images/saarathiLogo.png"
             alt=""
           />
-          <span class="brandWord">saarathi<span class="brandDot">.</span></span>
         </a>
         <button
           class="institutionPicker"
           id="institutionPicker"
           type="button"
-          aria-label="Current institution: Jaffna Road Academy"
+          aria-label="Current institution"
         >
           <span class="institutionIcon" aria-hidden="true"
             ><svg viewBox="0 0 24 24">
@@ -37,76 +37,75 @@
               /></svg
           ></span>
           <span class="institutionText"
-            ><strong>Jaffna Road Academy</strong
-            ><small>Jaffna, Sri Lanka</small></span
+            ><strong id="institutionName">Your driving school</strong
+            ><small id="institutionLocation">Current institution</small></span
           >
           <span class="pickerArrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5" /></svg></span>
         </button>
-        <!-- BACKEND HANDOFF: keep these data-view keys as the Admin route map when Students, Instructors, Calendar, Exams, Courses, Vehicles, Messages, and Reports screens are added. -->
+        <!-- BACKEND HANDOFF: keep these data-view keys mapped to authenticated, institution-scoped Admin endpoints. -->
         <nav class="navGroups">
           <p class="navCaption">WORKSPACE</p>
-          <button class="navLink isActive" data-view="overview" type="button">
+          <a class="navLink isActive" href="./admin.html" data-view="overview">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <rect x="3" y="3" width="8" height="8" rx="2" />
               <rect x="13" y="3" width="8" height="5" rx="2" />
               <rect x="13" y="10" width="8" height="11" rx="2" />
               <rect x="3" y="13" width="8" height="8" rx="2" /></svg
             ><span>Overview</span>
-          </button>
-          <button class="navLink" data-view="students" type="button">
+          </a>
+          <a class="navLink" href="./students.html" data-view="students">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="9" cy="8" r="3.5" />
               <path
                 d="M2.8 20a6.2 6.2 0 0 1 12.4 0M16 5.2a3.5 3.5 0 0 1 0 6.6M17 14.2a5.8 5.8 0 0 1 4.2 5.6"
               /></svg
-            ><span>Students</span><span class="navCount">128</span>
-          </button>
-          <button class="navLink" data-view="instructors" type="button">
+            ><span>Students</span>
+          </a>
+          <a class="navLink" href="./workspace.html?view=instructors" data-view="instructors">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="12" cy="8" r="3.5" />
               <path d="M4.5 20a7.5 7.5 0 0 1 15 0M18 4.5l2 2 3-3" /></svg
             ><span>Instructors</span>
-          </button>
-          <button class="navLink" data-view="schedule" type="button">
+          </a>
+          <a class="navLink" href="./workspace.html?view=schedule" data-view="schedule">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <rect x="3" y="5" width="18" height="16" rx="2" />
               <path d="M7 3v4M17 3v4M3 10h18M8 14h3M8 17h6" /></svg
             ><span>Class schedule</span>
-          </button>
-          <button class="navLink" data-view="exams" type="button">
+          </a>
+          <a class="navLink" href="./workspace.html?view=exams" data-view="exams">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M7 3h8l5 5v13H7zM15 3v6h5M10 14l2 2 4-4" /></svg
             ><span>Exams</span>
-          </button>
+          </a>
           <p class="navCaption navCaptionSpaced">SCHOOL MANAGEMENT</p>
-          <button class="navLink" data-view="courses" type="button">
+          <a class="navLink" href="./workspace.html?view=courses" data-view="courses">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path
                 d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21zM4 5.5V21M8 7h8M8 11h7"
               /></svg
             ><span>Courses & modules</span>
-          </button>
-          <button class="navLink" data-view="vehicles" type="button">
+          </a>
+          <a class="navLink" href="./workspace.html?view=vehicles" data-view="vehicles">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path
                 d="m5 11 1.5-5h11L19 11M3 11h18v7H3zM6 18v2M18 18v2M6 14h.01M18 14h.01"
               /></svg
             ><span>Vehicles</span>
-          </button>
-          <button class="navLink" data-view="messages" type="button">
+          </a>
+          <a class="navLink" href="./workspace.html?view=messages" data-view="messages">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M4 5h16v12H9l-5 4zM8 9h8M8 13h5" /></svg
-            ><span>Messages</span
-            ><span class="unreadMark" aria-label="2 unread messages"></span>
-          </button>
-          <button class="navLink" data-view="reports" type="button">
+            ><span>Messages</span>
+          </a>
+          <a class="navLink" href="./workspace.html?view=reports" data-view="reports">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M4 20V11M10 20V5M16 20v-8M22 20H2" /></svg
             ><span>Reports</span>
-          </button>
+          </a>
         </nav>
         <div class="sideNavBottom">
-          <a class="helpCard" href="#help"
+          <a class="helpCard" href="./workspace.html?view=messages"
             ><span class="helpIcon">?</span
             ><span
               ><strong>Need a hand?</strong
@@ -115,25 +114,21 @@
               <path d="M7 17 17 7M8 7h9v9" /></svg
           ></a>
           <div class="accountCard" id="accountCard">
-            <span class="profileAvatar">AK</span
+            <span class="profileAvatar">AD</span
             ><span class="accountText"
-              ><strong>Anjali Kumar</strong
-              ><small>School administrator</small></span
+              ><strong id="accountDisplayName">Administrator account</strong
+              ><small id="accountType">Admin portal</small></span
             ><button
               class="moreButton"
               id="accountMenuButton"
               aria-label="Account options"
               type="button"
             >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="5" cy="12" r="1" />
-                <circle cx="12" cy="12" r="1" />
-                <circle cx="19" cy="12" r="1" />
-              </svg>
+              Options
             </button>
             <!-- BACKEND HANDOFF: POST /api/auth/logout and clear the server session before returning to sign in. -->
             <div class="accountMenu" id="accountMenu" hidden>
-              <a href="./index.html">Sign out</a>
+              <a id="signOutLink" href="./index.html">Sign out</a>
             </div>
           </div>
         </div>
@@ -150,13 +145,9 @@
             >
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M4 6h16M4 12h16M4 18h16" />
-              </svg></button
-            ><span class="topBreadcrumb"
-              >School workspace <span>/</span>
-              <span id="currentSection">Overview</span></span
-            >
+              </svg></button>
           </div>
-          <div class="topBarEnd">
+          <div class="topBarEnd hasNotifications">
             <label class="searchBox" for="studentSearch"
               ><svg viewBox="0 0 24 24" aria-hidden="true">
                 <circle cx="10.8" cy="10.8" r="6.8" />
@@ -176,40 +167,24 @@
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path
                   d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"
-                /></svg
-              ><span class="notificationDot"></span>
+                /></svg>
             </button>
-            <span class="topAvatar">AK</span>
+            <span class="topAvatar" id="topAvatar">AD</span>
           </div>
         </header>
-        <!-- BACKEND HANDOFF: guard this route for the admin role; load GET /api/institutions/current/dashboard and enforce tenant scope from the authenticated session, never a client-supplied institution ID. -->
+        <!-- BACKEND HANDOFF: guard this route for the admin role; load GET /api/auth/me and GET /api/institutions/current/dashboard, then bind the real profile, institution, counts, and records using the authenticated session scope. -->
         <main class="dashboardMain">
           <section class="welcomeHeader">
             <div>
               <p class="pageEyebrow" id="pageDate">Loading date</p>
-              <h1>Good morning, Anjali <span class="waveMark">✦</span></h1>
+              <h1>Welcome back, Administrator <span class="waveMark">✦</span></h1>
               <p class="welcomeCopy">
                 Here’s what’s happening at your school today.
               </p>
             </div>
-            <div class="headerActions">
-              <button class="secondaryAction" id="exportButton" type="button">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12 3v12M7 10l5 5 5-5M4 18v3h16v-3" /></svg
-                >Export</button
-              ><button
-                class="primaryAction"
-                id="addStudentButton"
-                type="button"
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12 5v14M5 12h14" /></svg
-                >Add student
-              </button>
-            </div>
           </section>
           <section class="statsGrid" aria-label="School summary">
-            <article class="statCard">
+            <a class="statCard statCardLink" href="./students.html">
               <div class="statTop">
                 <span class="statLabel">Active students</span
                 ><span class="statIcon statIconAmber"
@@ -229,8 +204,8 @@
                 <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
                 ><i></i>
               </div>
-            </article>
-            <article class="statCard">
+            </a>
+            <a class="statCard statCardLink" href="./workspace.html?view=instructors">
               <div class="statTop">
                 <span class="statLabel">Instructors</span
                 ><span class="statIcon statIconBlue"
@@ -242,10 +217,10 @@
               <div class="statValue">12</div>
               <div class="statMeta"><span>Across 3 locations</span></div>
               <div class="statFoot">
-                <span class="presenceDot"></span> 9 available today
+                9 available today
               </div>
-            </article>
-            <article class="statCard">
+            </a>
+            <a class="statCard statCardLink" href="./workspace.html?view=schedule">
               <div class="statTop">
                 <span class="statLabel">Lessons today</span
                 ><span class="statIcon statIconMint"
@@ -260,8 +235,8 @@
                 ><span>12 remaining</span>
               </div>
               <div class="progressTrack"><span></span></div>
-            </article>
-            <article class="statCard">
+            </a>
+            <a class="statCard statCardLink" href="./workspace.html?view=exams">
               <div class="statTop">
                 <span class="statLabel">Upcoming exams</span
                 ><span class="statIcon statIconLilac"
@@ -271,10 +246,10 @@
               </div>
               <div class="statValue">7</div>
               <div class="statMeta">
-                <span>Next exam</span><span class="statMetaStrong">Dec 08</span>
+                <span>Next exam</span><span class="statMetaStrong">Dec 18</span>
               </div>
               <div class="statFoot">4 students ready for assessment</div>
-            </article>
+            </a>
           </section>
           <section class="dashboardGrid">
             <article class="surfaceCard scheduleCard">
@@ -283,15 +258,15 @@
                   <h2>Today’s classes</h2>
                   <p>Your school’s lesson schedule</p>
                 </div>
-                <button class="quietAction" data-view="schedule" type="button">
+                <a class="quietAction" href="./workspace.html?view=schedule" data-view="schedule">
                   Full calendar
-                </button>
+                </a>
               </div>
               <div class="scheduleSummary">
                 <div class="scheduleDay">
-                  <span class="dayNumber">02</span
+                  <span class="dayNumber">17</span
                   ><span
-                    ><strong>Wednesday</strong
+                    ><strong>Thursday</strong
                     ><small>December 2026</small></span
                   >
                 </div>
@@ -302,12 +277,12 @@
                   <span class="lessonTime">09:00<small>AM</small></span
                   ><span class="lessonLine lessonLineAmber"></span
                   ><span class="lessonDetails"
-                    ><strong>Ravi Suresh</strong
+                    ><strong>Student 01</strong
                     ><small>Car · Lesson 08 of 12</small></span
                   ><span class="lessonInstructor"
                     ><span class="miniAvatar avatarBlue">PK</span
                     ><span
-                      ><strong>Priya K.</strong
+                      ><strong>Instructor 01</strong
                       ><small>Training car 01</small></span
                     ></span
                   ><span class="lessonStatus statusInProgress"
@@ -318,12 +293,12 @@
                   <span class="lessonTime">10:30<small>AM</small></span
                   ><span class="lessonLine lessonLineMint"></span
                   ><span class="lessonDetails"
-                    ><strong>Meena Rajan</strong
+                    ><strong>Student 02</strong
                     ><small>Bike · Lesson 04 of 10</small></span
                   ><span class="lessonInstructor"
                     ><span class="miniAvatar avatarRose">DM</span
                     ><span
-                      ><strong>Dev M.</strong
+                      ><strong>Instructor 02</strong
                       ><small>Training bike 03</small></span
                     ></span
                   ><span class="lessonStatus statusUpcoming">Upcoming</span>
@@ -332,12 +307,12 @@
                   <span class="lessonTime">11:00<small>AM</small></span
                   ><span class="lessonLine lessonLineBlue"></span
                   ><span class="lessonDetails"
-                    ><strong>Arun Perera</strong
+                    ><strong>Student 03</strong
                     ><small>Car · Trial lesson</small></span
                   ><span class="lessonInstructor"
                     ><span class="miniAvatar avatarGold">SK</span
                     ><span
-                      ><strong>Sanjay K.</strong
+                      ><strong>Instructor 03</strong
                       ><small>Training car 02</small></span
                     ></span
                   ><span class="lessonStatus statusUpcoming">Upcoming</span>
@@ -346,12 +321,12 @@
                   <span class="lessonTime">01:30<small>PM</small></span
                   ><span class="lessonLine lessonLineLilac"></span
                   ><span class="lessonDetails"
-                    ><strong>Harini Silva</strong
+                    ><strong>Student 04</strong
                     ><small>Auto · Lesson 06 of 12</small></span
                   ><span class="lessonInstructor"
                     ><span class="miniAvatar avatarBlue">PK</span
                     ><span
-                      ><strong>Priya K.</strong
+                      ><strong>Instructor 01</strong
                       ><small>Training auto 01</small></span
                     ></span
                   ><span class="lessonStatus statusUpcoming">Upcoming</span>
@@ -368,7 +343,7 @@
                   <span class="alertCount">3</span>
                 </div>
                 <div class="alertList">
-                  <button class="alertRow" type="button" data-view="students">
+                  <a class="alertRow" href="./students.html" data-view="students">
                     <span class="alertIcon alertIconAmber"
                       ><svg viewBox="0 0 24 24" aria-hidden="true">
                         <path
@@ -383,10 +358,10 @@
                       aria-hidden="true"
                     >
                       <path d="m9 18 6-6-6-6" />
-                    </svg></button
-                  ><button
+                    </svg></a
+                  ><a
                     class="alertRow"
-                    type="button"
+                    href="./workspace.html?view=instructors"
                     data-view="instructors"
                   >
                     <span class="alertIcon alertIconBlue"
@@ -402,8 +377,8 @@
                       aria-hidden="true"
                     >
                       <path d="m9 18 6-6-6-6" />
-                    </svg></button
-                  ><button class="alertRow" type="button" data-view="exams">
+                    </svg></a
+                  ><a class="alertRow" href="./workspace.html?view=exams" data-view="exams">
                     <span class="alertIcon alertIconMint"
                       ><svg viewBox="0 0 24 24" aria-hidden="true">
                         <path
@@ -419,7 +394,7 @@
                     >
                       <path d="m9 18 6-6-6-6" />
                     </svg>
-                  </button>
+                  </a>
                 </div>
               </article>
               <article class="examCallout">
@@ -430,18 +405,18 @@
                 </div>
                 <div>
                   <span>UPCOMING TRIAL</span><strong>4 students ready</strong
-                  ><small>Review readiness for Dec 08</small>
+                  ><small>Review readiness for Dec 18</small>
                 </div>
-                <button
+                <a
                   class="circleArrow"
+                  href="./workspace.html?view=exams"
                   data-view="exams"
-                  type="button"
                   aria-label="View upcoming exam"
                 >
                   <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M5 12h14M13 6l6 6-6 6" />
                   </svg>
-                </button>
+                </a>
               </article>
             </div>
           </section>
@@ -451,9 +426,9 @@
                 <h2>Recently enrolled</h2>
                 <p>New learners in your institution</p>
               </div>
-              <button class="quietAction" data-view="students" type="button">
+              <a class="quietAction" href="./students.html" data-view="students">
                 All students
-              </button>
+              </a>
             </div>
             <div class="tableScroll">
               <table class="studentTable">
@@ -472,82 +447,82 @@
                   <tr data-student-row>
                     <td>
                       <span class="studentIdentity"
-                        ><span class="tableAvatar avatarBlue">RS</span
+                        ><span class="tableAvatar avatarBlue">01</span
                         ><span
-                          ><strong>Ravi Suresh</strong
-                          ><small>ravi.s@email.com</small></span
+                        ><strong>Student 01</strong
+                        ><small>Student account 01</small></span
                         ></span
                       >
                     </td>
-                    <td>JRA-2026-084</td>
+                    <td>STU-001</td>
                     <td><span class="courseTag">Car · Class B</span></td>
-                    <td>Priya Kumar</td>
+                    <td>Instructor 01</td>
                     <td>
                       <span class="tableStatus statusActive">Active</span>
                     </td>
                     <td>Nov 28, 2026</td>
                     <td>
-                      <button
+                      <a
                         class="rowMore"
-                        aria-label="Actions for Ravi Suresh"
-                        type="button"
+                        href="./students.html?student=1"
+                        aria-label="Actions for Student 01"
                       >
-                        •••
-                      </button>
+                        More
+                      </a>
                     </td>
                   </tr>
                   <tr data-student-row>
                     <td>
                       <span class="studentIdentity"
-                        ><span class="tableAvatar avatarRose">MR</span
+                        ><span class="tableAvatar avatarRose">02</span
                         ><span
-                          ><strong>Meena Rajan</strong
-                          ><small>meena.r@email.com</small></span
+                        ><strong>Student 02</strong
+                        ><small>Student account 02</small></span
                         ></span
                       >
                     </td>
-                    <td>JRA-2026-083</td>
+                    <td>STU-002</td>
                     <td><span class="courseTag">Bike · Class A</span></td>
-                    <td>Dev Menon</td>
+                    <td>Instructor 02</td>
                     <td>
                       <span class="tableStatus statusActive">Active</span>
                     </td>
                     <td>Nov 27, 2026</td>
                     <td>
-                      <button
+                      <a
                         class="rowMore"
-                        aria-label="Actions for Meena Rajan"
-                        type="button"
+                        href="./students.html?student=2"
+                        aria-label="Actions for Student 02"
                       >
-                        •••
-                      </button>
+                        More
+                      </a>
                     </td>
                   </tr>
                   <tr data-student-row>
                     <td>
                       <span class="studentIdentity"
-                        ><span class="tableAvatar avatarGold">AP</span
+                        ><span class="tableAvatar avatarGold">03</span
                         ><span
-                          ><strong>Arun Perera</strong
-                          ><small>arun.p@email.com</small></span
+                        ><strong>Student 03</strong
+                        ><small>Student account 03</small></span
                         ></span
                       >
                     </td>
-                    <td>JRA-2026-082</td>
+                    <td>STU-003</td>
                     <td><span class="courseTag">Car · Class B</span></td>
-                    <td>Sanjay Kumar</td>
+                    <td>Instructor 03</td>
                     <td>
                       <span class="tableStatus statusReview">Review</span>
                     </td>
                     <td>Nov 26, 2026</td>
                     <td>
-                      <button
+                      <a
                         class="rowMore"
-                        aria-label="Actions for Arun Perera"
-                        type="button"
+                        href="./students.html?student=3"
+                        aria-label="Actions for Student 03"
                       >
-                        •••
-                      </button>
+                        More
+                      </a>
                     </td>
                   </tr>
                 </tbody>
@@ -560,7 +535,6 @@
           <footer class="workspaceFooter">
             <span>© <span id="currentYear"></span> Saarathi</span
             ><span>Driving progress, together.</span
-            ><span class="footerStatus"><i></i> All systems operational</span>
           </footer>
         </main>
       </div>
@@ -572,6 +546,7 @@
         aria-live="polite"
       ></div>
     </div>
+    <script src="../JavaScript/variables.js" defer></script>
     <script src="../JavaScript/admin.js" defer></script>
   </body>
 </html>

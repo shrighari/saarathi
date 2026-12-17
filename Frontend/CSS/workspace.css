@@ -1,0 +1,55 @@
+/* File purpose: Styles routed administrator workspace sections and their data tables. */
+/* Shared Admin destination pages: keep page content consistent with the existing student and dashboard views. */
+.workspaceMain { min-block-size: calc(var(--sizeViewport) - var(--sizeTopbar)); }
+
+/* Controls the layout and visual presentation of workspace metrics. */
+.workspaceMetrics { display: grid; grid-template-columns: repeat(3, minmax(var(--space0), 1fr)); gap: var(--space4); margin-block-end: var(--space5); }
+
+/* Controls the layout and visual presentation of workspace metric card. */
+.workspaceMetricCard { display: flex; min-inline-size: var(--space0); flex-direction: column; gap: var(--space2); padding: var(--space5); border: var(--borderThin) solid var(--colorLineSoft); border-radius: var(--radiusCard); background: var(--colorPanel); box-shadow: var(--shadowSurface); }
+
+/* Controls the layout and visual presentation of workspace metric card. */
+.workspaceMetricCard > span { color: var(--colorInkMuted); font-size: var(--fontSizeSmall); font-weight: var(--fontWeightMedium); }
+
+/* Controls the layout and visual presentation of workspace metric card. */
+.workspaceMetricCard > strong { color: var(--colorInk); font-family: var(--fontFamilyDisplay); font-size: var(--fontSizeMetric); font-weight: var(--fontWeightSemibold); letter-spacing: -0.04em; line-height: 1; }
+
+/* Controls the layout and visual presentation of workspace metric card. */
+.workspaceMetricCard > small { color: var(--colorInkMuted); font-size: var(--fontSizeTiny); }
+
+/* Controls the layout and visual presentation of workspace table card. */
+.workspaceTableCard { min-inline-size: var(--space0); }
+
+/* Controls the layout and visual presentation of workspace table card and card header. */
+.workspaceTableCard .cardHeader { align-items: flex-end; }
+
+/* Controls the layout and visual presentation of workspace table card and card header. */
+.workspaceTableCard .cardHeader h2 { font-size: var(--fontSizeLarge); }
+
+/* Controls the layout and visual presentation of workspace count. */
+.workspaceCount { color: var(--colorInkMuted); font-size: var(--fontSizeTiny); white-space: nowrap; }
+
+/* Controls the layout and visual presentation of workspace table. */
+.workspaceTable { min-inline-size: var(--sizeFull); }
+
+/* Controls the layout and visual presentation of workspace status. */
+.workspaceStatus { display: inline-flex; min-block-size: var(--space6); align-items: center; padding-inline: var(--space2); border-radius: var(--radiusPill); font-size: var(--fontSizeMicro); font-weight: var(--fontWeightSemibold); }
+
+/* Controls the layout and visual presentation of workspace status positive. */
+.workspaceStatusPositive { background: var(--colorSuccessWash); color: var(--colorSuccess); }
+
+/* Controls the layout and visual presentation of workspace status attention. */
+.workspaceStatusAttention { background: var(--colorWarningWash); color: var(--colorWarning); }
+
+/* Controls the layout and visual presentation of workspace main and workspace footer. */
+.workspaceMain .workspaceFooter { margin-block-start: var(--space8); }
+
+/* Controls the layout and visual presentation of workspace and top bar end. */
+.workspace .topBarEnd .searchBox { inline-size: min(var(--sizeInputMedium), var(--sizeSearchWide)); }
+@media (max-width: 42rem) {
+/* Controls the layout and visual presentation of workspace metrics. */
+.workspaceMetrics { grid-template-columns: repeat(2, minmax(var(--space0), 1fr)); gap: var(--space2); }
+/* Controls the layout and visual presentation of workspace metric card. */
+.workspaceMetricCard { padding: var(--space3); }
+/* Controls the layout and visual presentation of workspace and top bar end. */
+.workspace .topBarEnd .searchBox { inline-size: min(var(--sizeSearchMobileMax), var(--sizeSearchMobileWidth)); min-inline-size: var(--sizeSearchMobileMin); } }

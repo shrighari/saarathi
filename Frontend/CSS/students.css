@@ -1,0 +1,927 @@
+/* File purpose: Styles the student directory, profile form, invitation dialog, and deletion flow. */
+/* Student workspace: extend the Admin design system with a responsive directory and profile dialog. */
+.navLink {
+  text-decoration: none;
+}
+
+/* Controls the layout and visual presentation of students main. */
+.studentsMain {
+  max-inline-size: var(--sizeDashboardContent);
+  margin-inline: auto;
+}
+
+/* Controls the layout and visual presentation of students header. */
+.studentsHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space5);
+  margin-block-end: var(--space5);
+}
+
+/* Controls the layout and visual presentation of students header. */
+.studentsHeader h1 {
+  margin: var(--space0);
+  font-family: var(--fontFamilyDisplay);
+  font-size: var(--fontSizeWelcome);
+  font-weight: var(--fontWeightSemibold);
+  letter-spacing: -0.045em;
+  line-height: var(--lineHeightTight);
+}
+
+/* Controls the layout and visual presentation of students header and welcome copy. */
+.studentsHeader .welcomeCopy {
+  margin-block-start: var(--space2);
+}
+
+/* Controls the layout and visual presentation of student workspace. */
+.studentWorkspace {
+  padding: var(--space5);
+}
+
+/* Controls the layout and visual presentation of student toolbar. */
+.studentToolbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space5);
+  margin-block-end: var(--space4);
+}
+
+/* Controls the layout and visual presentation of student toolbar. */
+.studentToolbar h2 {
+  margin: var(--space0);
+  font-family: var(--fontFamilyDisplay);
+  font-size: var(--fontSizeLarge);
+  font-weight: var(--fontWeightSemibold);
+}
+
+/* Controls the layout and visual presentation of student toolbar. */
+.studentToolbar p {
+  margin: var(--space1) var(--space0) var(--space0);
+  color: var(--colorInkMuted);
+  font-size: var(--fontSizeTiny);
+}
+
+/* Controls the layout and visual presentation of status filters. */
+.statusFilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space2);
+}
+
+/* Controls the layout and visual presentation of status filter. */
+.statusFilter {
+  min-block-size: var(--space8);
+  padding-inline: var(--space3);
+  border: var(--borderThin) solid var(--colorLine);
+  border-radius: var(--radiusPill);
+  background: var(--colorPanel);
+  color: var(--colorInkMuted);
+  font-size: var(--fontSizeTiny);
+  font-weight: var(--fontWeightMedium);
+  cursor: pointer;
+}
+
+/* Shows hover feedback on status filter and is selected. */
+.statusFilter:hover,
+.statusFilter.isSelected {
+  border-color: var(--colorBrand);
+  background: var(--colorBrandWash);
+  color: var(--colorInk);
+}
+
+/* Controls the layout and visual presentation of students table. */
+.studentsTable {
+  min-inline-size: var(--sizeFull);
+}
+
+/* Controls the layout and visual presentation of student name cell. */
+.studentNameCell {
+  display: flex;
+  align-items: center;
+  gap: var(--space3);
+}
+
+/* Controls the layout and visual presentation of student name cell and table avatar. */
+.studentNameCell .tableAvatar {
+  font-size: var(--fontSizeTiny);
+}
+
+/* Controls the layout and visual presentation of student name cell. */
+.studentNameCell strong,
+.studentNameCell small {
+  display: block;
+}
+
+/* Controls the layout and visual presentation of student name cell. */
+.studentNameCell strong {
+  color: var(--colorInk);
+  font-weight: var(--fontWeightSemibold);
+}
+
+/* Controls the layout and visual presentation of student name cell. */
+.studentNameCell small {
+  margin-block-start: var(--space1);
+  color: var(--colorInkMuted);
+}
+
+/* Controls the layout and visual presentation of student status. */
+.studentStatus {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--space6);
+  padding-inline: var(--space2);
+  border-radius: var(--radiusPill);
+  font-size: var(--fontSizeMicro);
+  font-weight: var(--fontWeightSemibold);
+}
+
+/* Controls the layout and visual presentation of student status. */
+.studentStatus[data-status="active"] {
+  background: var(--colorSuccessWash);
+  color: var(--colorSuccess);
+}
+
+/* Controls the layout and visual presentation of student status. */
+.studentStatus[data-status="passed"] {
+  background: var(--colorBlueWash);
+  color: var(--colorBlue);
+}
+
+/* Controls the layout and visual presentation of student status. */
+.studentStatus[data-status="failed"] {
+  background: var(--colorRoseSoft);
+  color: var(--colorDanger);
+}
+
+/* Controls the layout and visual presentation of student edit button. */
+.studentEditButton {
+  padding: var(--space2) var(--space3);
+  border: var(--borderThin) solid var(--colorLine);
+  border-radius: var(--radiusSmall);
+  background: var(--colorPanel);
+  color: var(--colorBlue);
+  font-size: var(--fontSizeTiny);
+  font-weight: var(--fontWeightSemibold);
+  cursor: pointer;
+}
+
+/* Shows hover feedback on student edit button. */
+.studentEditButton:hover {
+  background: var(--colorBlueSoft);
+}
+
+/* Hides empty search when its hidden attribute is set. */
+.emptySearch[hidden] {
+  display: none;
+}
+
+/* Controls the layout and visual presentation of student dialog. */
+.studentDialog {
+  box-sizing: border-box;
+  inline-size: min(
+    var(--sizeDashboardContent),
+    calc(var(--sizeFull) - var(--space8))
+  );
+  max-block-size: calc(var(--sizeViewport) - var(--space8));
+  overflow: auto;
+  padding: var(--space6);
+  border: var(--borderThin) solid var(--colorLine);
+  border-radius: var(--radiusCard);
+  background: var(--colorPanel);
+  color: var(--colorInk);
+  box-shadow: var(--shadowCard);
+}
+
+/* Styles the backdrop behind student dialog. */
+.studentDialog::backdrop {
+  background: var(--colorInk06);
+  backdrop-filter: blur(var(--space1));
+}
+
+/* Controls the layout and visual presentation of student invite dialog. */
+.studentInviteDialog {
+  box-sizing: border-box;
+  inline-size: min(
+    var(--sizeContentMax),
+    calc(var(--sizeFull) - var(--space8))
+  );
+  max-block-size: calc(var(--sizeViewport) - var(--space8));
+  overflow: auto;
+  padding: var(--space6);
+  border: var(--borderThin) solid var(--colorLine);
+  border-radius: var(--radiusCard);
+  background: var(--colorPanel);
+  color: var(--colorInk);
+  box-shadow: var(--shadowCard);
+}
+
+/* Styles the backdrop behind student invite dialog. */
+.studentInviteDialog::backdrop {
+  background: var(--colorInk06);
+  backdrop-filter: blur(var(--space1));
+}
+
+/* Controls the layout and visual presentation of student invite panel. */
+.studentInvitePanel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space5);
+}
+
+/* Controls the layout and visual presentation of invite header. */
+.inviteHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space4);
+}
+
+/* Controls the layout and visual presentation of invite header. */
+.inviteHeader h2 {
+  margin: var(--space2) var(--space0);
+  font-family: var(--fontFamilyDisplay);
+  font-size: var(--fontSizeSection);
+  font-weight: var(--fontWeightSemibold);
+  letter-spacing: -0.035em;
+}
+
+/* Controls the layout and visual presentation of invite header. */
+.inviteHeader p:last-child {
+  margin: var(--space0);
+  color: var(--colorInkMuted);
+  font-size: var(--fontSizeSmall);
+}
+
+/* Controls the layout and visual presentation of invite content. */
+.inviteContent {
+  display: grid;
+  grid-template-columns: auto minmax(var(--space0), 1fr);
+  align-items: center;
+  gap: var(--space5);
+}
+
+/* Controls the layout and visual presentation of invite qr frame. */
+.inviteQrFrame {
+  display: grid;
+  inline-size: var(--sizeStudentQr);
+  block-size: var(--sizeStudentQr);
+  place-items: center;
+  padding: var(--space3);
+  border: var(--borderThin) solid var(--colorLineSoft);
+  border-radius: var(--radiusMedium);
+  background: var(--colorPanel);
+}
+
+/* Controls the layout and visual presentation of invite qr frame. */
+.inviteQrFrame img,
+.inviteQrFrame canvas {
+  display: block;
+  max-inline-size: var(--sizeFull);
+  max-block-size: var(--sizeFull);
+}
+
+/* Controls the layout and visual presentation of invite share panel. */
+.inviteSharePanel {
+  display: flex;
+  min-inline-size: var(--space0);
+  flex-direction: column;
+  gap: var(--space3);
+}
+
+/* Controls the layout and visual presentation of invite link control. */
+.inviteLinkControl {
+  display: flex;
+  gap: var(--space2);
+}
+
+/* Controls the layout and visual presentation of invite link control. */
+.inviteLinkControl input {
+  box-sizing: border-box;
+  min-inline-size: var(--space0);
+  flex: 1;
+  padding: var(--space3);
+  border: var(--borderThin) solid var(--colorLineStrong);
+  border-radius: var(--radiusSmall);
+  background: var(--colorSurfaceSoft);
+  color: var(--colorInk);
+  font-size: var(--fontSizeTiny);
+}
+
+/* Controls the layout and visual presentation of invite link control and secondary action. */
+.inviteLinkControl .secondaryAction {
+  flex: 0 0 auto;
+  padding-inline: var(--space3);
+}
+
+/* Controls the layout and visual presentation of invite share copy. */
+.inviteShareCopy {
+  margin: var(--space0);
+  color: var(--colorInkMuted);
+  font-size: var(--fontSizeTiny);
+}
+
+/* Controls the layout and visual presentation of invite copy feedback. */
+.inviteCopyFeedback { min-block-size: var(--space4); margin: var(--space0); color: var(--colorSuccess); font-size: var(--fontSizeTiny); }
+
+/* Controls the layout and visual presentation of invite share actions. */
+.inviteShareActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space2);
+}
+
+/* Controls the layout and visual presentation of share action. */
+.shareAction {
+  display: inline-flex;
+  min-block-size: var(--space10);
+  align-items: center;
+  justify-content: center;
+  padding-inline: var(--space3);
+  border: var(--borderThin) solid var(--colorLine);
+  border-radius: var(--radiusSmall);
+  background: var(--colorPanel);
+  color: var(--colorInk);
+  font-size: var(--fontSizeTiny);
+  font-weight: var(--fontWeightSemibold);
+  text-decoration: none;
+}
+
+/* Shows hover feedback on share action. */
+.shareAction:hover {
+  border-color: var(--colorBrand);
+  background: var(--colorBrandWash);
+}
+
+/* Controls the layout and visual presentation of share whatsapp. */
+.shareWhatsapp {
+  border-color: var(--colorSuccess);
+  background: var(--colorSuccess);
+  color: var(--colorWhite);
+}
+
+/* Shows hover feedback on share whatsapp. */
+.shareWhatsapp:hover {
+  border-color: var(--colorSuccess);
+  background: var(--colorSuccess);
+}
+
+/* Controls the layout and visual presentation of invite actions. */
+.inviteActions {
+  padding-block-start: var(--space3);
+}
+
+/* Controls the layout and visual presentation of student form. */
+.studentForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space5);
+}
+
+/* Controls the layout and visual presentation of dialog header. */
+.dialogHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space4);
+}
+
+/* Controls the layout and visual presentation of dialog header. */
+.dialogHeader h2 {
+  margin: var(--space2) var(--space0);
+  font-family: var(--fontFamilyDisplay);
+  font-size: var(--fontSizeSection);
+  font-weight: var(--fontWeightSemibold);
+  letter-spacing: -0.035em;
+}
+
+/* Controls the layout and visual presentation of dialog header. */
+.dialogHeader p:last-child {
+  margin: var(--space0);
+  color: var(--colorInkMuted);
+  font-size: var(--fontSizeSmall);
+}
+
+/* Controls the layout and visual presentation of student header tools. */
+.studentHeaderTools {
+  display: flex;
+  align-items: center;
+  gap: var(--space4);
+  margin-inline-start: auto;
+}
+
+/* Controls the layout and visual presentation of student photo picker. */
+.studentPhotoPicker {
+  position: relative;
+  display: grid;
+  inline-size: var(--sizeStudentPhoto);
+  block-size: var(--sizeStudentPhoto);
+  flex: 0 0 auto;
+  place-items: center;
+  overflow: hidden;
+  border: var(--borderThin) dashed var(--colorLineStrong);
+  border-radius: var(--radiusMedium);
+  background: var(--colorSurfaceSoft);
+  color: var(--colorBlue);
+  cursor: pointer;
+}
+
+/* Highlights student photo picker when one of its controls has focus. */
+.studentPhotoPicker:hover,
+.studentPhotoPicker:focus-within {
+  border-color: var(--colorBrandDeep);
+  background: var(--colorBrandWash);
+}
+
+/* Controls the layout and visual presentation of student photo picker. */
+.studentPhotoPicker img {
+  display: block;
+  inline-size: var(--sizeFull);
+  block-size: var(--sizeFull);
+  object-fit: cover;
+}
+
+/* Hides student photo picker when its hidden attribute is set. */
+.studentPhotoPicker img[hidden] {
+  display: none;
+}
+
+/* Controls the layout and visual presentation of student photo placeholder. */
+.studentPhotoPlaceholder {
+  display: grid;
+  justify-items: center;
+  gap: var(--space1);
+  color: var(--colorBlue);
+  font-size: var(--fontSizeMicro);
+  font-weight: var(--fontWeightMedium);
+}
+
+/* Hides student photo placeholder when its hidden attribute is set. */
+.studentPhotoPlaceholder[hidden] {
+  display: none;
+}
+
+/* Controls the layout and visual presentation of student photo placeholder. */
+.studentPhotoPlaceholder svg {
+  inline-size: var(--sizeStudentPhotoIcon);
+  block-size: var(--sizeStudentPhotoIcon);
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: var(--iconStrokeWidth);
+}
+
+/* Controls the layout and visual presentation of student status field. */
+.studentStatusField {
+  inline-size: var(--sizeStudentStatus);
+}
+
+/* Controls the layout and visual presentation of dialog close. */
+.dialogClose {
+  display: grid;
+  inline-size: var(--space8);
+  block-size: var(--space8);
+  flex: 0 0 auto;
+  place-items: center;
+  border: var(--borderThin) solid var(--colorCloseLine);
+  border-radius: var(--radiusPill);
+  background: var(--colorCloseWash);
+  color: var(--colorCloseAccent);
+  font-size: var(--fontSizeLarge);
+  cursor: pointer;
+}
+
+/* Shows hover feedback on dialog close. */
+.dialogClose:hover {
+  background: var(--colorCloseWashHover);
+}
+
+/* Controls the layout and visual presentation of student form section. */
+.studentFormSection {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(var(--space0), 1fr));
+  gap: var(--space4);
+  margin: var(--space0);
+  padding: var(--space0);
+  border: 0;
+}
+
+/* Controls the layout and visual presentation of student form section. */
+.studentFormSection legend {
+  grid-column: 1 / -1;
+  inline-size: var(--sizeFull);
+  margin-block-end: var(--space1);
+  padding-block-end: var(--space2);
+  border-block-end: var(--borderThin) solid var(--colorLineSoft);
+  font-size: var(--fontSizeSmall);
+  font-weight: var(--fontWeightSemibold);
+}
+/* Name rows share the available form width while keeping the salutation control compact. */
+.studentFieldRow {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: var(--space4);
+}
+
+/* Controls the layout and visual presentation of student name row. */
+.studentNameRow {
+  grid-template-columns: var(--sizeStudentSalutation) repeat(
+      3,
+      minmax(var(--space0), 1fr)
+    );
+}
+
+/* Controls the layout and visual presentation of student address fields. */
+.studentAddressFields {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(2, minmax(var(--space0), 1fr));
+  gap: var(--space4);
+}
+
+/* Controls the layout and visual presentation of student field. */
+.studentField {
+  display: flex;
+  min-inline-size: var(--space0);
+  flex-direction: column;
+  gap: var(--space2);
+  color: var(--colorInk);
+  font-size: var(--fontSizeTiny);
+  font-weight: var(--fontWeightSemibold);
+}
+
+/* Controls the layout and visual presentation of student field. */
+.studentField > span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space1);
+}
+
+/* Controls the layout and visual presentation of student field. */
+.studentField i {
+  color: var(--colorDanger);
+  font-style: normal;
+}
+
+/* Controls the layout and visual presentation of student field. */
+.studentField small {
+  color: var(--colorInkMuted);
+  font-size: var(--fontSizeMicro);
+  font-weight: var(--fontWeightRegular);
+}
+
+/* Controls the layout and visual presentation of student field. */
+.studentField input,
+.studentField select,
+.studentField textarea {
+  box-sizing: border-box;
+  inline-size: var(--sizeFull);
+  min-block-size: var(--space10);
+  padding: var(--space3) var(--space4);
+  border: var(--borderThin) solid var(--colorLineStrong);
+  border-radius: var(--radiusSmall);
+  outline: 0;
+  background: var(--colorPanel);
+  color: var(--colorInk);
+  font: inherit;
+  font-size: var(--fontSizeSmall);
+  font-weight: var(--fontWeightRegular);
+}
+
+/* Controls the layout and visual presentation of student select control. */
+.studentSelectControl {
+  position: relative;
+  display: block;
+  inline-size: var(--sizeFull);
+}
+
+/* Controls the layout and visual presentation of student field. */
+.studentField select:not([multiple]) {
+  appearance: none;
+  padding-inline-end: var(--space12);
+}
+
+/* Controls the layout and visual presentation of student select arrow. */
+.studentSelectArrow {
+  position: absolute;
+  inset-block: var(--borderThin);
+  inset-inline-end: var(--borderThin);
+  display: grid;
+  inline-size: var(--space10);
+  place-items: center;
+  border-inline-start: var(--borderThin) solid var(--colorLineStrong);
+  border-radius: var(--space0) var(--radiusSmall) var(--radiusSmall)
+    var(--space0);
+  background: var(--colorPanel);
+  color: var(--colorInkMuted);
+  pointer-events: none;
+}
+
+/* Controls the layout and visual presentation of student select arrow. */
+.studentSelectArrow svg {
+  inline-size: var(--space5);
+  block-size: var(--space5);
+}
+
+/* Highlights student select control and student select arrow when one of its controls has focus. */
+.studentSelectControl:focus-within .studentSelectArrow {
+  border-inline-start-color: var(--colorBrandDeep);
+  color: var(--colorBrandDeep);
+}
+
+/* Controls the layout and visual presentation of salutation field and student select control. */
+.salutationField .studentSelectControl {
+  inline-size: var(--sizeStudentSalutation);
+  max-inline-size: var(--sizeFull);
+}
+
+/* Controls the layout and visual presentation of student field. */
+.studentField select[multiple] {
+  min-block-size: calc(var(--space10) * 3);
+  padding: var(--space2);
+}
+
+/* Controls the layout and visual presentation of student field. */
+.studentField textarea {
+  min-block-size: var(--space12);
+  resize: vertical;
+}
+
+/* Shows focus feedback on student field. */
+.studentField input:focus,
+.studentField select:focus,
+.studentField textarea:focus {
+  border-color: var(--colorBrandDeep);
+  box-shadow: 0 0 0 var(--borderMedium) var(--colorBrandWash);
+}
+
+/* Controls the layout and visual presentation of field wide. */
+.fieldWide {
+  grid-column: 1 / -1;
+}
+
+/* Controls the layout and visual presentation of module choices and instructor choices. */
+.moduleChoices,
+.instructorChoices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space2);
+}
+
+/* Controls the layout and visual presentation of module choices and instructor choices. */
+.moduleChoices label,
+.instructorChoices label {
+  display: inline-flex;
+  min-block-size: var(--space8);
+  align-items: center;
+  gap: var(--space2);
+  padding-inline: var(--space3);
+  border: var(--borderThin) solid var(--colorLine);
+  border-radius: var(--radiusPill);
+  background: var(--colorSurfaceSoft);
+  color: var(--colorInkMuted);
+  font-size: var(--fontSizeTiny);
+  font-weight: var(--fontWeightMedium);
+  cursor: pointer;
+}
+
+/* Controls the layout and visual presentation of module choices and instructor choices. */
+.moduleChoices input,
+.instructorChoices input {
+  inline-size: var(--space4);
+  block-size: var(--space4);
+  min-block-size: var(--space0);
+  margin: var(--space0);
+  padding: var(--space0);
+  accent-color: var(--colorBrandDeep);
+}
+
+/* Controls the layout and visual presentation of student form feedback. */
+.studentFormFeedback {
+  min-block-size: var(--space4);
+  margin: var(--space0);
+  color: var(--colorDanger);
+  font-size: var(--fontSizeTiny);
+}
+
+/* Controls the layout and visual presentation of dialog actions. */
+.dialogActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space3);
+  padding-block-start: var(--space4);
+  border-block-start: var(--borderThin) solid var(--colorLineSoft);
+}
+
+/* Controls the layout and visual presentation of dialog actions and secondary action. */
+.dialogActions .secondaryAction,
+.dialogActions .primaryAction {
+  min-block-size: var(--space10);
+}
+
+/* Controls the layout and visual presentation of dialog actions and primary action. */
+.dialogActions .primaryAction {
+  padding-inline: var(--space5);
+}
+
+/* Controls the layout and visual presentation of students main and workspace footer. */
+.studentsMain .workspaceFooter {
+  margin-block-start: var(--space8);
+}
+@media (max-width: 52rem) {
+  /* Controls the layout and visual presentation of student name row. */
+  .studentNameRow {
+    grid-template-columns: repeat(2, minmax(var(--space0), 1fr));
+  }
+  /* Controls the layout and visual presentation of students header and student toolbar. */
+  .studentsHeader,
+  .studentToolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  /* Controls the layout and visual presentation of students header and primary action. */
+  .studentsHeader .primaryAction {
+    align-self: flex-start;
+  }
+  /* Controls the layout and visual presentation of status filters. */
+  .statusFilters {
+    justify-content: flex-start;
+  }
+  /* Controls the layout and visual presentation of student dialog. */
+  .studentDialog {
+    inline-size: calc(var(--sizeFull) - var(--space4));
+    max-block-size: calc(var(--sizeViewport) - var(--space4));
+    padding: var(--space4);
+  }
+  /* Controls the layout and visual presentation of student invite dialog. */
+  .studentInviteDialog {
+    inline-size: calc(var(--sizeFull) - var(--space4));
+    max-block-size: calc(var(--sizeViewport) - var(--space4));
+    padding: var(--space4);
+  }
+  /* Controls the layout and visual presentation of dialog header. */
+  .dialogHeader {
+    flex-wrap: wrap;
+  }
+  /* Controls the layout and visual presentation of student header tools. */
+  .studentHeaderTools {
+    order: 3;
+    inline-size: var(--sizeFull);
+    justify-content: flex-end;
+  }
+}
+@media (max-width: 36rem) {
+  /* Controls the layout and visual presentation of student workspace. */
+  .studentWorkspace {
+    padding: var(--space3);
+  }
+  /* Controls the layout and visual presentation of student form section. */
+  .studentFormSection {
+    grid-template-columns: 1fr;
+  }
+  /* Controls the layout and visual presentation of student field row. */
+  .studentFieldRow {
+    grid-template-columns: 1fr;
+  }
+  /* Controls the layout and visual presentation of student address fields. */
+  .studentAddressFields {
+    grid-template-columns: 1fr;
+  }
+  /* Controls the layout and visual presentation of student header tools. */
+  .studentHeaderTools {
+    justify-content: flex-start;
+  }
+  /* Controls the layout and visual presentation of student status field. */
+  .studentStatusField {
+    flex: 1;
+  }
+  /* Controls the layout and visual presentation of invite content. */
+  .inviteContent {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+  /* Controls the layout and visual presentation of invite share panel. */
+  .inviteSharePanel {
+    inline-size: var(--sizeFull);
+  }
+  /* Controls the layout and visual presentation of invite link control. */
+  .inviteLinkControl {
+    flex-direction: column;
+  }
+  /* Controls the layout and visual presentation of invite link control and secondary action. */
+  .inviteLinkControl .secondaryAction {
+    inline-size: var(--sizeFull);
+  }
+  /* Controls the layout and visual presentation of invite share actions. */
+  .inviteShareActions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  /* Controls the layout and visual presentation of share action. */
+  .shareAction {
+    inline-size: var(--sizeFull);
+    box-sizing: border-box;
+  }
+  /* Controls the layout and visual presentation of field wide. */
+  .fieldWide {
+    grid-column: auto;
+  }
+  /* Controls the layout and visual presentation of dialog actions. */
+  .dialogActions {
+    flex-direction: column-reverse;
+  }
+  /* Controls the layout and visual presentation of dialog actions. */
+  .dialogActions button {
+    inline-size: var(--sizeFull);
+  }
+}
+
+/* Hold-to-delete requires an intentional press and leaves a short undo window before removal is final. */
+.studentRowActions { display: flex; align-items: center; justify-content: flex-end; gap: var(--space2); }
+
+/* Controls the layout and visual presentation of delete student button. */
+.deleteStudentButton { position: relative; isolation: isolate; display: inline-flex; min-block-size: var(--space8); align-items: center; justify-content: center; gap: var(--space1); overflow: hidden; padding-inline: var(--space2); border: var(--borderThin) solid var(--colorCloseLine); border-radius: var(--radiusSmall); background: var(--colorCloseWash); color: var(--colorCloseAccent); font-size: var(--fontSizeTiny); font-weight: var(--fontWeightSemibold); cursor: pointer; touch-action: none; user-select: none; }
+
+/* Adds a decorative or layered element for delete student button. */
+.deleteStudentButton::before { position: absolute; z-index: 0; inset: var(--borderThin); border-radius: inherit; background: var(--colorCloseAccent); content: ""; pointer-events: none; transform: scaleX(0); transform-origin: left center; }
+
+/* Controls the layout and visual presentation of delete student button and is holding. */
+.deleteStudentButton.isHolding { color: var(--colorWhite); }
+
+/* Adds a decorative or layered element for delete student button and is holding. */
+.deleteStudentButton.isHolding::before { animation: studentDeleteHoldFill var(--durationStudentDeleteHold) linear forwards; }
+
+/* Controls the layout and visual presentation of delete student button. */
+.deleteStudentButton > svg, .deleteStudentButton > [data-delete-label] { position: relative; z-index: 1; }
+
+/* Controls the layout and visual presentation of delete student button. */
+.deleteStudentButton svg { inline-size: var(--space4); block-size: var(--space4); }
+
+/* Shows hover feedback on delete student button and is holding. */
+.deleteStudentButton:hover, .deleteStudentButton.isHolding { border-color: var(--colorCloseAccent); background: var(--colorCloseWashHover); }
+@keyframes studentDeleteHoldFill {
+/* Defines the to keyframe for the current animation. */
+to { transform: scaleX(1); } }
+
+/* Controls the layout and visual presentation of delete confirm dialog. */
+.deleteConfirmDialog { box-sizing: border-box; inline-size: min(var(--sizeContentMax), calc(var(--sizeFull) - var(--space8))); max-block-size: calc(var(--sizeViewport) - var(--space8)); overflow: auto; padding: var(--space6); border: var(--borderThin) solid var(--colorLine); border-radius: var(--radiusCard); background: var(--colorPanel); color: var(--colorInk); box-shadow: var(--shadowCard); }
+
+/* Styles the backdrop behind delete confirm dialog. */
+.deleteConfirmDialog::backdrop { background: var(--colorInk06); backdrop-filter: blur(var(--space1)); }
+
+/* Controls the layout and visual presentation of delete confirm panel. */
+.deleteConfirmPanel { display: flex; flex-direction: column; gap: var(--space4); }
+
+/* Controls the layout and visual presentation of delete confirm header. */
+.deleteConfirmHeader { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space4); }
+
+/* Controls the layout and visual presentation of delete confirm header. */
+.deleteConfirmHeader h2 { margin: var(--space2) var(--space0); font-family: var(--fontFamilyDisplay); font-size: var(--fontSizeSection); font-weight: var(--fontWeightSemibold); }
+
+/* Controls the layout and visual presentation of delete confirm header. */
+.deleteConfirmHeader p:last-child { margin: var(--space0); color: var(--colorInkMuted); font-size: var(--fontSizeSmall); }
+
+/* Controls the layout and visual presentation of delete student details. */
+.deleteStudentDetails { display: grid; gap: var(--space2); margin: var(--space0); padding: var(--space4); border: var(--borderThin) solid var(--colorLineSoft); border-radius: var(--radiusMedium); background: var(--colorSurfaceSoft); }
+
+/* Controls the layout and visual presentation of delete student details. */
+.deleteStudentDetails > div { display: grid; grid-template-columns: minmax(var(--sizeStudentSalutation), var(--ratioStudentDeleteLabel)) minmax(var(--space0), var(--ratioStudentDeleteValue)); gap: var(--space3); padding-block: var(--space1); }
+
+/* Controls the layout and visual presentation of delete student details. */
+.deleteStudentDetails dt { color: var(--colorInkMuted); font-size: var(--fontSizeTiny); }
+
+/* Controls the layout and visual presentation of delete student details. */
+.deleteStudentDetails dd { margin: var(--space0); color: var(--colorInk); font-size: var(--fontSizeTiny); font-weight: var(--fontWeightSemibold); overflow-wrap: anywhere; }
+
+/* Controls the layout and visual presentation of delete confirm note. */
+.deleteConfirmNote { margin: var(--space0); color: var(--colorInkMuted); font-size: var(--fontSizeTiny); }
+
+/* Controls the layout and visual presentation of delete confirm actions. */
+.deleteConfirmActions { align-items: center; }
+
+/* Controls the layout and visual presentation of delete confirm button. */
+.deleteConfirmButton { min-block-size: var(--space10); padding-inline: var(--space4); border: var(--borderThin) solid var(--colorCloseAccent); border-radius: var(--radiusSmall); background: var(--colorCloseAccent); color: var(--colorWhite); font-size: var(--fontSizeSmall); font-weight: var(--fontWeightSemibold); cursor: pointer; }
+
+/* Shows hover feedback on delete confirm button. */
+.deleteConfirmButton:hover { background: var(--colorDanger); }
+
+/* Controls the layout and visual presentation of delete undo toast. */
+.deleteUndoToast { position: fixed; z-index: 12; inset-inline-start: var(--space4); inset-inline-end: var(--space4); inset-block-end: var(--space6); display: flex; inline-size: max-content; max-inline-size: calc(var(--sizeFull) - var(--space8)); align-items: center; justify-content: space-between; gap: var(--space4); margin-inline: auto; padding: var(--space3) var(--space4); border: var(--borderThin) solid var(--colorNightSoft); border-radius: var(--radiusPill); background: var(--colorNight); color: var(--colorWhite); box-shadow: var(--shadowCard); font-size: var(--fontSizeSmall); }
+
+/* Hides delete undo toast when its hidden attribute is set. */
+.deleteUndoToast[hidden] { display: none; }
+
+/* Controls the layout and visual presentation of delete undo toast. */
+.deleteUndoToast button { flex: 0 0 auto; padding: var(--space2) var(--space3); border: 0; border-radius: var(--radiusPill); background: var(--colorBrand); color: var(--colorInk); font-size: var(--fontSizeTiny); font-weight: var(--fontWeightBold); cursor: pointer; }
+@media (max-width: 52rem) {
+/* Controls the layout and visual presentation of delete confirm dialog. */
+.deleteConfirmDialog { inline-size: calc(var(--sizeFull) - var(--space4)); max-block-size: calc(var(--sizeViewport) - var(--space4)); padding: var(--space4); } }
+@media (max-width: 36rem) {
+/* Controls the layout and visual presentation of delete student details. */
+.deleteStudentDetails > div { grid-template-columns: 1fr; gap: var(--space1); }
+/* Controls the layout and visual presentation of student row actions. */
+.studentRowActions { flex-direction: column; }
+/* Controls the layout and visual presentation of delete undo toast. */
+.deleteUndoToast { inline-size: calc(var(--sizeFull) - var(--space8)); max-inline-size: none; border-radius: var(--radiusMedium); } }

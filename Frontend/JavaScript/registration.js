@@ -1,27 +1,29 @@
-// School registration preview: validate the onboarding route locally until the institution service is ready.
-const registrationForm = document.getElementById("registrationForm");
-const registrationResult = document.getElementById("registrationResult");
-const registrationReview = document.getElementById("registrationReview");
-const registrationHeader = document.querySelector(".registrationHeader");
-const registrationFeedback = document.getElementById("registrationFeedback");
-const institutionCountry = document.getElementById("institutionCountry");
-const institutionRegion = document.getElementById("institutionRegion");
-const regionLabel = document.getElementById("regionLabel");
-const adminPassword = document.getElementById("adminPassword");
-const confirmPassword = document.getElementById("confirmPassword");
-let registrationPayload = null;
+// File purpose: validates the school registration flow, fills country-specific regions, and presents the local review and result steps.
 
-// Set country-aware address hints for India and Sri Lanka while keeping one shared institution form.
-institutionCountry.addEventListener("change", () => {
-  const isIndia = institutionCountry.value === "India";
+// Rebuild the region list whenever the country changes and initialize it for browser autofill.
+function updateInstitutionRegions() {
+  const country = institutionCountry.value;
+  const regions = registrationRegionsByCountry[country] || [];
+  const isIndia = country === "India";
   regionLabel.textContent = isIndia ? "State / Union territory" : "Province";
-  institutionRegion.placeholder = isIndia
-    ? "e.g. Tamil Nadu"
-    : "e.g. Northern Province";
-  document.getElementById("adminMobile").placeholder = isIndia
-    ? "+91 mobile number"
-    : "+94 mobile number";
-});
+  institutionRegion.replaceChildren();
+  const placeholderOption = document.createElement("option");
+  placeholderOption.value = "";
+  placeholderOption.disabled = true;
+  placeholderOption.selected = true;
+  placeholderOption.textContent = country ? "Select a region" : "Select a country first";
+  institutionRegion.append(placeholderOption);
+  regions.forEach((region) => {
+    const regionOption = document.createElement("option");
+    regionOption.value = region;
+    regionOption.textContent = region;
+    institutionRegion.append(regionOption);
+  });
+  institutionRegion.disabled = regions.length === 0;
+}
+
+institutionCountry.addEventListener("change", updateInstitutionRegions);
+updateInstitutionRegions();
 
 // Confirm the two password fields match before showing the local review-ready state.
 confirmPassword.addEventListener("input", () => {

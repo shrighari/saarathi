@@ -1,9 +1,12 @@
+/* File purpose: Styles the driving school registration form, review step, and result state. */
 /* School onboarding page: mirror the Saarathi login visual language and shared token system. */
 html,
 body {
   min-block-size: 100%;
   margin: var(--space0);
 }
+
+/* Controls the layout and visual presentation of body. */
 body {
   background: var(--colorCanvas);
   color: var(--colorInk);
@@ -11,17 +14,20 @@ body {
   font-size: var(--fontSizeBase);
   line-height: var(--lineHeightBody);
 }
+
+/* Controls the layout and visual presentation of button and input. */
 button,
 input,
 select {
   font: inherit;
 }
+
+/* Controls the layout and visual presentation of registration shell. */
 .registrationShell {
   display: grid;
-  grid-template-columns: minmax(
-      var(--sizeRegistrationBrandMin),
-      var(--ratioRegistrationBrand)
-    ) minmax(var(--space0), var(--ratioRegistrationForm));
+  grid-template-columns:
+    minmax(var(--sizeRegistrationBrandMin), var(--ratioRegistrationBrand))
+    minmax(var(--space0), var(--ratioRegistrationForm));
   min-block-size: var(--sizeViewport);
   max-inline-size: var(--sizePageMax);
   margin-inline: auto;
@@ -41,6 +47,9 @@ select {
     var(--sizeBrandPanelBottom);
   background: var(--gradientRoadSky);
 }
+
+
+/* Controls the layout and visual presentation of registration brand lockup. */
 .registrationBrandLockup {
   display: inline-flex;
   align-self: stretch;
@@ -50,16 +59,22 @@ select {
   color: var(--colorInk);
   text-decoration: none;
 }
+
+/* Controls the layout and visual presentation of registration brand lockup. */
 .registrationBrandLockup img {
   inline-size: var(--sizeLogo);
   block-size: var(--sizeLogo);
   border-radius: var(--radiusSmall);
   object-fit: contain;
 }
+
+/* Controls the layout and visual presentation of registration brand copy. */
 .registrationBrandCopy {
   max-inline-size: var(--sizeContentMax);
   margin-block-start: var(--sizeHeroTopSpace);
 }
+
+/* Controls the layout and visual presentation of registration eyebrow and registration form eyebrow. */
 .registrationEyebrow,
 .registrationFormEyebrow {
   margin: var(--space0);
@@ -68,6 +83,8 @@ select {
   font-weight: var(--fontWeightBold);
   letter-spacing: 0.16em;
 }
+
+/* Controls the layout and visual presentation of registration brand copy. */
 .registrationBrandCopy h1 {
   margin: var(--space5) var(--space0) var(--space4);
   font-family: var(--fontFamilyDisplay);
@@ -76,9 +93,13 @@ select {
   letter-spacing: -0.055em;
   line-height: var(--lineHeightTight);
 }
+
+/* Controls the layout and visual presentation of registration brand copy. */
 .registrationBrandCopy h1 span {
   color: var(--colorBrandDeep);
 }
+
+/* Controls the layout and visual presentation of registration brand copy. */
 .registrationBrandCopy > p:last-child {
   max-inline-size: var(--sizeBrandDescription);
   margin: var(--space0);
@@ -86,6 +107,8 @@ select {
   font-size: var(--fontSizeLarge);
   line-height: 1.7;
 }
+
+/* Controls the layout and visual presentation of registration steps. */
 .registrationSteps {
   display: flex;
   align-items: center;
@@ -93,6 +116,8 @@ select {
   margin-block-start: auto;
   padding-block-end: var(--space8);
 }
+
+/* Controls the layout and visual presentation of registration step. */
 .registrationStep {
   display: flex;
   align-items: center;
@@ -101,6 +126,8 @@ select {
   font-size: var(--fontSizeTiny);
   white-space: nowrap;
 }
+
+/* Controls the layout and visual presentation of registration step. */
 .registrationStep i {
   display: grid;
   inline-size: var(--space6);
@@ -114,20 +141,28 @@ select {
   font-style: normal;
   font-weight: var(--fontWeightBold);
 }
+
+/* Controls the layout and visual presentation of registration step and is current. */
 .registrationStep.isCurrent {
   color: var(--colorInk);
   font-weight: var(--fontWeightSemibold);
 }
+
+/* Controls the layout and visual presentation of registration step and is current. */
 .registrationStep.isCurrent i {
   border-color: var(--colorBrand);
   background: var(--colorBrand);
   color: var(--colorInk);
 }
+
+/* Controls the layout and visual presentation of step line. */
 .stepLine {
   inline-size: var(--space6);
   block-size: var(--borderThin);
   background: var(--colorLineStrong);
 }
+
+/* Controls the layout and visual presentation of registration brand footer. */
 .registrationBrandFooter {
   margin: var(--space0);
   color: var(--colorInkMuted);
@@ -141,11 +176,15 @@ select {
   padding: var(--space6) var(--sizeRegistrationInset);
   background: var(--colorPanel);
 }
+
+/* Controls the layout and visual presentation of registration content. */
 .registrationContent {
   inline-size: min(var(--sizeFull), var(--sizeRegistrationForm));
   margin: var(--space0) auto;
   padding-block: var(--space4) var(--space8);
 }
+
+/* Controls the layout and visual presentation of back to login. */
 .backToLogin {
   display: inline-flex;
   align-items: center;
@@ -154,16 +193,24 @@ select {
   font-size: var(--fontSizeSmall);
   text-decoration: none;
 }
+
+/* Shows hover feedback on back to login. */
 .backToLogin:hover {
   color: var(--colorBlue);
 }
+
+/* Controls the layout and visual presentation of back to login. */
 .backToLogin svg {
   inline-size: var(--space5);
   block-size: var(--space5);
 }
+
+/* Controls the layout and visual presentation of registration header. */
 .registrationHeader {
   margin-block: var(--space8) var(--space6);
 }
+
+/* Controls the layout and visual presentation of registration header and registration result. */
 .registrationHeader h2,
 .registrationResult h2 {
   margin: var(--space2) var(--space0);
@@ -173,30 +220,118 @@ select {
   letter-spacing: -0.04em;
   line-height: var(--lineHeightTight);
 }
+
+/* Controls the layout and visual presentation of registration header and registration result. */
 .registrationHeader > p:last-child,
 .registrationResult > p:not(.registrationFormEyebrow) {
   margin: var(--space0);
   color: var(--colorInkMuted);
   font-size: var(--fontSizeSmall);
 }
+
+/* Controls the layout and visual presentation of registration form. */
 .registrationForm {
   display: flex;
   flex-direction: column;
   gap: var(--space5);
 }
-.registrationForm[hidden], .registrationHeader[hidden], .registrationResult[hidden] { display: none; }
-.registrationReview { padding-block-start: var(--space2); }
-.registrationReview[hidden] { display: none; }
-.registrationReview h2 { margin: var(--space2) var(--space0); font-family: var(--fontFamilyDisplay); font-size: var(--fontSizeSection); font-weight: var(--fontWeightSemibold); letter-spacing: -0.04em; }
-.reviewIntro { margin: var(--space0) var(--space0) var(--space5); color: var(--colorInkMuted); font-size: var(--fontSizeSmall); }
-.reviewDetails { display: grid; grid-template-columns: repeat(2, minmax(var(--space0), 1fr)); gap: var(--space3); margin: var(--space0); padding: var(--space4); border: var(--borderThin) solid var(--colorLineSoft); border-radius: var(--radiusMedium); background: var(--colorSurfaceSoft); }
-.reviewDetails div { min-inline-size: var(--space0); }
-.reviewDetails dt { color: var(--colorInkMuted); font-size: var(--fontSizeTiny); }
-.reviewDetails dd { overflow-wrap: anywhere; margin: var(--space1) var(--space0) var(--space0); color: var(--colorInk); font-size: var(--fontSizeSmall); font-weight: var(--fontWeightSemibold); }
-.reviewActions { display: flex; gap: var(--space3); margin-block-start: var(--space5); }
-.reviewActions .registrationSubmit { flex: 1; }
-.reviewEdit { min-block-size: var(--sizeButton); padding-inline: var(--space5); border: var(--borderThin) solid var(--colorLine); border-radius: var(--radiusSmall); background: var(--colorPanel); color: var(--colorInk); font-size: var(--fontSizeSmall); font-weight: var(--fontWeightSemibold); cursor: pointer; }
-.reviewEdit:hover { background: var(--colorSurfaceSoft); }
+
+/* Hides registration form and registration header when its hidden attribute is set. */
+.registrationForm[hidden],
+.registrationHeader[hidden],
+.registrationResult[hidden] {
+  display: none;
+}
+
+/* Controls the layout and visual presentation of registration review. */
+.registrationReview {
+  padding-block-start: var(--space2);
+}
+
+/* Hides registration review when its hidden attribute is set. */
+.registrationReview[hidden] {
+  display: none;
+}
+
+/* Controls the layout and visual presentation of registration review. */
+.registrationReview h2 {
+  margin: var(--space2) var(--space0);
+  font-family: var(--fontFamilyDisplay);
+  font-size: var(--fontSizeSection);
+  font-weight: var(--fontWeightSemibold);
+  letter-spacing: -0.04em;
+}
+
+/* Controls the layout and visual presentation of review intro. */
+.reviewIntro {
+  margin: var(--space0) var(--space0) var(--space5);
+  color: var(--colorInkMuted);
+  font-size: var(--fontSizeSmall);
+}
+
+/* Controls the layout and visual presentation of review details. */
+.reviewDetails {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(var(--space0), 1fr));
+  gap: var(--space3);
+  margin: var(--space0);
+  padding: var(--space4);
+  border: var(--borderThin) solid var(--colorLineSoft);
+  border-radius: var(--radiusMedium);
+  background: var(--colorSurfaceSoft);
+}
+
+/* Controls the layout and visual presentation of review details. */
+.reviewDetails div {
+  min-inline-size: var(--space0);
+}
+
+/* Controls the layout and visual presentation of review details. */
+.reviewDetails dt {
+  color: var(--colorInkMuted);
+  font-size: var(--fontSizeTiny);
+}
+
+/* Controls the layout and visual presentation of review details. */
+.reviewDetails dd {
+  overflow-wrap: anywhere;
+  margin: var(--space1) var(--space0) var(--space0);
+  color: var(--colorInk);
+  font-size: var(--fontSizeSmall);
+  font-weight: var(--fontWeightSemibold);
+}
+
+/* Controls the layout and visual presentation of review actions. */
+.reviewActions {
+  display: flex;
+  gap: var(--space3);
+  margin-block-start: var(--space5);
+}
+
+/* Controls the layout and visual presentation of review actions and registration submit. */
+.reviewActions .registrationSubmit {
+  flex: 1;
+}
+
+/* Controls the layout and visual presentation of review edit. */
+.reviewEdit {
+  min-block-size: var(--sizeButton);
+  padding-inline: var(--space5);
+  border: var(--borderThin) solid var(--colorLine);
+  border-radius: var(--radiusSmall);
+  background: var(--colorPanel);
+  color: var(--colorInk);
+  font-size: var(--fontSizeSmall);
+  font-weight: var(--fontWeightSemibold);
+  cursor: pointer;
+}
+
+/* Shows hover feedback on review edit. */
+.reviewEdit:hover {
+  background: var(--colorSurfaceSoft);
+}
+
+/* Controls the layout and visual presentation of form section. */
 .formSection {
   display: grid;
   grid-template-columns: repeat(2, minmax(var(--space0), 1fr));
@@ -205,6 +340,8 @@ select {
   padding: var(--space0);
   border: 0;
 }
+
+/* Controls the layout and visual presentation of form section. */
 .formSection legend {
   grid-column: 1 / -1;
   inline-size: var(--sizeFull);
@@ -214,9 +351,13 @@ select {
   font-size: var(--fontSizeSmall);
   font-weight: var(--fontWeightSemibold);
 }
+
+/* Controls the layout and visual presentation of admin section. */
 .adminSection legend {
   margin-block-start: var(--space2);
 }
+
+/* Controls the layout and visual presentation of registration field. */
 .registrationField {
   display: flex;
   min-inline-size: var(--space0);
@@ -226,18 +367,32 @@ select {
   font-size: var(--fontSizeTiny);
   font-weight: var(--fontWeightSemibold);
 }
+
+/* Controls the layout and visual presentation of registration field and required mark. */
 .registrationField .requiredMark {
   color: var(--colorDanger);
 }
-.registrationField .fieldLabel { display: inline-flex; align-items: center; gap: var(--space1); }
+
+/* Controls the layout and visual presentation of registration field and field label. */
+.registrationField .fieldLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space1);
+}
+
+/* Controls the layout and visual presentation of registration field and field hint. */
 .registrationField .fieldHint {
   color: var(--colorInkMuted);
   font-size: var(--fontSizeMicro);
   font-weight: var(--fontWeightRegular);
 }
+
+/* Controls the layout and visual presentation of field wide. */
 .fieldWide {
   grid-column: 1 / -1;
 }
+
+/* Controls the layout and visual presentation of registration field. */
 .registrationField input,
 .registrationField select {
   box-sizing: border-box;
@@ -252,23 +407,67 @@ select {
   font-size: var(--fontSizeSmall);
   font-weight: var(--fontWeightRegular);
 }
-.registrationField select { appearance: none; padding-inline-end: var(--space12); }
-.selectControl { position: relative; display: block; inline-size: var(--sizeFull); }
-.selectArrow { position: absolute; inset-block: var(--borderThin); inset-inline-end: var(--borderThin); display: grid; inline-size: var(--space10); place-items: center; border-inline-start: var(--borderThin) solid var(--colorLineStrong); border-radius: var(--space0) var(--radiusSmall) var(--radiusSmall) var(--space0); background: var(--colorPanel); color: var(--colorInkMuted); pointer-events: none; }
-.selectArrow svg { inline-size: var(--space5); block-size: var(--space5); }
-.selectControl:focus-within .selectArrow { border-inline-start-color: var(--colorBrandDeep); color: var(--colorBrandDeep); }
+
+/* Controls the layout and visual presentation of registration field. */
+.registrationField select {
+  appearance: none;
+  padding-inline-end: var(--space12);
+}
+
+/* Controls the layout and visual presentation of select control. */
+.selectControl {
+  position: relative;
+  display: block;
+  inline-size: var(--sizeFull);
+}
+
+/* Controls the layout and visual presentation of select arrow. */
+.selectArrow {
+  position: absolute;
+  inset-block: var(--borderThin);
+  inset-inline-end: var(--borderThin);
+  display: grid;
+  inline-size: var(--space10);
+  place-items: center;
+  border-inline-start: var(--borderThin) solid var(--colorLineStrong);
+  border-radius: var(--space0) var(--radiusSmall) var(--radiusSmall)
+    var(--space0);
+  background: var(--colorPanel);
+  color: var(--colorInkMuted);
+  pointer-events: none;
+}
+
+/* Controls the layout and visual presentation of select arrow. */
+.selectArrow svg {
+  inline-size: var(--space5);
+  block-size: var(--space5);
+}
+
+/* Highlights select control and select arrow when one of its controls has focus. */
+.selectControl:focus-within .selectArrow {
+  border-inline-start-color: var(--colorBrandDeep);
+  color: var(--colorBrandDeep);
+}
+
+/* Styles the placeholder text in registration field. */
 .registrationField input::placeholder {
   color: var(--colorPlaceholder);
 }
+
+/* Shows focus feedback on registration field. */
 .registrationField input:focus,
 .registrationField select:focus {
   border-color: var(--colorBrandDeep);
   box-shadow: 0 0 0 var(--borderMedium) var(--colorBrandWash);
 }
+
+/* Controls the layout and visual presentation of registration field and is invalid. */
 .registrationField input.isInvalid,
 .registrationField select.isInvalid {
   border-color: var(--colorDanger);
 }
+
+/* Controls the layout and visual presentation of registration consent. */
 .registrationConsent {
   display: flex;
   align-items: flex-start;
@@ -276,18 +475,24 @@ select {
   color: var(--colorInkMuted);
   font-size: var(--fontSizeTiny);
 }
+
+/* Controls the layout and visual presentation of registration consent. */
 .registrationConsent input {
   inline-size: var(--space4);
   block-size: var(--space4);
   flex: 0 0 auto;
   accent-color: var(--colorBrandDeep);
 }
+
+/* Controls the layout and visual presentation of registration feedback. */
 .registrationFeedback {
   min-block-size: var(--space4);
   margin: calc(-1 * var(--space3)) var(--space0) var(--space0);
   color: var(--colorDanger);
   font-size: var(--fontSizeTiny);
 }
+
+/* Controls the layout and visual presentation of registration submit. */
 .registrationSubmit {
   display: flex;
   min-block-size: var(--sizeButton);
@@ -302,9 +507,13 @@ select {
   box-shadow: var(--shadowBrand);
   cursor: pointer;
 }
+
+/* Shows hover feedback on registration submit. */
 .registrationSubmit:hover {
   background: var(--colorBrandDeep);
 }
+
+/* Controls the layout and visual presentation of registration security note. */
 .registrationSecurityNote {
   display: flex;
   align-items: center;
@@ -314,11 +523,15 @@ select {
   color: var(--colorInkMuted);
   font-size: var(--fontSizeTiny);
 }
+
+/* Controls the layout and visual presentation of registration security note. */
 .registrationSecurityNote svg {
   inline-size: var(--space4);
   block-size: var(--space4);
   color: var(--colorSuccess);
 }
+
+/* Controls the layout and visual presentation of registration footer. */
 .registrationFooter {
   display: flex;
   align-items: center;
@@ -329,6 +542,8 @@ select {
   color: var(--colorInkMuted);
   font-size: var(--fontSizeTiny);
 }
+
+/* Controls the layout and visual presentation of footer divider. */
 .footerDivider {
   inline-size: var(--borderThin);
   block-size: var(--space3);
@@ -345,6 +560,8 @@ select {
   box-shadow: var(--shadowSurface);
   text-align: center;
 }
+
+/* Controls the layout and visual presentation of result mark. */
 .resultMark {
   display: grid;
   inline-size: var(--sizeRegistrationMark);
@@ -355,13 +572,19 @@ select {
   background: var(--colorSuccessWash);
   color: var(--colorSuccess);
 }
+
+/* Controls the layout and visual presentation of result mark. */
 .resultMark svg {
   inline-size: var(--space8);
   block-size: var(--space8);
 }
+
+/* Controls the layout and visual presentation of registration result and registration form eyebrow. */
 .registrationResult .registrationFormEyebrow {
   color: var(--colorSuccess);
 }
+
+/* Controls the layout and visual presentation of result notice. */
 .resultNotice {
   display: flex;
   flex-direction: column;
@@ -374,9 +597,13 @@ select {
   font-size: var(--fontSizeTiny);
   text-align: start;
 }
+
+/* Controls the layout and visual presentation of result notice. */
 .resultNotice strong {
   color: var(--colorWarning);
 }
+
+/* Controls the layout and visual presentation of result back link. */
 .resultBackLink {
   display: inline-flex;
   min-block-size: var(--space10);
@@ -390,50 +617,63 @@ select {
   font-weight: var(--fontWeightSemibold);
   text-decoration: none;
 }
+
+/* Shows keyboard focus on the selected interface elements. */
 :focus-visible {
   outline: var(--borderMedium) solid var(--colorBrandDeep);
   outline-offset: var(--space1);
 }
 @media (max-width: 58rem) {
+  /* Controls the layout and visual presentation of registration shell. */
   .registrationShell {
     grid-template-columns: 1fr;
   }
+  /* Controls the layout and visual presentation of registration brand. */
   .registrationBrand {
     position: relative;
     min-block-size: auto;
     padding: var(--space4) var(--sizeRegistrationInset);
   }
+  /* Controls the layout and visual presentation of registration brand copy and registration steps. */
   .registrationBrandCopy,
   .registrationSteps,
   .registrationBrandFooter {
     display: none;
   }
+  /* Controls the layout and visual presentation of registration brand lockup. */
   .registrationBrandLockup img {
     inline-size: var(--space10);
     block-size: var(--space10);
   }
+  /* Controls the layout and visual presentation of registration panel. */
   .registrationPanel {
     padding-block-start: var(--space4);
   }
 }
 @media (max-width: 38rem) {
+  /* Controls the layout and visual presentation of registration panel. */
   .registrationPanel {
     padding-inline: var(--space4);
   }
+  /* Controls the layout and visual presentation of registration header. */
   .registrationHeader {
     margin-block: var(--space6) var(--space5);
   }
+  /* Controls the layout and visual presentation of form section. */
   .formSection {
     grid-template-columns: 1fr;
     gap: var(--space3);
   }
+  /* Controls the layout and visual presentation of field wide. */
   .fieldWide {
     grid-column: auto;
   }
+  /* Controls the layout and visual presentation of registration result. */
   .registrationResult {
     margin-block-start: var(--space8);
     padding: var(--space5);
   }
+  /* Controls the layout and visual presentation of registration footer. */
   .registrationFooter {
     flex-wrap: wrap;
   }

@@ -1,0 +1,68 @@
+<!doctype html>
+<!-- File purpose: renders routed administrator sections such as instructors, schedules, exams, courses, vehicles, messages, and reports. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f6f7" />
+    <meta name="description" content="Manage Saarathi driving school operations." />
+    <title>School workspace · Saarathi Admin</title>
+    <link rel="stylesheet" href="../CSS/root.css" />
+    <link rel="stylesheet" href="../CSS/admin.css" />
+    <link rel="stylesheet" href="../CSS/workspace.css" />
+  </head>
+  <body>
+    <!-- Shared school workspace shell: every Admin navigation item opens a routed school section. -->
+    <div class="appShell">
+      <aside class="sideNav" id="sideNav" aria-label="Main navigation">
+        <a class="brandLockup" href="./admin.html" aria-label="Saarathi home"><img class="appLogo" src="../Assets/Images/saarathiLogo.png" alt="" /></a>
+        <button class="institutionPicker" type="button" aria-label="Current institution">
+          <span class="institutionIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 20V8l7-4 7 4v12M9 20v-5h6v5M8 9h.01M12 9h.01M16 9h.01" /></svg></span>
+          <span class="institutionText"><strong>Your driving school</strong><small>Current institution</small></span>
+          <span class="pickerArrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5" /></svg></span>
+        </button>
+        <!-- BACKEND HANDOFF: guard these destinations by admin role and resolve each data-view to an institution-scoped API route. -->
+        <nav class="navGroups" aria-label="School sections">
+          <p class="navCaption">WORKSPACE</p>
+          <a class="navLink" href="./admin.html" data-view="overview"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2" /><rect x="13" y="3" width="8" height="5" rx="2" /><rect x="13" y="10" width="8" height="11" rx="2" /><rect x="3" y="13" width="8" height="8" rx="2" /></svg><span>Overview</span></a>
+          <a class="navLink" href="./students.html" data-view="students"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5" /><path d="M2.8 20a6.2 6.2 0 0 1 12.4 0M16 5.2a3.5 3.5 0 0 1 0 6.6M17 14.2a5.8 5.8 0 0 1 4.2 5.6" /></svg><span>Students</span></a>
+          <a class="navLink" href="./workspace.html?view=instructors" data-view="instructors"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5" /><path d="M4.5 20a7.5 7.5 0 0 1 15 0M18 4.5l2 2 3-3" /></svg><span>Instructors</span></a>
+          <a class="navLink" href="./workspace.html?view=schedule" data-view="schedule"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M7 3v4M17 3v4M3 10h18M8 14h3M8 17h6" /></svg><span>Class schedule</span></a>
+          <a class="navLink" href="./workspace.html?view=exams" data-view="exams"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h8l5 5v13H7zM15 3v6h5M10 14l2 2 4-4" /></svg><span>Exams</span></a>
+          <p class="navCaption navCaptionSpaced">SCHOOL MANAGEMENT</p>
+          <a class="navLink" href="./workspace.html?view=courses" data-view="courses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21zM4 5.5V21M8 7h8M8 11h7" /></svg><span>Courses &amp; modules</span></a>
+          <a class="navLink" href="./workspace.html?view=vehicles" data-view="vehicles"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 11 1.5-5h11L19 11M3 11h18v7H3zM6 18v2M18 18v2M6 14h.01M18 14h.01" /></svg><span>Vehicles</span></a>
+          <a class="navLink" href="./workspace.html?view=messages" data-view="messages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v12H9l-5 4zM8 9h8M8 13h5" /></svg><span>Messages</span></a>
+          <a class="navLink" href="./workspace.html?view=reports" data-view="reports"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-8M22 20H2" /></svg><span>Reports</span></a>
+        </nav>
+        <div class="sideNavBottom">
+          <a class="helpCard" href="./workspace.html?view=messages"><span class="helpIcon">?</span><span><strong>Need a hand?</strong><small>Visit the help centre</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
+          <div class="accountCard"><span class="profileAvatar">AD</span><span class="accountText"><strong id="accountDisplayName">Administrator account</strong><small id="accountType">Admin portal</small></span><a class="moreButton" href="./admin.html">Options</a></div>
+        </div>
+      </aside>
+      <div class="workspace">
+        <header class="topBar">
+          <div class="topBarStart"><button class="menuButton" id="menuButton" type="button" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg></button></div>
+          <div class="topBarEnd">
+            <label class="searchBox" for="workspaceSearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.5 4.5" /></svg><input id="workspaceSearch" type="search" placeholder="Search this page" autocomplete="off" /></label>
+            <span class="topAvatar">AD</span>
+          </div>
+        </header>
+        <main class="dashboardMain workspaceMain">
+          <section class="welcomeHeader"><div><p class="pageEyebrow" id="workspaceEyebrow">SCHOOL WORKSPACE</p><h1 id="workspaceTitle">School records</h1><p class="welcomeCopy" id="workspaceCopy"></p></div></section>
+          <!-- The routed behavior script fills these summary cards from the selected workspace section. -->
+          <section class="workspaceMetrics" id="workspaceMetrics" aria-label="Section summary"></section>
+          <!-- The routed behavior script fills this searchable table with section-specific preview records. -->
+          <section class="surfaceCard workspaceTableCard">
+            <div class="cardHeader"><div><h2 id="workspaceListTitle">Records</h2><p id="workspaceListCopy"></p></div><span class="workspaceCount" id="workspaceCount"></span></div>
+            <div class="tableScroll"><table class="studentTable workspaceTable"><thead id="workspaceTableHead"></thead><tbody id="workspaceTableBody"></tbody></table><p class="emptySearch" id="workspaceEmpty" hidden>No records match your search.</p></div>
+          </section>
+          <footer class="workspaceFooter"><span>© <span id="currentYear"></span> Saarathi</span><span>Driving progress, together.</span></footer>
+        </main>
+      </div>
+      <div class="navScrim" id="navScrim"></div>
+    </div>
+    <script src="../JavaScript/variables.js" defer></script>
+    <script src="../JavaScript/workspace.js" defer></script>
+  </body>
+</html>

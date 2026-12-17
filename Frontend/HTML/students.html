@@ -1,0 +1,639 @@
+<!doctype html>
+<!-- File purpose: displays the student directory and add, edit, invitation, and delete workflows for the school administrator. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f6f7" />
+    <meta
+      name="description"
+      content="Manage student records in the Saarathi Admin portal."
+    />
+    <title>Students · Saarathi Admin</title>
+    <link rel="stylesheet" href="../CSS/root.css" />
+    <link rel="stylesheet" href="../CSS/admin.css" />
+    <link rel="stylesheet" href="../CSS/students.css" />
+  </head>
+  <!-- <body data-institution-country="Sri Lanka"> -->
+  <body data-institution-country="India">
+    <!-- BACKEND HANDOFF: set data-institution-country from the authenticated admin's selected institution record before loading student fields. -->
+    <!-- Student workspace: keep student records, status, and school allocations in one responsive admin view. -->
+    <div class="appShell">
+      <aside class="sideNav" id="sideNav" aria-label="Main navigation">
+        <a
+          class="brandLockup"
+          href="./admin.html"
+          aria-label="Saarathi overview"
+        >
+          <img class="appLogo" src="../Assets/Images/saarathiLogo.png" alt="" />
+        </a>
+        <button
+          class="institutionPicker"
+          id="institutionPicker"
+          type="button"
+          aria-label="Current institution"
+        >
+          <span class="institutionIcon" aria-hidden="true"
+            ><svg viewBox="0 0 24 24">
+              <path
+                d="M3 20h18M5 20V8l7-4 7 4v12M9 20v-5h6v5M8 9h.01M12 9h.01M16 9h.01"
+              /></svg
+          ></span>
+          <span class="institutionText"
+            ><strong>Your driving school</strong
+            ><small>Current institution</small></span
+          >
+          <span class="pickerArrow" aria-hidden="true"
+            ><svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5" /></svg
+          ></span>
+        </button>
+        <nav class="navGroups" aria-label="Admin modules">
+          <p class="navCaption">WORKSPACE</p>
+          <a class="navLink" href="./admin.html"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="8" height="8" rx="2" />
+              <rect x="13" y="3" width="8" height="5" rx="2" />
+              <rect x="13" y="10" width="8" height="11" rx="2" />
+              <rect x="3" y="13" width="8" height="8" rx="2" /></svg
+            ><span>Overview</span></a
+          >
+          <a class="navLink isActive" href="./students.html" aria-current="page"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="9" cy="8" r="3.5" />
+              <path
+                d="M2.8 20a6.2 6.2 0 0 1 12.4 0M16 5.2a3.5 3.5 0 0 1 0 6.6M17 14.2a5.8 5.8 0 0 1 4.2 5.6"
+              /></svg
+            ><span>Students</span></a
+          >
+          <a class="navLink" href="./workspace.html?view=instructors">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="8" r="3.5" />
+              <path d="M4.5 20a7.5 7.5 0 0 1 15 0M18 4.5l2 2 3-3" /></svg
+            ><span>Instructors</span>
+          </a>
+          <a class="navLink" href="./workspace.html?view=schedule">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="16" rx="2" />
+              <path d="M7 3v4M17 3v4M3 10h18M8 14h3M8 17h6" /></svg
+            ><span>Class schedule</span>
+          </a>
+          <a class="navLink" href="./workspace.html?view=exams">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 3h8l5 5v13H7zM15 3v6h5M10 14l2 2 4-4" /></svg
+            ><span>Exams</span>
+          </a>
+          <p class="navCaption navCaptionSpaced">SCHOOL MANAGEMENT</p>
+          <a class="navLink" href="./workspace.html?view=courses">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21zM4 5.5V21M8 7h8M8 11h7"
+              /></svg
+            ><span>Courses &amp; modules</span>
+          </a>
+          <a class="navLink" href="./workspace.html?view=vehicles">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="m5 11 1.5-5h11L19 11M3 11h18v7H3zM6 18v2M18 18v2M6 14h.01M18 14h.01"
+              /></svg
+            ><span>Vehicles</span>
+          </a>
+          <a class="navLink" href="./workspace.html?view=messages">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 5h16v12H9l-5 4zM8 9h8M8 13h5" /></svg
+            ><span>Messages</span>
+          </a>
+          <a class="navLink" href="./workspace.html?view=reports">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 20V11M10 20V5M16 20v-8M22 20H2" /></svg
+            ><span>Reports</span>
+          </a>
+        </nav>
+        <div class="sideNavBottom">
+          <a class="helpCard" href="./workspace.html?view=messages"
+            ><span class="helpIcon">?</span
+            ><span
+              ><strong>Need a hand?</strong
+              ><small>Visit the help centre</small></span
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 17 17 7M8 7h9v9" /></svg
+          ></a>
+          <div class="accountCard">
+            <span class="profileAvatar">AD</span>
+            <span class="accountText"
+              ><strong id="accountDisplayName">Administrator account</strong
+              ><small id="accountType">Admin portal</small></span
+            >
+            <button
+              class="moreButton"
+              id="accountMenuButton"
+              aria-label="Account options"
+              type="button"
+            >
+              Options
+            </button>
+            <div class="accountMenu" id="accountMenu" hidden>
+              <a id="signOutLink" href="./index.html">Sign out</a>
+            </div>
+          </div>
+        </div>
+      </aside>
+      <div class="workspace">
+        <header class="topBar">
+          <div class="topBarStart">
+            <button
+              class="menuButton"
+              id="menuButton"
+              type="button"
+              aria-label="Open navigation"
+              aria-expanded="false"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+          </div>
+          <div class="topBarEnd">
+            <label class="searchBox" for="studentSearch"
+              ><svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="10.8" cy="10.8" r="6.8" />
+                <path d="m16 16 4.5 4.5" /></svg
+              ><input
+                id="studentSearch"
+                type="search"
+                placeholder="Search students"
+                autocomplete="off"
+            /></label>
+            <span class="topAvatar">AD</span>
+          </div>
+        </header>
+        <!-- BACKEND HANDOFF: load GET /api/students?search=&status= within the authenticated institution scope; do not trust a client-supplied institution ID. -->
+        <main class="dashboardMain studentsMain">
+          <section class="studentsHeader">
+            <div>
+              <p class="pageEyebrow">SCHOOL RECORDS</p>
+              <h1>Students</h1>
+              <p class="welcomeCopy">
+                Manage student profiles, learning status, and school
+                allocations.
+              </p>
+            </div>
+            <button class="primaryAction" id="addStudentButton" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" /></svg
+              >Add student
+            </button>
+          </section>
+          <section
+            class="surfaceCard studentWorkspace"
+            aria-labelledby="studentListTitle"
+          >
+            <div class="studentToolbar">
+              <div>
+                <h2 id="studentListTitle">Student directory</h2>
+                <p>Filter learners by their current school status.</p>
+              </div>
+              <div
+                class="statusFilters"
+                role="group"
+                aria-label="Filter by student status"
+              >
+                <button
+                  class="statusFilter isSelected"
+                  type="button"
+                  data-status-filter="all"
+                  aria-pressed="true"
+                >
+                  All
+                </button>
+                <button
+                  class="statusFilter"
+                  type="button"
+                  data-status-filter="active"
+                  aria-pressed="false"
+                >
+                  Active
+                </button>
+                <button
+                  class="statusFilter"
+                  type="button"
+                  data-status-filter="passed"
+                  aria-pressed="false"
+                >
+                  Passed
+                </button>
+                <button
+                  class="statusFilter"
+                  type="button"
+                  data-status-filter="failed"
+                  aria-pressed="false"
+                >
+                  Failed
+                </button>
+              </div>
+            </div>
+            <div class="tableScroll">
+              <table class="studentTable">
+                <thead>
+                  <tr>
+                    <th>STUDENT</th>
+                    <th>ADMISSION NO.</th>
+                    <th>LEARNING MODULE</th>
+                    <th>INSTRUCTOR ALLOCATION</th>
+                    <th>STATUS</th>
+                    <th><span class="visuallyHidden">Actions</span></th>
+                  </tr>
+                </thead>
+                <tbody id="studentRows"></tbody>
+              </table>
+              <p class="emptySearch" id="emptyStudents" hidden>
+                No students match these filters.
+              </p>
+            </div>
+          </section>
+          <footer class="workspaceFooter">
+            <span>© <span id="currentYear"></span> Saarathi</span
+            ><span>Driving progress, together.</span>
+          </footer>
+        </main>
+      </div>
+      <div class="navScrim" id="navScrim"></div>
+    </div>
+    <!-- Student profile dialog: collect client requirements and preview allocations without pretending to persist them. -->
+    <dialog
+      class="studentDialog"
+      id="studentDialog"
+      aria-labelledby="studentDialogTitle"
+    >
+      <form class="studentForm" id="studentForm">
+        <header class="dialogHeader">
+          <div>
+            <p class="pageEyebrow">STUDENT PROFILE</p>
+            <h2 id="studentDialogTitle">Add student</h2>
+            <p>Enter the learner details and allocate training modules.</p>
+          </div>
+          <div class="studentHeaderTools">
+            <label
+              class="studentPhotoPicker"
+              for="studentPhotoInput"
+              title="Add or change student photo"
+            >
+              <img
+                id="studentPhotoPreview"
+                alt="Student photo preview"
+                hidden
+              />
+              <span
+                class="studentPhotoPlaceholder"
+                id="studentPhotoPlaceholder"
+                aria-hidden="true"
+              >
+                <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="8" r="3.5" />
+                  <path d="M4.5 21a7.5 7.5 0 0 1 15 0" />
+                </svg>
+                <small>Add photo</small>
+              </span>
+              <input
+                class="visuallyHidden"
+                id="studentPhotoInput"
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+                aria-label="Upload student photo"
+              />
+            </label>
+            <label class="studentField studentStatusField"
+              ><span>Student status</span
+              ><span class="studentSelectControl"
+                ><select id="studentStatus">
+                  <option value="Active">Active</option>
+                  <option value="Passed">Passed</option>
+                  <option value="Failed">Failed</option></select
+                ><span class="studentSelectArrow" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24">
+                    <path d="m7 10 5 5 5-5" /></svg></span></span
+            ></label>
+          </div>
+          <button
+            class="dialogClose"
+            id="closeStudentDialog"
+            type="button"
+            aria-label="Close form"
+          >
+            ×
+          </button>
+        </header>
+        <fieldset class="studentFormSection">
+          <legend>Personal details</legend>
+          <div class="studentFieldRow studentNameRow">
+            <label class="studentField salutationField"
+              ><span>Salutation</span
+              ><span class="studentSelectControl"
+                ><select id="studentSalutation">
+                  <option value="Mr">Mr</option>
+                  <option value="Ms">Ms</option>
+                  <option value="Mrs">Mrs</option>
+                  <option value="Dr">Dr</option>
+                  <option value="Other">Other</option></select
+                ><span class="studentSelectArrow" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24">
+                    <path d="m7 10 5 5 5-5" /></svg></span></span></label
+            ><label class="studentField"
+              ><span>First name <i>*</i></span
+              ><input
+                id="studentFirstName"
+                autocomplete="given-name"
+                required /></label
+            ><label class="studentField"
+              ><span>Middle name</span
+              ><input
+                id="studentMiddleName"
+                autocomplete="additional-name" /></label
+            ><label class="studentField"
+              ><span>Last name <i>*</i></span
+              ><input id="studentLastName" autocomplete="family-name" required
+            /></label>
+          </div>
+          <label class="studentField"
+            ><span>Date of birth <i>*</i></span
+            ><input
+              id="studentDateOfBirth"
+              type="date"
+              autocomplete="bday"
+              required
+          /></label>
+          <label class="studentField"
+            ><span>Gender</span
+            ><span class="studentSelectControl"
+              ><select id="studentGender">
+                <option value="" selected>Select gender</option>
+                <option value="Female">Female</option>
+                <option value="Male">Male</option>
+                <option value="Other">Other</option>
+                <option value="Prefer not to say">
+                  Prefer not to say
+                </option></select
+              ><span class="studentSelectArrow" aria-hidden="true"
+                ><svg viewBox="0 0 24 24">
+                  <path d="m7 10 5 5 5-5" /></svg></span></span
+          ></label>
+          <div class="studentAddressFields">
+            <label class="studentField fieldWide"
+              ><span>Address line 1 <i>*</i></span
+              ><input
+                id="studentAddressLine1"
+                autocomplete="address-line1"
+                required /></label
+            ><label class="studentField fieldWide"
+              ><span>Address line 2</span
+              ><input
+                id="studentAddressLine2"
+                autocomplete="address-line2" /></label
+            ><label class="studentField"
+              ><span>City <i>*</i></span
+              ><input
+                id="studentCity"
+                autocomplete="address-level2"
+                required /></label
+            ><label class="studentField"
+              ><span><span id="studentRegionName">Province</span> <i>*</i></span
+              ><span class="studentSelectControl"
+                ><select
+                  id="studentState"
+                  autocomplete="address-level1"
+                  required
+                >
+                  <option value="" disabled selected>
+                    Select province
+                  </option></select
+                ><span class="studentSelectArrow" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24">
+                    <path d="m7 10 5 5 5-5" /></svg></span></span></label
+            ><label class="studentField"
+              ><span>Country <i>*</i></span
+              ><input
+                id="studentCountry"
+                autocomplete="country-name"
+                readonly
+                required /></label
+            ><label class="studentField"
+              ><span>PIN / Postal code <i>*</i></span
+              ><input
+                id="studentPostalCode"
+                autocomplete="postal-code"
+                required
+            /></label>
+          </div>
+        </fieldset>
+        <fieldset class="studentFormSection">
+          <legend>Identity and learner licence</legend>
+          <label class="studentField"
+            ><span>ID type <i>*</i></span
+            ><span class="studentSelectControl"
+              ><select id="studentIdType" required>
+                <option value="" disabled selected>Select ID type</option>
+                <option value="LK_NIC">
+                  Sri Lankan National Identity Card (NIC)
+                </option>
+                <option value="AADHAAR">Aadhaar Card</option>
+                <option value="PASSPORT">Passport</option>
+                <option value="VOTER_ID">Voter ID</option>
+                <option value="OTHER">Other</option></select
+              ><span class="studentSelectArrow" aria-hidden="true"
+                ><svg viewBox="0 0 24 24">
+                  <path d="m7 10 5 5 5-5" /></svg></span></span
+          ></label>
+          <label class="studentField"
+            ><span>National ID card number <i>*</i></span
+            ><input id="studentNationalId" required
+          /></label>
+          <label class="studentField"
+            ><span>Academy admission number <i>*</i></span
+            ><input id="studentAdmissionNumber" required
+          /></label>
+          <label class="studentField"
+            ><span>L plate / learner licence number <i>*</i></span
+            ><input id="studentLearnerLicence" required
+          /></label>
+          <label class="studentField"
+            ><span>Licence type <i>*</i></span
+            ><span class="studentSelectControl"
+              ><select id="studentLicenceType" required>
+                <option value="" disabled selected>
+                  Select licence type
+                </option></select
+              ><span class="studentSelectArrow" aria-hidden="true"
+                ><svg viewBox="0 0 24 24">
+                  <path d="m7 10 5 5 5-5" /></svg></span></span
+          ></label>
+          <label class="studentField"
+            ><span>Vehicle class / endorsement <i>*</i></span
+            ><span class="studentSelectControl"
+              ><select id="studentLicenceClass" required>
+                <option value="" disabled selected>
+                  Select vehicle class
+                </option></select
+              ><span class="studentSelectArrow" aria-hidden="true"
+                ><svg viewBox="0 0 24 24">
+                  <path d="m7 10 5 5 5-5" /></svg></span></span
+          ></label>
+          <label class="studentField"
+            ><span>Mobile number</span
+            ><input id="studentMobile" type="tel" autocomplete="tel"
+          /></label>
+        </fieldset>
+        <fieldset class="studentFormSection">
+          <legend>Training allocation</legend>
+          <div class="studentField fieldWide">
+            <span>Driving modules</span>
+            <div class="moduleChoices">
+              <label
+                ><input
+                  type="checkbox"
+                  name="studentModules"
+                  value="Car"
+                />Car</label
+              ><label
+                ><input
+                  type="checkbox"
+                  name="studentModules"
+                  value="Bike"
+                />Bike</label
+              ><label
+                ><input
+                  type="checkbox"
+                  name="studentModules"
+                  value="Auto"
+                />Auto</label
+              ><label
+                ><input
+                  type="checkbox"
+                  name="studentModules"
+                  value="Landmaster"
+                />Landmaster</label
+              ><label
+                ><input
+                  type="checkbox"
+                  name="studentModules"
+                  value="Lorry"
+                />Lorry</label
+              ><label
+                ><input
+                  type="checkbox"
+                  name="studentModules"
+                  value="Bus"
+                />Bus</label
+              >
+            </div>
+          </div>
+          <div class="studentField fieldWide">
+            <span
+              >Instructor allocation <small>(select one or more)</small></span
+            >
+            <div class="instructorChoices">
+              <label
+                ><input
+                  type="checkbox"
+                  name="studentInstructors"
+                  value="Instructor 01"
+                />Instructor 01</label
+              ><label
+                ><input
+                  type="checkbox"
+                  name="studentInstructors"
+                  value="Instructor 02"
+                />Instructor 02</label
+              ><label
+                ><input
+                  type="checkbox"
+                  name="studentInstructors"
+                  value="Instructor 03"
+                />Instructor 03</label
+              >
+            </div>
+          </div>
+        </fieldset>
+        <p
+          class="studentFormFeedback"
+          id="studentFormFeedback"
+          role="status"
+          aria-live="polite"
+        ></p>
+        <footer class="dialogActions">
+          <button
+            class="secondaryAction"
+            id="cancelStudentDialog"
+            type="button"
+          >
+            Cancel</button
+          ><button class="primaryAction" type="submit">Save student</button>
+        </footer>
+      </form>
+    </dialog>
+    <!-- BACKEND HANDOFF: request a one-time student invitation token and mobile-app URL after POST /api/students succeeds. -->
+    <dialog class="studentInviteDialog" id="studentInviteDialog" aria-labelledby="studentInviteTitle">
+      <div class="studentInvitePanel">
+        <header class="inviteHeader">
+          <div>
+            <p class="pageEyebrow">STUDENT ACCESS</p>
+            <h2 id="studentInviteTitle">Share student app access</h2>
+            <p id="studentInviteDescription">Send this link to the student or let them scan the code.</p>
+          </div>
+          <button class="dialogClose" id="closeStudentInvite" type="button" aria-label="Close student invitation">×</button>
+        </header>
+        <div class="inviteContent">
+          <div class="inviteQrFrame" id="studentInviteQr" aria-label="QR code for the student app link"></div>
+          <div class="inviteSharePanel">
+            <div class="studentField"><span><label for="studentInviteLink">Student app link</label></span>
+              <span class="inviteLinkControl"><input id="studentInviteLink" type="url" readonly /><button class="secondaryAction" id="copyStudentInvite" type="button">Copy link</button></span>
+            </div>
+            <p class="inviteCopyFeedback" id="inviteCopyFeedback" role="status" aria-live="polite"></p>
+            <p class="inviteShareCopy">Choose how you would like to share the link.</p>
+            <div class="inviteShareActions">
+              <a class="shareAction shareWhatsapp" id="shareStudentWhatsapp" href="#whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              <a class="shareAction" id="shareStudentEmail" href="mailto:">Email</a>
+              <a class="shareAction" id="shareStudentMessage" href="sms:">Text message</a>
+            </div>
+          </div>
+        </div>
+        <footer class="dialogActions inviteActions"><button class="primaryAction" id="finishStudentInvite" type="button">Done</button></footer>
+      </div>
+    </dialog>
+    <dialog class="deleteConfirmDialog" id="deleteConfirmDialog" aria-labelledby="deleteConfirmTitle">
+      <section class="deleteConfirmPanel">
+        <header class="deleteConfirmHeader">
+          <div>
+            <p class="pageEyebrow">STUDENT REMOVAL</p>
+            <h2 id="deleteConfirmTitle">Delete this student?</h2>
+            <p>Confirm the student record before proceeding.</p>
+          </div>
+          <button class="dialogClose" id="closeDeleteConfirm" type="button" aria-label="Close delete confirmation">×</button>
+        </header>
+        <dl class="deleteStudentDetails">
+          <div><dt>Student</dt><dd id="deleteStudentName"></dd></div>
+          <div><dt>Admission number</dt><dd id="deleteStudentAdmission"></dd></div>
+          <div><dt>Learning modules</dt><dd id="deleteStudentModules"></dd></div>
+          <div><dt>Instructor allocation</dt><dd id="deleteStudentInstructors"></dd></div>
+          <div><dt>Status</dt><dd id="deleteStudentStatus"></dd></div>
+        </dl>
+        <p class="deleteConfirmNote">You can undo the deletion for 5 seconds after confirming.</p>
+        <footer class="dialogActions deleteConfirmActions">
+          <button class="secondaryAction" id="cancelDeleteStudent" type="button">Cancel</button>
+          <button class="deleteConfirmButton" id="confirmDeleteStudent" type="button">Delete student</button>
+        </footer>
+      </section>
+    </dialog>
+    <div class="deleteUndoToast" id="deleteUndoToast" role="status" aria-live="polite" hidden>
+      <span id="deleteUndoMessage"></span>
+      <button id="undoDeleteStudent" type="button">Undo (5s)</button>
+    </div>
+    <div
+      class="toastMessage"
+      id="toastMessage"
+      role="status"
+      aria-live="polite"
+    ></div>
+    <script src="../JavaScript/variables.js" defer></script>
+    <script src="../JavaScript/qrcode.min.js" defer></script>
+    <script src="../JavaScript/students.js" defer></script>
+  </body>
+</html>
