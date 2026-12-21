@@ -59,6 +59,7 @@
   --fontWeightMedium: 500;
   --fontWeightSemibold: 600;
   --fontWeightBold: 700;
+  --letterSpacingTight: -0.035em;
   --lineHeightTight: 1.08;
   --lineHeightBody: 1.55;
   --space0: 0;
@@ -115,6 +116,12 @@
   --sizeRoadGap: 2.75rem;
   --sizeMilestoneBorder: 0.25rem;
   --sizeContentMax: 38rem;
+  --sizeInstructorDialog: 56rem;
+  --sizeInstructorTable: 76rem;
+  --sizeInstructorDeleteButton: 9rem;
+  --sizePhoneCodeMenu: 9rem;
+  --sizeDropdownMenu: 13rem;
+  --sizeDropdownMenuMax: 18rem;
   --sizePageMax: 100rem;
   --sizeSidebar: 17rem;
   --sizeSidebarCompact: 14rem;
@@ -207,4 +214,336 @@
   --shadowSuccess: 0 0 var(--space2) var(--colorSuccess10);
   --shadowBrandHover: 0 var(--space3) var(--space6) var(--colorBrand30);
   --shadowMilestone: 0 0.5rem 1.25rem rgb(23 62 109 / 0.2);
+}
+
+/* Lays out the country code and national number as one mobile field. */
+.phoneNumberControl {
+  display: flex;
+  min-inline-size: var(--space0);
+  align-items: center;
+  overflow: hidden;
+  border: var(--borderThin) solid var(--colorLineStrong);
+  border-radius: var(--radiusSmall);
+  background: var(--colorPanel);
+}
+/* Separates the institution country code from the digits entered by the user. */
+.phoneCountryPrefix {
+  display: inline-flex;
+  min-block-size: var(--sizeInput);
+  flex: 0 0 auto;
+  align-items: center;
+  padding-inline: var(--space4);
+  border-inline-end: var(--borderThin) solid var(--colorLineStrong);
+  color: var(--colorInkMuted);
+  font-size: var(--fontSizeSmall);
+  white-space: nowrap;
+}
+/* Sizes the phone symbol shown before a registration country is selected. */
+.phoneCountryIcon {
+  inline-size: var(--space5);
+  block-size: var(--space5);
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: var(--iconStrokeWidth);
+}
+/* Hides the phone symbol after the selected country calling code is available. */
+.phoneCountryIcon[hidden] {
+  display: none;
+}
+/* Hides the calling code text until a country is selected. */
+.phoneCountryPrefixText[hidden] {
+  display: none;
+}
+/* Keeps the mobile number input borderless inside its combined control. */
+.phoneNumberControl .phoneNumberInput {
+  min-inline-size: var(--space0);
+  min-block-size: var(--sizeInput);
+  padding-inline: var(--space4);
+  border: 0;
+  outline: 0;
+  background: transparent;
+}
+/* Prevents a nested mobile input from drawing an extra focus ring inside its shared control. */
+.phoneNumberControl .phoneNumberInput:focus {
+  border: 0;
+  box-shadow: none;
+}
+/* Adds focus feedback to the complete country code and mobile number field. */
+.phoneNumberControl:focus-within {
+  border-color: var(--colorBrandDeep);
+  box-shadow: 0 0 0 var(--borderMedium) var(--colorBrandWash);
+}
+/* Reserves a quiet divider and arrow beside the login country calling code. */
+.phoneCodeSelectWrap {
+  position: relative;
+  display: inline-flex;
+  min-block-size: var(--space8);
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--space1);
+  padding-inline-end: var(--space3);
+  border-inline-end: var(--borderThin) solid var(--colorLineStrong);
+}
+/* Styles the login calling code control without a browser-native select box. */
+.phoneCodeButton {
+  display: inline-flex;
+  min-block-size: var(--space8);
+  align-items: center;
+  gap: var(--space1);
+  padding: var(--space0);
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  box-shadow: none;
+  background: transparent;
+  color: var(--colorInkMuted);
+  font: inherit;
+  font-size: var(--fontSizeTiny);
+  cursor: pointer;
+}
+/* Keeps a quiet hover state on the login calling code control. */
+.phoneCodeButton:hover {
+  color: var(--colorInk);
+}
+/* Draws the clean calling code selector chevron. */
+.phoneCodeArrow {
+  inline-size: var(--space4);
+  block-size: var(--space4);
+  flex: 0 0 auto;
+  fill: none;
+  stroke: var(--colorInkMuted);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: var(--iconStrokeWidth);
+  pointer-events: none;
+}
+/* Positions the custom country calling code options below the login field prefix. */
+.phoneCodeMenu {
+  position: absolute;
+  z-index: 5;
+  inset-block-start: calc(var(--sizeFull) + var(--space1));
+  inset-inline-start: var(--space0);
+  display: grid;
+  min-inline-size: var(--sizePhoneCodeMenu);
+  gap: var(--space1);
+  padding: var(--space2);
+  border: var(--borderThin) solid var(--colorLine);
+  border-radius: var(--radiusSmall);
+  background: var(--colorPanel);
+  box-shadow: var(--shadowCard);
+}
+/* Hides the country calling code options until the user opens them. */
+.phoneCodeMenu[hidden] {
+  display: none;
+}
+/* Styles one option in the custom country calling code menu. */
+.phoneCodeMenu button {
+  padding: var(--space2) var(--space3);
+  border: 0;
+  border-radius: var(--radiusSmall);
+  background: transparent;
+  color: var(--colorInk);
+  font: inherit;
+  font-size: var(--fontSizeTiny);
+  text-align: start;
+  white-space: nowrap;
+  cursor: pointer;
+}
+/* Moves the country calling code highlight only with the pointer. */
+.phoneCodeMenu button:hover {
+  background: var(--colorBrandWash);
+  color: var(--colorInk);
+}
+/* Hides the calling code selector when login switches to identity card mode. */
+.phoneCodeSelectWrap[hidden] {
+  display: none;
+}
+
+/* Positions one shared app-wide custom dropdown around its native form control. */
+.appDropdown {
+  position: relative;
+  display: block;
+  inline-size: var(--sizeFull);
+}
+/* Keeps the native select available for form behavior while showing its custom control. */
+.appDropdownSource {
+  position: absolute;
+  inset-block-start: var(--space0);
+  inset-inline-start: var(--space0);
+  inline-size: var(--space1);
+  block-size: var(--space1);
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+/* Styles every custom dropdown control with a consistent field appearance. */
+.appDropdownButton {
+  display: flex;
+  box-sizing: border-box;
+  inline-size: var(--sizeFull);
+  min-block-size: var(--space10);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space3);
+  padding: var(--space0) var(--space4);
+  border: var(--borderThin) solid var(--colorLineStrong);
+  border-radius: var(--radiusSmall);
+  background: var(--colorPanel);
+  color: var(--colorInk);
+  font: inherit;
+  font-size: var(--fontSizeSmall);
+  font-weight: var(--fontWeightRegular);
+  text-align: start;
+  cursor: pointer;
+}
+/* Highlights the full dropdown field during keyboard focus. */
+.appDropdownButton:focus-visible {
+  outline: 0;
+  border-color: var(--colorBrandDeep);
+  box-shadow: 0 0 0 var(--borderMedium) var(--colorBrandWash);
+}
+/* Shows disabled custom dropdown controls with the shared muted treatment. */
+.appDropdownButton:disabled {
+  background: var(--colorSurfaceSoft);
+  color: var(--colorInkSoft);
+  cursor: not-allowed;
+}
+/* Keeps long selected dropdown values from pushing the arrow outside the field. */
+.appDropdownValue {
+  min-inline-size: var(--space0);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Draws the separated down-arrow area used by every app dropdown. */
+.appDropdownArrow {
+  display: grid;
+  inline-size: var(--space10);
+  min-block-size: var(--space10);
+  flex: 0 0 auto;
+  place-items: center;
+  margin-inline-end: calc(var(--space4) * -1);
+  border-inline-start: var(--borderThin) solid var(--colorLineStrong);
+  color: var(--colorInkMuted);
+}
+/* Sizes and draws the shared app dropdown arrow. */
+.appDropdownArrow svg {
+  inline-size: var(--space5);
+  block-size: var(--space5);
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: var(--iconStrokeWidth);
+}
+/* Opens the shared option panel directly below its dropdown control. */
+.appDropdownMenu {
+  position: absolute;
+  z-index: 20;
+  inset-block-start: calc(var(--sizeFull) + var(--space1));
+  inset-inline-start: var(--space0);
+  display: grid;
+  inline-size: max-content;
+  min-inline-size: min(var(--sizeDropdownMenu), var(--sizeFull));
+  max-inline-size: min(var(--sizeDropdownMenuMax), var(--sizeFull));
+  max-block-size: var(--sizeDropdownMenuMax);
+  overflow: auto;
+  gap: var(--space1);
+  padding: var(--space2);
+  border: var(--borderThin) solid var(--colorLine);
+  border-radius: var(--radiusSmall);
+  background: var(--colorPanel);
+  box-shadow: var(--shadowCard);
+}
+/* Keeps the shared option panel hidden until its dropdown is opened. */
+.appDropdownMenu[hidden] {
+  display: none;
+}
+/* Styles each option in every app dropdown menu. */
+.appDropdownOption {
+  display: block;
+  inline-size: var(--sizeFull);
+  padding: var(--space2) var(--space3);
+  border: 0;
+  border-radius: var(--radiusSmall);
+  background: transparent;
+  color: var(--colorInk);
+  font: inherit;
+  font-size: var(--fontSizeSmall);
+  text-align: start;
+  white-space: normal;
+  cursor: pointer;
+}
+/* Moves the warm option highlight only with the pointer. */
+.appDropdownOption:hover {
+  background: var(--colorBrandWash);
+  color: var(--colorInk);
+}
+/* Keeps disabled dropdown choices visibly unavailable. */
+.appDropdownOption:disabled {
+  color: var(--colorInkSoft);
+  cursor: not-allowed;
+}
+/* Shows a clear outline on a dropdown option reached by keyboard. */
+.appDropdownOption:focus-visible {
+  outline: var(--borderMedium) solid var(--colorBrandDeep);
+  outline-offset: calc(var(--borderMedium) * -1);
+}
+
+/* Gives student and instructor profiles one consistent photo upload surface. */
+.profilePhotoPicker {
+  position: relative;
+  display: grid;
+  inline-size: var(--sizeStudentPhoto);
+  block-size: var(--sizeStudentPhoto);
+  flex: 0 0 auto;
+  place-items: center;
+  overflow: hidden;
+  border: var(--borderThin) dashed var(--colorLineStrong);
+  border-radius: var(--radiusMedium);
+  background: var(--colorSurfaceSoft);
+  color: var(--colorBlue);
+  cursor: pointer;
+}
+/* Highlights either profile photo picker during hover or keyboard focus. */
+.profilePhotoPicker:hover,
+.profilePhotoPicker:focus-within {
+  border-color: var(--colorBrandDeep);
+  background: var(--colorBrandWash);
+}
+/* Displays the selected profile portrait in the shared photo preview. */
+.profilePhotoPicker img {
+  display: block;
+  inline-size: var(--sizeFull);
+  block-size: var(--sizeFull);
+  object-fit: cover;
+}
+/* Hides the shared photo image until one has been selected. */
+.profilePhotoPicker img[hidden] {
+  display: none;
+}
+/* Centers the shared add-photo icon and label. */
+.profilePhotoPlaceholder {
+  display: grid;
+  justify-items: center;
+  gap: var(--space1);
+  color: var(--colorBlue);
+  font-size: var(--fontSizeMicro);
+  font-weight: var(--fontWeightMedium);
+}
+/* Hides the shared add-photo prompt after selecting a profile image. */
+.profilePhotoPlaceholder[hidden] {
+  display: none;
+}
+/* Sizes and colors the shared add-photo icon. */
+.profilePhotoPlaceholder svg {
+  inline-size: var(--sizeStudentPhotoIcon);
+  block-size: var(--sizeStudentPhotoIcon);
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: var(--iconStrokeWidth);
 }

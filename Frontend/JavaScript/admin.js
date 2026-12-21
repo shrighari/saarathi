@@ -1,4 +1,4 @@
-// File purpose: handles dashboard navigation, account preview, search, notifications, and local feedback until backend services are connected.
+// File purpose: handles dashboard navigation, account preview, notifications, and local feedback until backend services are connected.
 
 // Show the actual sign-in identifier in this frontend preview until the profile API supplies the account name.
 try {
@@ -35,18 +35,6 @@ navLinks.forEach((navLink) => {
     setNavigationOpen(false);
     if (selectedView === "overview") window.scrollTo({ top: 0, behavior: "smooth" });
   });
-});
-
-// BACKEND HANDOFF: replace this local sample search with GET /api/students?search=... and enforce the authenticated institution scope on the server.
-studentSearch.addEventListener("input", () => {
-  const searchTerm = studentSearch.value.trim().toLocaleLowerCase();
-  let visibleCount = 0;
-  adminStudentRows.forEach((studentRow) => {
-    const isMatch = studentRow.textContent.toLocaleLowerCase().includes(searchTerm);
-    studentRow.hidden = !isMatch;
-    if (isMatch) visibleCount += 1;
-  });
-  emptySearch.hidden = visibleCount !== 0;
 });
 
 // The mobile menu button and scrim close the responsive navigation drawer.

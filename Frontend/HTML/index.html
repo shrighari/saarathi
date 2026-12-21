@@ -100,12 +100,28 @@
                     d="M7 3.5h10A1.5 1.5 0 0 1 18.5 5v14a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5ZM10 17.5h4"
                   /></svg
               ></span>
+              <span class="phoneCodeSelectWrap" id="loginCountryCodeWrap">
+                <input id="loginCountryCode" type="hidden" value="+91" />
+                <button class="phoneCodeButton" id="loginCountryCodeButton" type="button" aria-label="Country calling code" aria-haspopup="listbox" aria-expanded="false">
+                  <span id="loginCountryCodeLabel">+91</span>
+                  <svg class="phoneCodeArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" /></svg>
+                </button>
+                <div class="phoneCodeMenu" id="loginCountryCodeMenu" role="listbox" aria-label="Choose country calling code" hidden>
+                  <button type="button" role="option" data-country-code="+91" aria-selected="true">+91 India</button>
+                  <button type="button" role="option" data-country-code="+94" aria-selected="false">+94 Sri Lanka</button>
+                </div>
+              </span>
               <input
+                class="phoneNumberLoginInput"
                 id="identityInput"
                 name="loginId"
                 type="text"
                 autocomplete="username"
                 placeholder="Enter your mobile number"
+                inputmode="numeric"
+                pattern="[0-9]*"
+                maxlength="15"
+                data-mobile-number
                 aria-describedby="identityHint"
                 required
               />
@@ -140,7 +156,14 @@
                 aria-label="Show password"
                 aria-pressed="false"
               >
-                <svg viewBox="0 0 24 24">
+                <svg id="passwordEyeClosed" viewBox="0 0 24 24">
+                  <path
+                    d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"
+                  />
+                  <circle cx="12" cy="12" r="2.5" />
+                  <path d="m4 4 16 16" />
+                </svg>
+                <svg id="passwordEyeOpen" viewBox="0 0 24 24">
                   <path
                     d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"
                   />
@@ -186,6 +209,8 @@
       </section>
     </main>
     <script src="../JavaScript/variables.js" defer></script>
+    <script src="../JavaScript/customDropdowns.js" defer></script>
+    <script src="../JavaScript/inputValidation.js" defer></script>
     <script src="../JavaScript/login.js" defer></script>
   </body>
 </html>

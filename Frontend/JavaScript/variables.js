@@ -8,9 +8,6 @@ var menuButton = document.getElementById("menuButton");
 var navScrim = document.getElementById("navScrim");
 var toastMessage = document.getElementById("toastMessage");
 var notificationButton = document.getElementById("notificationButton");
-var studentSearch = document.getElementById("studentSearch");
-var adminStudentRows = document.querySelectorAll("[data-student-row]");
-var emptySearch = document.getElementById("emptySearch");
 var accountMenu = document.getElementById("accountMenu");
 var accountDisplayName = document.getElementById("accountDisplayName");
 var accountType = document.getElementById("accountType");
@@ -22,12 +19,24 @@ var mobileOption = document.getElementById("mobileOption");
 var icOption = document.getElementById("icOption");
 var identityLabel = document.getElementById("identityLabel");
 var identityInput = document.getElementById("identityInput");
+var loginCountryCode = document.getElementById("loginCountryCode");
+var loginCountryCodeWrap = document.getElementById("loginCountryCodeWrap");
+var loginCountryCodeButton = document.getElementById("loginCountryCodeButton");
+var loginCountryCodeLabel = document.getElementById("loginCountryCodeLabel");
+var loginCountryCodeMenu = document.getElementById("loginCountryCodeMenu");
+var loginCountryCodeOptions = document.querySelectorAll("[data-country-code]");
 var identityHint = document.getElementById("identityHint");
 var passwordInput = document.getElementById("passwordInput");
 var togglePassword = document.getElementById("togglePassword");
 var loginForm = document.getElementById("loginForm");
 var formFeedback = document.getElementById("formFeedback");
 var forgotPassword = document.getElementById("forgotPassword");
+// Shared native selects enhanced with the Saarathi dropdown treatment.
+var customDropdownSelects = document.querySelectorAll("select:not([multiple])");
+var nativeSelectValueDescriptor = Object.getOwnPropertyDescriptor(
+  HTMLSelectElement.prototype,
+  "value",
+);
 // Shared declarations used by registration page behavior.
 var registrationForm = document.getElementById("registrationForm");
 var registrationResult = document.getElementById("registrationResult");
@@ -35,6 +44,9 @@ var registrationReview = document.getElementById("registrationReview");
 var registrationHeader = document.querySelector(".registrationHeader");
 var registrationFeedback = document.getElementById("registrationFeedback");
 var institutionCountry = document.getElementById("institutionCountry");
+var adminMobilePrefixIcon = document.getElementById("adminMobilePrefixIcon");
+var adminMobilePrefixText = document.getElementById("adminMobilePrefixText");
+var adminMobile = document.getElementById("adminMobile");
 var institutionRegion = document.getElementById("institutionRegion");
 var regionLabel = document.getElementById("regionLabel");
 var adminPassword = document.getElementById("adminPassword");
@@ -92,7 +104,9 @@ var registrationRegionsByCountry = {
   ],
 };
 // Shared declarations used by students page behavior.
+var studentSearch = document.getElementById("studentSearch");
 var studentRows = document.getElementById("studentRows");
+var studentSummaryMetrics = document.getElementById("studentSummaryMetrics");
 var studentDialog = document.getElementById("studentDialog");
 var studentForm = document.getElementById("studentForm");
 var studentFormFeedback = document.getElementById("studentFormFeedback");
@@ -115,6 +129,7 @@ var studentDeleteHoldDuration =
   ) || 1000;
 var studentInstitutionCountry =
   document.body.dataset.institutionCountry === "India" ? "India" : "Sri Lanka";
+var countryCallingCodeByCountry = { India: "+91", "Sri Lanka": "+94" };
 var regionOptionsByCountry = {
   India: [
     "Andhra Pradesh",
@@ -264,6 +279,8 @@ var selectedStudentPhotoUrl = "";
 var studentRegionName = document.getElementById("studentRegionName");
 var studentState = document.getElementById("studentState");
 var studentCountry = document.getElementById("studentCountry");
+var studentMobile = document.getElementById("studentMobile");
+var studentMobilePrefix = document.getElementById("studentMobilePrefix");
 // Sample student records used by the student directory preview.
 var studentRecords = [
   {
@@ -698,11 +715,226 @@ var workspaceSections = {
   },
 };
 // Read the requested workspace route and choose a safe default section.
-var selectedView = new URLSearchParams(window.location.search).get("view");
-var section = workspaceSections[selectedView] || workspaceSections.instructors;
+var requestedView = new URLSearchParams(window.location.search).get("view");
+var selectedView = workspaceSections[requestedView]
+  ? requestedView
+  : "instructors";
+var section = workspaceSections[selectedView];
 var workspaceTitle = document.getElementById("workspaceTitle");
+var workspaceEyebrow = document.getElementById("workspaceEyebrow");
+var workspaceCopy = document.getElementById("workspaceCopy");
+var workspaceMetrics = document.getElementById("workspaceMetrics");
 var workspaceTableHead = document.getElementById("workspaceTableHead");
 var workspaceTableBody = document.getElementById("workspaceTableBody");
+var workspaceTableCard = document.getElementById("workspaceTableCard");
+var workspaceListTitle = document.getElementById("workspaceListTitle");
+var workspaceListCopy = document.getElementById("workspaceListCopy");
+var workspaceCountElement = document.getElementById("workspaceCount");
+var currentYearElement = document.getElementById("currentYear");
 var workspaceSearch = document.getElementById("workspaceSearch");
 var workspaceEmpty = document.getElementById("workspaceEmpty");
 var tableHeaderRow = document.createElement("tr");
+// Instructor controls and data remain available to the Admin directory behavior without redeclaring shared state.
+var instructorHeaderActions = document.getElementById(
+  "instructorHeaderActions",
+);
+var instructorManagement = document.getElementById("instructorManagement");
+var instructorDirectoryRows = document.getElementById(
+  "instructorDirectoryRows",
+);
+var instructorEmpty = document.getElementById("instructorEmpty");
+var instructorStatusFilters = document.querySelectorAll(
+  "[data-instructor-filter]",
+);
+var addInstructorButton = document.getElementById("addInstructorButton");
+var instructorDialog = document.getElementById("instructorDialog");
+var closeInstructorDialogButton = document.getElementById(
+  "closeInstructorDialog",
+);
+var cancelInstructorDialogButton = document.getElementById(
+  "cancelInstructorDialog",
+);
+var instructorForm = document.getElementById("instructorForm");
+var instructorDialogTitle = document.getElementById("instructorDialogTitle");
+var instructorDialogCopy = document.getElementById("instructorDialogCopy");
+var instructorFirstName = document.getElementById("instructorFirstName");
+var instructorMiddleName = document.getElementById("instructorMiddleName");
+var instructorLastName = document.getElementById("instructorLastName");
+var instructorGender = document.getElementById("instructorGender");
+var instructorMobile = document.getElementById("instructorMobile");
+var instructorMobilePrefix = document.getElementById("instructorMobilePrefix");
+var instructorEmail = document.getElementById("instructorEmail");
+var instructorAddressLine1 = document.getElementById("instructorAddressLine1");
+var instructorAddressLine2 = document.getElementById("instructorAddressLine2");
+var instructorCity = document.getElementById("instructorCity");
+var instructorRegionName = document.getElementById("instructorRegionName");
+var instructorState = document.getElementById("instructorState");
+var instructorCountry = document.getElementById("instructorCountry");
+var instructorPostalCode = document.getElementById("instructorPostalCode");
+var instructorPhotoInput = document.getElementById("instructorPhotoInput");
+var instructorPhotoPreview = document.getElementById("instructorPhotoPreview");
+var instructorPhotoPlaceholder = document.getElementById(
+  "instructorPhotoPlaceholder",
+);
+var instructorDocumentInput = document.getElementById(
+  "instructorDocumentInput",
+);
+var instructorDocumentList = document.getElementById("instructorDocumentList");
+var instructorDocumentError = document.getElementById(
+  "instructorDocumentError",
+);
+var instructorInviteDialog = document.getElementById("instructorInviteDialog");
+var instructorInviteDescription = document.getElementById(
+  "instructorInviteDescription",
+);
+var instructorInviteQr = document.getElementById("instructorInviteQr");
+var instructorInviteLink = document.getElementById("instructorInviteLink");
+var instructorInviteCopyFeedback = document.getElementById(
+  "instructorInviteCopyFeedback",
+);
+var shareInstructorWhatsapp = document.getElementById(
+  "shareInstructorWhatsapp",
+);
+var shareInstructorEmail = document.getElementById("shareInstructorEmail");
+var shareInstructorMessage = document.getElementById("shareInstructorMessage");
+var closeInstructorInviteButton = document.getElementById(
+  "closeInstructorInvite",
+);
+var copyInstructorInviteButton = document.getElementById(
+  "copyInstructorInvite",
+);
+var finishInstructorInviteButton = document.getElementById(
+  "finishInstructorInvite",
+);
+var instructorSelectedPhotoFile = null;
+var instructorSelectedPhotoUrl = "";
+var instructorSelectedDocuments = [];
+var instructorAllowedDocumentTypes = [
+  "application/pdf",
+  "image/jpeg",
+  "image/png",
+];
+var instructorStatus = document.getElementById("instructorStatus");
+var instructorStartTime = document.getElementById("instructorStartTime");
+var instructorEndTime = document.getElementById("instructorEndTime");
+var instructorModuleChoices = document.querySelectorAll(
+  "[name='instructorModules']",
+);
+var instructorAvailabilityChoices = document.querySelectorAll(
+  "[name='instructorDays']",
+);
+var instructorModuleError = document.getElementById("instructorModuleError");
+var instructorAvailabilityError = document.getElementById(
+  "instructorAvailabilityError",
+);
+var instructorDeleteConfirmDialog = document.getElementById(
+  "instructorDeleteConfirmDialog",
+);
+var instructorDeleteName = document.getElementById("instructorDeleteName");
+var instructorDeleteCode = document.getElementById("instructorDeleteCode");
+var instructorDeleteContact = document.getElementById(
+  "instructorDeleteContact",
+);
+var instructorDeleteModules = document.getElementById(
+  "instructorDeleteModules",
+);
+var instructorDeleteStudents = document.getElementById(
+  "instructorDeleteStudents",
+);
+var instructorDeleteStatus = document.getElementById("instructorDeleteStatus");
+var instructorDeleteTitle = document.getElementById("instructorDeleteTitle");
+var instructorDeleteConfirmButton = document.getElementById(
+  "instructorDeleteConfirmButton",
+);
+var instructorDeleteCancelButton = document.getElementById(
+  "instructorDeleteCancelButton",
+);
+var instructorDeleteCloseButton = document.getElementById(
+  "instructorDeleteCloseButton",
+);
+var instructorDeleteUndoToast = document.getElementById(
+  "instructorDeleteUndoToast",
+);
+var instructorDeleteUndoMessage = document.getElementById(
+  "instructorDeleteUndoMessage",
+);
+var instructorDeleteUndoButton = document.getElementById(
+  "instructorDeleteUndoButton",
+);
+var instructorDeleteHoldTimer = null;
+var instructorDeleteHoldDuration = studentDeleteHoldDuration;
+var instructorPendingDeletionTimer = null;
+var instructorDeletionCountdownTimer = null;
+var activeInstructorDeleteButton = null;
+var instructorToConfirmDeletion = null;
+var pendingInstructorDeletion = null;
+var selectedInstructorStatus = "all";
+var editingInstructorNumber = null;
+// Numbered sample profiles provide realistic instructor management content until institution data is connected.
+var instructorRecords = [
+  {
+    instructorNumber: 1,
+    firstName: "Instructor",
+    middleName: "",
+    lastName: "01",
+    mobile: "Not provided",
+    email: "instructor01@example.test",
+    modules: ["Car", "Bike"],
+    availabilityDays: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    availabilityStart: "08:00",
+    availabilityEnd: "17:00",
+    status: "active",
+  },
+  {
+    instructorNumber: 2,
+    firstName: "Instructor",
+    middleName: "",
+    lastName: "02",
+    mobile: "Not provided",
+    email: "instructor02@example.test",
+    modules: ["Bike", "Auto"],
+    availabilityDays: [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+    ],
+    availabilityStart: "09:00",
+    availabilityEnd: "18:00",
+    status: "active",
+  },
+  {
+    instructorNumber: 3,
+    firstName: "Instructor",
+    middleName: "",
+    lastName: "03",
+    mobile: "Not provided",
+    email: "instructor03@example.test",
+    modules: ["Auto", "Lorry"],
+    availabilityDays: [
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+    ],
+    availabilityStart: "08:30",
+    availabilityEnd: "16:30",
+    status: "active",
+  },
+  {
+    instructorNumber: 4,
+    firstName: "Instructor",
+    middleName: "",
+    lastName: "04",
+    mobile: "Not provided",
+    email: "instructor04@example.test",
+    modules: ["Car", "Bus"],
+    availabilityDays: ["Monday", "Wednesday", "Friday"],
+    availabilityStart: "10:00",
+    availabilityEnd: "18:00",
+    status: "inactive",
+  },
+];

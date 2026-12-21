@@ -148,16 +148,6 @@
               </svg></button>
           </div>
           <div class="topBarEnd hasNotifications">
-            <label class="searchBox" for="studentSearch"
-              ><svg viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="10.8" cy="10.8" r="6.8" />
-                <path d="m16 16 4.5 4.5" /></svg
-              ><input
-                id="studentSearch"
-                type="search"
-                placeholder="Search students"
-                autocomplete="off"
-            /></label>
             <button
               class="iconButton notificationButton"
               id="notificationButton"
@@ -169,7 +159,6 @@
                   d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"
                 /></svg>
             </button>
-            <span class="topAvatar" id="topAvatar">AD</span>
           </div>
         </header>
         <!-- BACKEND HANDOFF: guard this route for the admin role; load GET /api/auth/me and GET /api/institutions/current/dashboard, then bind the real profile, institution, counts, and records using the authenticated session scope. -->
@@ -444,7 +433,7 @@
                   </tr>
                 </thead>
                 <tbody id="studentRows">
-                  <tr data-student-row>
+                  <tr>
                     <td>
                       <span class="studentIdentity"
                         ><span class="tableAvatar avatarBlue">01</span
@@ -471,7 +460,7 @@
                       </a>
                     </td>
                   </tr>
-                  <tr data-student-row>
+                  <tr>
                     <td>
                       <span class="studentIdentity"
                         ><span class="tableAvatar avatarRose">02</span
@@ -498,7 +487,7 @@
                       </a>
                     </td>
                   </tr>
-                  <tr data-student-row>
+                  <tr>
                     <td>
                       <span class="studentIdentity"
                         ><span class="tableAvatar avatarGold">03</span
@@ -527,9 +516,6 @@
                   </tr>
                 </tbody>
               </table>
-              <p class="emptySearch" id="emptySearch" hidden>
-                No students match your search.
-              </p>
             </div>
           </section>
           <footer class="workspaceFooter">
@@ -547,6 +533,7 @@
       ></div>
     </div>
     <script src="../JavaScript/variables.js" defer></script>
+    <script src="../JavaScript/customDropdowns.js" defer></script>
     <script src="../JavaScript/admin.js" defer></script>
   </body>
 </html>

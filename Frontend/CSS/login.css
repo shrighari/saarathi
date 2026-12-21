@@ -413,6 +413,31 @@ button {
   stroke-linejoin: round;
 }
 
+/* Hides the inactive open-eye or crossed-eye password icon. */
+.visibilityButton svg[hidden] {
+  display: none;
+}
+
+/* Shows the closed-eye icon while the password remains concealed. */
+.visibilityButton[aria-pressed="false"] #passwordEyeClosed {
+  display: block;
+}
+
+/* Hides the open-eye icon while the password remains concealed. */
+.visibilityButton[aria-pressed="false"] #passwordEyeOpen {
+  display: none;
+}
+
+/* Shows the open-eye icon while the password is readable. */
+.visibilityButton[aria-pressed="true"] #passwordEyeOpen {
+  display: block;
+}
+
+/* Hides the closed-eye icon while the password is readable. */
+.visibilityButton[aria-pressed="true"] #passwordEyeClosed {
+  display: none;
+}
+
 /* Controls the layout and visual presentation of input wrap. */
 .inputWrap input {
   inline-size: 100%;

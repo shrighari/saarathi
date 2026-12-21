@@ -1,55 +1,900 @@
 /* File purpose: Styles routed administrator workspace sections and their data tables. */
 /* Shared Admin destination pages: keep page content consistent with the existing student and dashboard views. */
-.workspaceMain { min-block-size: calc(var(--sizeViewport) - var(--sizeTopbar)); }
+.workspaceMain {
+  min-block-size: calc(var(--sizeViewport) - var(--sizeTopbar));
+}
 
 /* Controls the layout and visual presentation of workspace metrics. */
-.workspaceMetrics { display: grid; grid-template-columns: repeat(3, minmax(var(--space0), 1fr)); gap: var(--space4); margin-block-end: var(--space5); }
+.workspaceMetrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(var(--space0), 1fr));
+  gap: var(--space4);
+  margin-block-end: var(--space5);
+}
 
 /* Controls the layout and visual presentation of workspace metric card. */
-.workspaceMetricCard { display: flex; min-inline-size: var(--space0); flex-direction: column; gap: var(--space2); padding: var(--space5); border: var(--borderThin) solid var(--colorLineSoft); border-radius: var(--radiusCard); background: var(--colorPanel); box-shadow: var(--shadowSurface); }
+.workspaceMetricCard {
+  display: flex;
+  min-inline-size: var(--space0);
+  flex-direction: column;
+  gap: var(--space2);
+  padding: var(--space5);
+  border: var(--borderThin) solid var(--colorLineSoft);
+  border-radius: var(--radiusCard);
+  background: var(--colorPanel);
+  box-shadow: var(--shadowSurface);
+}
 
 /* Controls the layout and visual presentation of workspace metric card. */
-.workspaceMetricCard > span { color: var(--colorInkMuted); font-size: var(--fontSizeSmall); font-weight: var(--fontWeightMedium); }
+.workspaceMetricCard > span {
+  color: var(--colorInkMuted);
+  font-size: var(--fontSizeSmall);
+  font-weight: var(--fontWeightMedium);
+}
 
 /* Controls the layout and visual presentation of workspace metric card. */
-.workspaceMetricCard > strong { color: var(--colorInk); font-family: var(--fontFamilyDisplay); font-size: var(--fontSizeMetric); font-weight: var(--fontWeightSemibold); letter-spacing: -0.04em; line-height: 1; }
+.workspaceMetricCard > strong {
+  color: var(--colorInk);
+  font-family: var(--fontFamilyDisplay);
+  font-size: var(--fontSizeMetric);
+  font-weight: var(--fontWeightSemibold);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
 
 /* Controls the layout and visual presentation of workspace metric card. */
-.workspaceMetricCard > small { color: var(--colorInkMuted); font-size: var(--fontSizeTiny); }
+.workspaceMetricCard > small {
+  color: var(--colorInkMuted);
+  font-size: var(--fontSizeTiny);
+}
 
 /* Controls the layout and visual presentation of workspace table card. */
-.workspaceTableCard { min-inline-size: var(--space0); }
+.workspaceTableCard {
+  min-inline-size: var(--space0);
+}
 
 /* Controls the layout and visual presentation of workspace table card and card header. */
-.workspaceTableCard .cardHeader { align-items: flex-end; }
+.workspaceTableCard .cardHeader {
+  align-items: flex-end;
+}
 
 /* Controls the layout and visual presentation of workspace table card and card header. */
-.workspaceTableCard .cardHeader h2 { font-size: var(--fontSizeLarge); }
+.workspaceTableCard .cardHeader h2 {
+  font-size: var(--fontSizeLarge);
+}
 
 /* Controls the layout and visual presentation of workspace count. */
-.workspaceCount { color: var(--colorInkMuted); font-size: var(--fontSizeTiny); white-space: nowrap; }
+.workspaceCount {
+  color: var(--colorInkMuted);
+  font-size: var(--fontSizeTiny);
+  white-space: nowrap;
+}
 
 /* Controls the layout and visual presentation of workspace table. */
-.workspaceTable { min-inline-size: var(--sizeFull); }
+.workspaceTable {
+  min-inline-size: var(--sizeFull);
+}
 
 /* Controls the layout and visual presentation of workspace status. */
-.workspaceStatus { display: inline-flex; min-block-size: var(--space6); align-items: center; padding-inline: var(--space2); border-radius: var(--radiusPill); font-size: var(--fontSizeMicro); font-weight: var(--fontWeightSemibold); }
+.workspaceStatus {
+  display: inline-flex;
+  min-block-size: var(--space6);
+  align-items: center;
+  padding-inline: var(--space2);
+  border-radius: var(--radiusPill);
+  font-size: var(--fontSizeMicro);
+  font-weight: var(--fontWeightSemibold);
+}
 
 /* Controls the layout and visual presentation of workspace status positive. */
-.workspaceStatusPositive { background: var(--colorSuccessWash); color: var(--colorSuccess); }
+.workspaceStatusPositive {
+  background: var(--colorSuccessWash);
+  color: var(--colorSuccess);
+}
 
 /* Controls the layout and visual presentation of workspace status attention. */
-.workspaceStatusAttention { background: var(--colorWarningWash); color: var(--colorWarning); }
+.workspaceStatusAttention {
+  background: var(--colorWarningWash);
+  color: var(--colorWarning);
+}
 
 /* Controls the layout and visual presentation of workspace main and workspace footer. */
-.workspaceMain .workspaceFooter { margin-block-start: var(--space8); }
+.workspaceMain .workspaceFooter {
+  margin-block-start: var(--space8);
+}
 
 /* Controls the layout and visual presentation of workspace and top bar end. */
-.workspace .topBarEnd .searchBox { inline-size: min(var(--sizeInputMedium), var(--sizeSearchWide)); }
+.workspace .topBarEnd .searchBox {
+  inline-size: min(var(--sizeInputMedium), var(--sizeSearchWide));
+}
 @media (max-width: 42rem) {
-/* Controls the layout and visual presentation of workspace metrics. */
-.workspaceMetrics { grid-template-columns: repeat(2, minmax(var(--space0), 1fr)); gap: var(--space2); }
-/* Controls the layout and visual presentation of workspace metric card. */
-.workspaceMetricCard { padding: var(--space3); }
-/* Controls the layout and visual presentation of workspace and top bar end. */
-.workspace .topBarEnd .searchBox { inline-size: min(var(--sizeSearchMobileMax), var(--sizeSearchMobileWidth)); min-inline-size: var(--sizeSearchMobileMin); } }
+  /* Controls the layout and visual presentation of workspace metrics. */
+  .workspaceMetrics {
+    grid-template-columns: repeat(2, minmax(var(--space0), 1fr));
+    gap: var(--space2);
+  }
+  /* Controls the layout and visual presentation of workspace metric card. */
+  .workspaceMetricCard {
+    padding: var(--space3);
+  }
+  /* Controls the layout and visual presentation of workspace and top bar end. */
+  .workspace .topBarEnd .searchBox {
+    inline-size: min(var(--sizeSearchMobileMax), var(--sizeSearchMobileWidth));
+    min-inline-size: var(--sizeSearchMobileMin);
+  }
+}
+
+/* Aligns the instructor creation action with the routed page heading. */
+.workspaceHeaderActions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--space3);
+}
+/* Hides the instructor action group on workspace routes that do not manage instructors. */
+.workspaceHeaderActions[hidden] {
+  display: none;
+}
+/* Keeps the instructor directory card within the shared workspace content width. */
+.instructorManagement {
+  min-inline-size: var(--space0);
+}
+/* Aligns instructor directory information and status filters across the card header. */
+.instructorDirectoryHeader {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space4);
+}
+/* Arranges instructor status filters as a compact, touch-friendly group. */
+.instructorStatusFilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space2);
+}
+/* Styles an unselected instructor status filter. */
+.instructorStatusFilter {
+  min-block-size: var(--space8);
+  padding-inline: var(--space3);
+  border: var(--borderThin) solid var(--colorLine);
+  border-radius: var(--radiusPill);
+  background: var(--colorPanel);
+  color: var(--colorInkMuted);
+  font: inherit;
+  font-size: var(--fontSizeTiny);
+  cursor: pointer;
+}
+/* Highlights the currently selected instructor status filter. */
+.instructorStatusFilter.isSelected {
+  border-color: var(--colorBrand);
+  background: var(--colorBrandWash);
+  color: var(--colorInk);
+}
+/* Keeps all instructor directory columns readable while allowing horizontal scrolling on narrow screens. */
+.instructorTable {
+  min-inline-size: var(--sizeInstructorTable);
+}
+/* Stacks an instructor name with its stable preview identifier. */
+.instructorIdentityCell,
+.instructorContactCell {
+  display: grid;
+  gap: var(--space1);
+}
+/* Emphasizes the instructor name in the directory. */
+.instructorIdentityCell strong {
+  color: var(--colorInk);
+  font-weight: var(--fontWeightSemibold);
+}
+/* Styles the instructor code and secondary contact detail. */
+.instructorIdentityCell small,
+.instructorContactCell small {
+  color: var(--colorInkMuted);
+  font-size: var(--fontSizeTiny);
+}
+/* Wraps long contact information within its directory cell. */
+.instructorContactCell {
+  overflow-wrap: anywhere;
+}
+/* Wraps each instructor’s teaching module tags within the table cell. */
+.instructorModuleTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space1);
+}
+/* Displays one qualified teaching module as a soft tag. */
+.instructorModuleTag {
+  padding: var(--space1) var(--space2);
+  border-radius: var(--radiusPill);
+  background: var(--colorBlueSoft);
+  color: var(--colorBlue);
+  font-size: var(--fontSizeMicro);
+  white-space: nowrap;
+}
+/* Emphasizes the number of students allocated to the instructor. */
+.instructorStudentCount {
+  color: var(--colorInk);
+  font-weight: var(--fontWeightSemibold);
+  text-align: center;
+}
+/* Gives weekly availability enough width to remain readable in the directory. */
+.instructorAvailabilitySummary {
+  min-inline-size: var(--sizeInputMedium);
+  color: var(--colorInkMuted);
+  font-size: var(--fontSizeTiny);
+}
+/* Styles the instructor edit action to match the existing Admin table actions. */
+.instructorEditButton {
+  min-block-size: var(--space8);
+  padding-inline: var(--space3);
+  border: var(--borderThin) solid var(--colorLine);
+  border-radius: var(--radiusSmall);
+  background: var(--colorPanel);
+  color: var(--colorBlue);
+  font: inherit;
+  font-size: var(--fontSizeTiny);
+  font-weight: var(--fontWeightSemibold);
+  cursor: pointer;
+}
+/* Adds clear hover feedback to the instructor edit action. */
+.instructorEditButton:hover {
+  border-color: var(--colorBlue);
+  background: var(--colorBlueSoft);
+}
+/* Sizes and layers the instructor editor dialog above the workspace. */
+.instructorDialog {
+  box-sizing: border-box;
+  inline-size: min(
+    var(--sizeInstructorDialog),
+    calc(var(--sizeFull) - var(--space8))
+  );
+  max-block-size: calc(var(--sizeViewport) - var(--space8));
+  overflow: auto;
+  padding: var(--space6);
+  border: var(--borderThin) solid var(--colorLine);
+  border-radius: var(--radiusCard);
+  background: var(--colorPanel);
+  color: var(--colorInk);
+  box-shadow: var(--shadowCard);
+}
+/* Softens the workspace behind the open instructor editor. */
+.instructorDialog::backdrop {
+  background: var(--colorInk06);
+  backdrop-filter: blur(var(--space1));
+}
+/* Spaces the instructor editor header, sections, and footer controls. */
+.instructorDialogPanel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space5);
+}
+/* Aligns the instructor editor title and close control. */
+.instructorDialogHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space4);
+}
+/* Styles the instructor editor title with the same hierarchy as the student editor. */
+.instructorDialogHeader h2 {
+  margin: var(--space2) var(--space0);
+  font-family: var(--fontFamilyDisplay);
+  font-size: var(--fontSizeSection);
+  font-weight: var(--fontWeightSemibold);
+  letter-spacing: -0.035em;
+}
+/* Styles the instructor editor introduction. */
+.instructorDialogHeader p:last-child {
+  max-inline-size: var(--sizeFormContentWide);
+  margin: var(--space0);
+  color: var(--colorInkMuted);
+  font-size: var(--fontSizeSmall);
+}
+/* Stacks instructor details and qualification sections with consistent spacing. */
+.instructorForm {
+  display: grid;
+  gap: var(--space5);
+}
+/* Separates instructor form sections without a heavy fieldset border. */
+.instructorFormSection {
+  min-inline-size: var(--space0);
+  margin: var(--space0);
+  padding: var(--space0);
+  border: 0;
+  border-block-end: var(--borderThin) solid var(--colorLineSoft);
+}
+/* Styles instructor form section headings. */
+.instructorFormSection legend {
+  inline-size: var(--sizeFull);
+  margin-block-end: var(--space4);
+  padding-block-end: var(--space2);
+  border-block-end: var(--borderThin) solid var(--colorLineSoft);
+  color: var(--colorInk);
+  font-size: var(--fontSizeSmall);
+  font-weight: var(--fontWeightSemibold);
+}
+/* Lays out instructor contact inputs in balanced columns. */
+.instructorFormGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(var(--space0), 1fr));
+  gap: var(--space4);
+  padding-block-end: var(--space5);
+}
+/* Stacks each instructor label and its input control. */
+.instructorField {
+  display: flex;
+  min-inline-size: var(--space0);
+  flex-direction: column;
+  gap: var(--space2);
+  color: var(--colorInk);
+  font-size: var(--fontSizeTiny);
+  font-weight: var(--fontWeightSemibold);
+}
+/* Aligns instructor field labels and required markers. */
+.instructorField > span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space1);
+}
+/* Styles required instructor field markers. */
+.instructorField .requiredMark {
+  color: var(--colorDanger);
+}
+/* Styles instructor text, email, phone, address, time, and select controls. */
+.instructorField input,
+.instructorField select {
+  box-sizing: border-box;
+  inline-size: var(--sizeFull);
+  min-block-size: var(--space10);
+  padding: var(--space3) var(--space4);
+  border: var(--borderThin) solid var(--colorLineStrong);
+  border-radius: var(--radiusSmall);
+  outline: 0;
+  background: var(--colorPanel);
+  color: var(--colorInk);
+  font: inherit;
+  font-size: var(--fontSizeSmall);
+  font-weight: var(--fontWeightRegular);
+}
+/* Matches the instructor mobile control height to other instructor form fields. */
+.instructorField .phoneNumberControl,
+.instructorField .phoneCountryPrefix,
+.instructorField .phoneNumberControl .phoneNumberInput {
+  min-block-size: var(--space10);
+}
+/* Applies a separated down-arrow area to instructor dropdown controls. */
+.instructorField select:not([multiple]) {
+  appearance: none;
+  padding-inline-end: var(--space12);
+}
+/* Highlights a focused instructor input or dropdown. */
+.instructorField input:focus,
+.instructorField select:focus {
+  border-color: var(--colorBrandDeep);
+  box-shadow: 0 0 0 var(--borderMedium) var(--colorBrandWash);
+}
+/* Styles the instructor qualification and availability guidance. */
+.instructorFormHint {
+  margin: calc(var(--space3) * -1) var(--space0) var(--space3);
+  color: var(--colorInkMuted);
+  font-size: var(--fontSizeTiny);
+}
+/* Arranges module and weekday choices as selectable chips. */
+.instructorChoiceGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space2);
+  padding-block-end: var(--space5);
+}
+/* Styles one instructor module or weekday choice. */
+.instructorChoiceGrid label {
+  display: inline-flex;
+  min-block-size: var(--space8);
+  align-items: center;
+  gap: var(--space2);
+  padding: var(--space1) var(--space3);
+  border: var(--borderThin) solid var(--colorLine);
+  border-radius: var(--radiusPill);
+  background: var(--colorSurfaceSoft);
+  color: var(--colorInkMuted);
+  font-size: var(--fontSizeTiny);
+  cursor: pointer;
+}
+/* Applies the Saarathi brand accent to checked instructor choices. */
+.instructorChoiceGrid label:has(input:checked) {
+  border-color: var(--colorBrand);
+  background: var(--colorBrandWash);
+  color: var(--colorInk);
+}
+/* Keeps instructor choice checkboxes compact and aligned with their labels. */
+.instructorChoiceGrid input {
+  accent-color: var(--colorBrandDeep);
+}
+/* Highlights instructor validation messages when a required choice is missing. */
+.instructorFormError {
+  margin: calc(var(--space4) * -1) var(--space0) var(--space4);
+  color: var(--colorDanger);
+  font-size: var(--fontSizeTiny);
+}
+/* Hides instructor validation messages until a form check fails. */
+.instructorFormError[hidden] {
+  display: none;
+}
+/* Places availability start and end times side by side. */
+.instructorTimeFields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(var(--space0), 1fr));
+  gap: var(--space4);
+  padding-block-end: var(--space5);
+}
+/* Explains how student allocation is managed in the existing student profiles. */
+.instructorAllocationNote {
+  margin: var(--space0);
+  padding: var(--space3) var(--space4);
+  border: var(--borderThin) solid var(--colorLineSoft);
+  border-radius: var(--radiusSmall);
+  background: var(--colorSurfaceSoft);
+  color: var(--colorInkMuted);
+  font-size: var(--fontSizeTiny);
+}
+/* Aligns instructor editor cancel and save actions to the end of the form. */
+.instructorFormActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space3);
+}
+/* Keeps the instructor form action buttons at a consistent touch target size. */
+.instructorFormActions button {
+  min-block-size: var(--space8);
+}
+/* Adapts instructor form columns and dialog spacing to tablet and phone widths. */
+@media (max-width: 52rem) {
+  /* Reduces instructor contact fields to two columns on smaller screens. */
+  .instructorFormGrid {
+    grid-template-columns: repeat(2, minmax(var(--space0), 1fr));
+  }
+}
+/* Keeps instructor status filters and the profile editor comfortable on narrow phones. */
+@media (max-width: 36rem) {
+  /* Shrinks the instructor dialog to the available phone viewport. */
+  .instructorDialog {
+    inline-size: calc(var(--sizeFull) - var(--space4));
+    max-block-size: calc(var(--sizeViewport) - var(--space4));
+    padding: var(--space4);
+  }
+  /* Stacks contact fields for a single-column mobile form. */
+  .instructorFormGrid {
+    grid-template-columns: minmax(var(--space0), 1fr);
+    gap: var(--space3);
+  }
+  /* Lets the instructor card header use full width for its filters. */
+  .instructorDirectoryHeader {
+    align-items: flex-start;
+  }
+  /* Wraps instructor action buttons across the available mobile width. */
+  .instructorFormActions {
+    justify-content: stretch;
+  }
+  /* Shares the mobile action row evenly between cancel and save. */
+  .instructorFormActions button {
+    flex: 1 1 auto;
+  }
+}
+
+/* Aligns the instructor photo and account status controls in the dialog header. */
+.instructorHeaderTools {
+  display: flex;
+  align-items: center;
+  gap: var(--space4);
+  margin-inline-start: auto;
+}
+/* Keeps the instructor status field compact beside the photo. */
+.instructorStatusField {
+  inline-size: var(--sizeStudentStatus);
+}
+/* Aligns instructor communication address fields in the same two-column grid as student addresses. */
+.instructorAddressFields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(var(--space0), 1fr));
+  gap: var(--space4);
+  padding-block-end: var(--space5);
+}
+/* Gives both instructor address lines the full grid width. */
+.instructorAddressFieldWide {
+  grid-column: 1 / -1;
+}
+/* Positions the instructor dropdown arrow in its own visual segment. */
+.instructorSelectControl {
+  position: relative;
+  display: block;
+  inline-size: var(--sizeFull);
+}
+/* Draws the divided arrow segment for instructor dropdowns. */
+.instructorSelectArrow {
+  position: absolute;
+  inset-block: var(--borderThin);
+  inset-inline-end: var(--borderThin);
+  display: grid;
+  inline-size: var(--space10);
+  place-items: center;
+  border-inline-start: var(--borderThin) solid var(--colorLineStrong);
+  border-radius: var(--space0) var(--radiusSmall) var(--radiusSmall)
+    var(--space0);
+  background: var(--colorPanel);
+  color: var(--colorInkMuted);
+  pointer-events: none;
+}
+/* Sizes the instructor dropdown chevron icon. */
+.instructorSelectArrow svg {
+  inline-size: var(--space5);
+  block-size: var(--space5);
+}
+/* Highlights the instructor dropdown arrow segment while its control is focused. */
+.instructorSelectControl:focus-within .instructorSelectArrow {
+  border-inline-start-color: var(--colorBrandDeep);
+  color: var(--colorBrandDeep);
+}
+/* Styles the instructor multi-document upload surface. */
+.instructorDocumentPicker {
+  display: grid;
+  gap: var(--space2);
+  padding: var(--space4);
+  border: var(--borderThin) dashed var(--colorLineStrong);
+  border-radius: var(--radiusMedium);
+  background: var(--colorSurfaceSoft);
+  color: var(--colorInk);
+  cursor: pointer;
+}
+/* Emphasizes the instructor document upload action label. */
+.instructorDocumentPickerTitle {
+  font-size: var(--fontSizeSmall);
+  font-weight: var(--fontWeightSemibold);
+}
+/* Styles document type and multi-select guidance. */
+.instructorDocumentPickerCopy {
+  color: var(--colorInkMuted);
+  font-size: var(--fontSizeTiny);
+}
+/* Styles the browser file picker used for instructor documents. */
+.instructorDocumentPicker input {
+  inline-size: var(--sizeFull);
+  color: var(--colorInkMuted);
+  font: inherit;
+  font-size: var(--fontSizeTiny);
+}
+/* Removes default list spacing from selected instructor documents. */
+.instructorDocumentList {
+  display: grid;
+  gap: var(--space2);
+  margin: var(--space3) var(--space0) var(--space0);
+  padding: var(--space0);
+  list-style: none;
+}
+/* Hides the selected instructor file list while no documents are attached. */
+.instructorDocumentList:empty {
+  display: none;
+}
+/* Aligns each selected instructor file name with its remove action. */
+.instructorDocumentItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space3);
+  padding: var(--space2) var(--space3);
+  border: var(--borderThin) solid var(--colorLineSoft);
+  border-radius: var(--radiusSmall);
+  background: var(--colorPanel);
+}
+/* Truncates long instructor file names without hiding their remove action. */
+.instructorDocumentItemName {
+  min-inline-size: var(--space0);
+  overflow: hidden;
+  color: var(--colorInk);
+  font-size: var(--fontSizeTiny);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Styles the remove action for an individual instructor document. */
+.instructorDocumentRemove {
+  flex: 0 0 auto;
+  padding: var(--space1) var(--space2);
+  border: 0;
+  border-radius: var(--radiusSmall);
+  background: var(--colorCloseWash);
+  color: var(--colorCloseAccent);
+  font: inherit;
+  font-size: var(--fontSizeTiny);
+  cursor: pointer;
+}
+/* Gives the instructor document remove action hover feedback. */
+.instructorDocumentRemove:hover {
+  background: var(--colorCloseWashHover);
+}
+
+/* Keeps instructor row actions aligned as a compact edit and delete group. */
+.instructorRowActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space2);
+}
+/* Styles the instructor hold-to-delete control to match the student deletion action. */
+.instructorDeleteButton {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  min-inline-size: var(--sizeInstructorDeleteButton);
+  min-block-size: var(--space8);
+  align-items: center;
+  justify-content: center;
+  gap: var(--space1);
+  overflow: hidden;
+  padding-inline: var(--space2);
+  border: var(--borderThin) solid var(--colorCloseLine);
+  border-radius: var(--radiusSmall);
+  background: var(--colorCloseWash);
+  color: var(--colorCloseAccent);
+  font-size: var(--fontSizeTiny);
+  font-weight: var(--fontWeightSemibold);
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+/* Fills the instructor delete button from left to right during the hold. */
+.instructorDeleteButton::before {
+  position: absolute;
+  z-index: 0;
+  inset: var(--borderThin);
+  border-radius: inherit;
+  background: var(--colorCloseAccent);
+  content: "";
+  pointer-events: none;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+/* Changes the instructor delete label to white while the fill animation runs. */
+.instructorDeleteButton.isHolding {
+  color: var(--colorWhite);
+}
+/* Animates the instructor delete confirmation hold across the full button width. */
+.instructorDeleteButton.isHolding::before {
+  animation: instructorDeleteHoldFill var(--durationStudentDeleteHold) linear
+    forwards;
+}
+/* Keeps the instructor delete icon and label above its animated fill. */
+.instructorDeleteButton > svg,
+.instructorDeleteButton > [data-instructor-delete-label] {
+  position: relative;
+  z-index: 1;
+}
+/* Sizes the instructor delete icon consistently with the student delete icon. */
+.instructorDeleteButton svg {
+  inline-size: var(--space4);
+  block-size: var(--space4);
+}
+/* Gives the instructor delete control clear hover and hold feedback. */
+.instructorDeleteButton:hover,
+.instructorDeleteButton.isHolding {
+  border-color: var(--colorCloseAccent);
+  background: var(--colorCloseWashHover);
+}
+/* Completes the one-second instructor delete button fill animation. */
+@keyframes instructorDeleteHoldFill {
+  /* Fills the control completely after the hold duration. */
+  to {
+    transform: scaleX(1);
+  }
+}
+/* Styles the instructor removal confirmation dialog. */
+.instructorDeleteDialog {
+  box-sizing: border-box;
+  inline-size: min(
+    var(--sizeContentMax),
+    calc(var(--sizeFull) - var(--space8))
+  );
+  max-block-size: calc(var(--sizeViewport) - var(--space8));
+  overflow: auto;
+  padding: var(--space6);
+  border: var(--borderThin) solid var(--colorLine);
+  border-radius: var(--radiusCard);
+  background: var(--colorPanel);
+  color: var(--colorInk);
+  box-shadow: var(--shadowCard);
+}
+/* Softens the workspace behind instructor deletion confirmation. */
+.instructorDeleteDialog::backdrop {
+  background: var(--colorInk06);
+  backdrop-filter: blur(var(--space1));
+}
+/* Spaces the instructor removal details and actions vertically. */
+.instructorDeletePanel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space4);
+}
+/* Aligns the instructor removal title and close button. */
+.instructorDeleteHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space4);
+}
+/* Styles the instructor deletion heading. */
+.instructorDeleteHeader h2 {
+  margin: var(--space2) var(--space0);
+  font-family: var(--fontFamilyDisplay);
+  font-size: var(--fontSizeSection);
+  font-weight: var(--fontWeightSemibold);
+}
+/* Styles the short instruction beneath the instructor deletion heading. */
+.instructorDeleteHeader p:last-child {
+  margin: var(--space0);
+  color: var(--colorInkMuted);
+  font-size: var(--fontSizeSmall);
+}
+/* Groups instructor identity and allocation details in the confirmation dialog. */
+.instructorDeleteDetails {
+  display: grid;
+  gap: var(--space2);
+  margin: var(--space0);
+  padding: var(--space4);
+  border: var(--borderThin) solid var(--colorLineSoft);
+  border-radius: var(--radiusMedium);
+  background: var(--colorSurfaceSoft);
+}
+/* Aligns each instructor confirmation label with its value. */
+.instructorDeleteDetails > div {
+  display: grid;
+  grid-template-columns:
+    minmax(var(--sizeStudentSalutation), var(--ratioStudentDeleteLabel))
+    minmax(var(--space0), var(--ratioStudentDeleteValue));
+  gap: var(--space3);
+  padding-block: var(--space1);
+}
+/* Styles labels in the instructor deletion detail list. */
+.instructorDeleteDetails dt {
+  color: var(--colorInkMuted);
+  font-size: var(--fontSizeTiny);
+}
+/* Styles instructor deletion values and wraps long contact details. */
+.instructorDeleteDetails dd {
+  margin: var(--space0);
+  color: var(--colorInk);
+  font-size: var(--fontSizeTiny);
+  font-weight: var(--fontWeightSemibold);
+  overflow-wrap: anywhere;
+}
+/* Explains the instructor deletion undo window. */
+.instructorDeleteNote {
+  margin: var(--space0);
+  color: var(--colorInkMuted);
+  font-size: var(--fontSizeTiny);
+}
+/* Aligns instructor deletion actions at the end of the dialog. */
+.instructorDeleteActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space3);
+}
+/* Sets a consistent touch target for instructor deletion controls. */
+.instructorDeleteActions button {
+  min-block-size: var(--space10);
+}
+/* Styles the final instructor deletion confirmation action. */
+.instructorDeleteConfirmButton {
+  padding-inline: var(--space4);
+  border: var(--borderThin) solid var(--colorCloseAccent);
+  border-radius: var(--radiusSmall);
+  background: var(--colorCloseAccent);
+  color: var(--colorWhite);
+  font-size: var(--fontSizeSmall);
+  font-weight: var(--fontWeightSemibold);
+  cursor: pointer;
+}
+/* Darkens the instructor deletion action on hover. */
+.instructorDeleteConfirmButton:hover {
+  background: var(--colorDanger);
+}
+/* Positions the instructor deletion undo toast above the page bottom edge. */
+.instructorDeleteUndoToast {
+  position: fixed;
+  z-index: 12;
+  inset-inline-start: var(--space4);
+  inset-inline-end: var(--space4);
+  inset-block-end: var(--space6);
+  display: flex;
+  inline-size: max-content;
+  max-inline-size: calc(var(--sizeFull) - var(--space8));
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space4);
+  margin-inline: auto;
+  padding: var(--space3) var(--space4);
+  border: var(--borderThin) solid var(--colorNightSoft);
+  border-radius: var(--radiusPill);
+  background: var(--colorNight);
+  color: var(--colorWhite);
+  box-shadow: var(--shadowCard);
+  font-size: var(--fontSizeSmall);
+}
+/* Hides the instructor undo toast after its five-second action window closes. */
+.instructorDeleteUndoToast[hidden] {
+  display: none;
+}
+/* Styles the instructor undo action in the temporary deletion toast. */
+.instructorDeleteUndoToast button {
+  flex: 0 0 auto;
+  padding: var(--space2) var(--space3);
+  border: 0;
+  border-radius: var(--radiusPill);
+  background: var(--colorBrand);
+  color: var(--colorInk);
+  font-size: var(--fontSizeTiny);
+  font-weight: var(--fontWeightBold);
+  cursor: pointer;
+}
+/* Adapts the instructor deletion confirmation width to tablet screens. */
+@media (max-width: 52rem) {
+  /* Uses the available viewport width for instructor deletion confirmation. */
+  .instructorDeleteDialog {
+    inline-size: calc(var(--sizeFull) - var(--space4));
+    max-block-size: calc(var(--sizeViewport) - var(--space4));
+    padding: var(--space4);
+  }
+}
+/* Adapts instructor deletion details and undo feedback to narrow phones. */
+@media (max-width: 36rem) {
+  /* Stacks instructor detail labels above their values on narrow screens. */
+  .instructorDeleteDetails > div {
+    grid-template-columns: 1fr;
+    gap: var(--space1);
+  }
+  /* Makes instructor deletion actions share the available mobile width. */
+  .instructorDeleteActions button {
+    flex: 1 1 auto;
+  }
+  /* Uses a rounded rectangle for the instructor undo action on mobile. */
+  .instructorDeleteUndoToast {
+    inline-size: calc(var(--sizeFull) - var(--space8));
+    max-inline-size: none;
+    border-radius: var(--radiusMedium);
+  }
+  /* Stacks instructor row actions where table controls cannot sit side by side. */
+  .instructorRowActions {
+    flex-direction: column;
+  }
+}
+/* Wraps the instructor editor header controls cleanly on tablet-sized dialogs. */
+@media (max-width: 52rem) {
+  /* Moves the portrait and status fields below the instructor editor heading. */
+  .instructorDialogHeader {
+    flex-wrap: wrap;
+  }
+  /* Gives the instructor portrait and account status controls their own header row. */
+  .instructorHeaderTools {
+    order: 3;
+    inline-size: var(--sizeFull);
+    justify-content: flex-end;
+  }
+}
+/* Stacks instructor address fields and adapts the profile tools to narrow screens. */
+@media (max-width: 36rem) {
+  /* Stacks instructor address fields into one column on phones. */
+  .instructorAddressFields {
+    grid-template-columns: 1fr;
+  }
+  /* Lets address line fields follow the single-column mobile grid. */
+  .instructorAddressFieldWide {
+    grid-column: auto;
+  }
+  /* Aligns the instructor portrait and status controls at the start on phones. */
+  .instructorHeaderTools {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+  /* Lets the instructor status control use remaining mobile header width. */
+  .instructorStatusField {
+    flex: 1 1 var(--sizeStudentStatus);
+  }
+}

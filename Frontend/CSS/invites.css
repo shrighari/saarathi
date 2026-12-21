@@ -1,0 +1,202 @@
+/* File purpose: shares mobile app invitation dialogs, QR codes, and sharing controls across student and instructor flows. */
+
+/* Sizes and layers an app invitation dialog consistently across profile modules. */
+.appInviteDialog {
+  box-sizing: border-box;
+  inline-size: min(
+    var(--sizeContentMax),
+    calc(var(--sizeFull) - var(--space8))
+  );
+  max-block-size: calc(var(--sizeViewport) - var(--space8));
+  overflow: auto;
+  padding: var(--space6);
+  border: var(--borderThin) solid var(--colorLine);
+  border-radius: var(--radiusCard);
+  background: var(--colorPanel);
+  color: var(--colorInk);
+  box-shadow: var(--shadowCard);
+}
+/* Softens the page behind an app invitation dialog. */
+.appInviteDialog::backdrop {
+  background: var(--colorInk06);
+  backdrop-filter: blur(var(--space1));
+}
+/* Stacks the app invitation header, sharing content, and action row. */
+.invitePanel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space5);
+}
+/* Aligns the app invitation title and close control. */
+.inviteHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space4);
+}
+/* Styles the app invitation title. */
+.inviteHeader h2 {
+  margin: var(--space2) var(--space0);
+  font-family: var(--fontFamilyDisplay);
+  font-size: var(--fontSizeSection);
+  font-weight: var(--fontWeightSemibold);
+  letter-spacing: var(--letterSpacingTight);
+}
+/* Styles the app invitation description. */
+.inviteHeader p:last-child {
+  margin: var(--space0);
+  color: var(--colorInkMuted);
+  font-size: var(--fontSizeSmall);
+}
+/* Places the QR code beside its app link and share options. */
+.inviteContent {
+  display: grid;
+  grid-template-columns: auto minmax(var(--space0), 1fr);
+  align-items: center;
+  gap: var(--space5);
+}
+/* Frames the QR code on a clear surface. */
+.inviteQrFrame {
+  display: grid;
+  inline-size: var(--sizeStudentQr);
+  block-size: var(--sizeStudentQr);
+  place-items: center;
+  padding: var(--space3);
+  border: var(--borderThin) solid var(--colorLineSoft);
+  border-radius: var(--radiusMedium);
+  background: var(--colorPanel);
+}
+/* Keeps the generated QR image within its frame. */
+.inviteQrFrame img,
+.inviteQrFrame canvas {
+  display: block;
+  max-inline-size: var(--sizeFull);
+  max-block-size: var(--sizeFull);
+}
+/* Stacks the app link, copy feedback, and sharing options. */
+.inviteSharePanel {
+  display: flex;
+  min-inline-size: var(--space0);
+  flex-direction: column;
+  gap: var(--space3);
+}
+/* Aligns the app link with its copy action. */
+.inviteLinkControl {
+  display: flex;
+  gap: var(--space2);
+}
+/* Styles a read-only app link while allowing it to shrink on narrow screens. */
+.inviteLinkControl input {
+  box-sizing: border-box;
+  min-inline-size: var(--space0);
+  flex: 1;
+  padding: var(--space3);
+  border: var(--borderThin) solid var(--colorLineStrong);
+  border-radius: var(--radiusSmall);
+  background: var(--colorSurfaceSoft);
+  color: var(--colorInk);
+  font: inherit;
+  font-size: var(--fontSizeTiny);
+}
+/* Keeps the app link copy control beside the link on wider screens. */
+.inviteLinkControl .secondaryAction {
+  flex: 0 0 auto;
+  padding-inline: var(--space3);
+}
+/* Styles the available app link sharing instruction. */
+.inviteShareCopy {
+  margin: var(--space0);
+  color: var(--colorInkMuted);
+  font-size: var(--fontSizeTiny);
+}
+/* Reserves space for feedback after copying an app link. */
+.inviteCopyFeedback {
+  min-block-size: var(--space4);
+  margin: var(--space0);
+  color: var(--colorSuccess);
+  font-size: var(--fontSizeTiny);
+}
+/* Arranges app link sharing actions with consistent gaps. */
+.inviteShareActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space2);
+}
+/* Styles a channel action used to share an app invitation. */
+.shareAction {
+  display: inline-flex;
+  min-block-size: var(--space10);
+  align-items: center;
+  justify-content: center;
+  padding-inline: var(--space3);
+  border: var(--borderThin) solid var(--colorLine);
+  border-radius: var(--radiusSmall);
+  background: var(--colorPanel);
+  color: var(--colorInk);
+  font-size: var(--fontSizeTiny);
+  font-weight: var(--fontWeightSemibold);
+  text-decoration: none;
+}
+/* Adds hover feedback to an app invitation sharing action. */
+.shareAction:hover {
+  border-color: var(--colorBrand);
+  background: var(--colorBrandWash);
+}
+/* Highlights WhatsApp as the preferred sharing option. */
+.shareWhatsapp {
+  border-color: var(--colorSuccess);
+  background: var(--colorSuccess);
+  color: var(--colorWhite);
+}
+/* Keeps WhatsApp share contrast on hover. */
+.shareWhatsapp:hover {
+  border-color: var(--colorSuccess);
+  background: var(--colorSuccess);
+}
+/* Aligns the invitation completion action to the end of the dialog. */
+.inviteActions {
+  display: flex;
+  justify-content: flex-end;
+  padding-block-start: var(--space3);
+}
+@media (max-width: 52rem) {
+  /* Fits app invitation dialogs inside smaller tablet viewports. */
+  .appInviteDialog {
+    inline-size: calc(var(--sizeFull) - var(--space4));
+    max-block-size: calc(var(--sizeViewport) - var(--space4));
+    padding: var(--space4);
+  }
+}
+@media (max-width: 36rem) {
+  /* Stacks the QR code above its sharing actions on narrow screens. */
+  .inviteContent {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+  /* Uses the full dialog width for invitation sharing controls on phones. */
+  .inviteSharePanel {
+    inline-size: var(--sizeFull);
+  }
+  /* Stacks the app link and copy action on phones. */
+  .inviteLinkControl {
+    flex-direction: column;
+  }
+  /* Expands the app link copy action across the phone width. */
+  .inviteLinkControl .secondaryAction {
+    inline-size: var(--sizeFull);
+  }
+  /* Stacks app invitation channels for comfortable phone tapping. */
+  .inviteShareActions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  /* Makes app invitation sharing actions full width on phones. */
+  .shareAction {
+    box-sizing: border-box;
+    inline-size: var(--sizeFull);
+  }
+  /* Expands the invitation completion action across the phone width. */
+  .inviteActions button {
+    inline-size: var(--sizeFull);
+  }
+}

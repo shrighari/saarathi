@@ -9,9 +9,11 @@
     <title>School workspace · Saarathi Admin</title>
     <link rel="stylesheet" href="../CSS/root.css" />
     <link rel="stylesheet" href="../CSS/admin.css" />
+    <link rel="stylesheet" href="../CSS/invites.css" />
     <link rel="stylesheet" href="../CSS/workspace.css" />
   </head>
-  <body>
+  <body data-institution-country="India">
+    <!-- BACKEND HANDOFF: set the institution country on the page from the selected school so instructor address regions are country-specific. -->
     <!-- Shared school workspace shell: every Admin navigation item opens a routed school section. -->
     <div class="appShell">
       <aside class="sideNav" id="sideNav" aria-label="Main navigation">
@@ -45,15 +47,60 @@
           <div class="topBarStart"><button class="menuButton" id="menuButton" type="button" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg></button></div>
           <div class="topBarEnd">
             <label class="searchBox" for="workspaceSearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.5 4.5" /></svg><input id="workspaceSearch" type="search" placeholder="Search this page" autocomplete="off" /></label>
-            <span class="topAvatar">AD</span>
           </div>
         </header>
         <main class="dashboardMain workspaceMain">
-          <section class="welcomeHeader"><div><p class="pageEyebrow" id="workspaceEyebrow">SCHOOL WORKSPACE</p><h1 id="workspaceTitle">School records</h1><p class="welcomeCopy" id="workspaceCopy"></p></div></section>
+          <!-- Keep the routed page title and instructor-only creation action aligned in the shared Admin workspace header. -->
+          <section class="welcomeHeader">
+            <div>
+              <p class="pageEyebrow" id="workspaceEyebrow" hidden></p>
+              <h1 id="workspaceTitle">School records</h1>
+              <p class="welcomeCopy" id="workspaceCopy"></p>
+            </div>
+            <div class="workspaceHeaderActions" id="instructorHeaderActions" hidden>
+              <button class="primaryAction" id="addInstructorButton" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+                <span>Add instructor</span>
+              </button>
+            </div>
+          </section>
           <!-- The routed behavior script fills these summary cards from the selected workspace section. -->
           <section class="workspaceMetrics" id="workspaceMetrics" aria-label="Section summary"></section>
+          <!-- The instructor route renders a managed directory with availability and student allocation details. -->
+          <section class="instructorManagement" id="instructorManagement" hidden>
+            <div class="surfaceCard instructorDirectoryCard">
+              <div class="cardHeader instructorDirectoryHeader">
+                <div>
+                  <h2>Instructor directory</h2>
+                  <p>Manage teaching assignments and weekly availability.</p>
+                </div>
+                <div class="instructorStatusFilters" role="group" aria-label="Filter instructors by status">
+                  <button class="instructorStatusFilter isSelected" type="button" data-instructor-filter="all" aria-pressed="true">All</button>
+                  <button class="instructorStatusFilter" type="button" data-instructor-filter="active" aria-pressed="false">Active</button>
+                  <button class="instructorStatusFilter" type="button" data-instructor-filter="inactive" aria-pressed="false">Inactive</button>
+                </div>
+              </div>
+              <div class="tableScroll">
+                <table class="studentTable instructorTable">
+                  <thead>
+                    <tr>
+                      <th scope="col">INSTRUCTOR</th>
+                      <th scope="col">CONTACT</th>
+                      <th scope="col">MODULES</th>
+                      <th scope="col">STUDENTS</th>
+                      <th scope="col">AVAILABILITY</th>
+                      <th scope="col">STATUS</th>
+                      <th scope="col">ACTION</th>
+                    </tr>
+                  </thead>
+                  <tbody id="instructorDirectoryRows"></tbody>
+                </table>
+                <p class="emptySearch" id="instructorEmpty" hidden>No instructors match these filters.</p>
+              </div>
+            </div>
+          </section>
           <!-- The routed behavior script fills this searchable table with section-specific preview records. -->
-          <section class="surfaceCard workspaceTableCard">
+          <section class="surfaceCard workspaceTableCard" id="workspaceTableCard">
             <div class="cardHeader"><div><h2 id="workspaceListTitle">Records</h2><p id="workspaceListCopy"></p></div><span class="workspaceCount" id="workspaceCount"></span></div>
             <div class="tableScroll"><table class="studentTable workspaceTable"><thead id="workspaceTableHead"></thead><tbody id="workspaceTableBody"></tbody></table><p class="emptySearch" id="workspaceEmpty" hidden>No records match your search.</p></div>
           </section>
@@ -62,7 +109,233 @@
       </div>
       <div class="navScrim" id="navScrim"></div>
     </div>
+    <!-- The instructor editor captures profile, module, and availability details for the current institution. -->
+    <dialog class="instructorDialog" id="instructorDialog" aria-labelledby="instructorDialogTitle">
+      <button class="dialogClose" id="closeInstructorDialog" type="button" aria-label="Close instructor form">×</button>
+      <section class="instructorDialogPanel">
+        <header class="instructorDialogHeader">
+          <div>
+            <p class="pageEyebrow">INSTRUCTOR PROFILE</p>
+            <h2 id="instructorDialogTitle">Add instructor</h2>
+            <p id="instructorDialogCopy">Enter the instructor’s contact details, teaching modules, and weekly availability.</p>
+          </div>
+          <div class="instructorHeaderTools">
+            <label class="profilePhotoPicker" for="instructorPhotoInput" title="Add or change instructor photo">
+              <img id="instructorPhotoPreview" alt="Instructor photo preview" hidden />
+              <span class="profilePhotoPlaceholder" id="instructorPhotoPlaceholder" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5" /><path d="M4.5 21a7.5 7.5 0 0 1 15 0" /></svg>
+                <small>Add photo</small>
+              </span>
+              <input class="visuallyHidden" id="instructorPhotoInput" type="file" form="instructorForm" accept="image/png,image/jpeg,image/webp" aria-label="Upload instructor photo" />
+            </label>
+            <label class="instructorField instructorStatusField" for="instructorStatus">
+              <span>Account status</span>
+              <span class="instructorSelectControl">
+                <select id="instructorStatus" name="status" form="instructorForm">
+                  <option value="active">Active</option>
+                  <option value="inactive">Inactive</option>
+                </select>
+                <span class="instructorSelectArrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5" /></svg></span>
+              </span>
+            </label>
+          </div>
+        </header>
+        <!-- BACKEND HANDOFF: create or update the instructor profile through the authenticated institution scope; upload the optional photo and documents; provision access separately and preserve multi-institution memberships. -->
+        <form class="instructorForm" id="instructorForm">
+          <fieldset class="instructorFormSection">
+            <legend>Contact details</legend>
+            <div class="instructorFormGrid">
+              <label class="instructorField" for="instructorFirstName">
+                <span>First name <span class="requiredMark" aria-hidden="true">*</span></span>
+                <input id="instructorFirstName" name="firstName" autocomplete="given-name" required />
+              </label>
+              <label class="instructorField" for="instructorMiddleName">
+                <span>Middle name</span>
+                <input id="instructorMiddleName" name="middleName" autocomplete="additional-name" />
+              </label>
+              <label class="instructorField" for="instructorLastName">
+                <span>Last name <span class="requiredMark" aria-hidden="true">*</span></span>
+                <input id="instructorLastName" name="lastName" autocomplete="family-name" required />
+              </label>
+              <label class="instructorField" for="instructorMobile">
+                <span>Mobile number <span class="requiredMark" aria-hidden="true">*</span></span>
+                <span class="phoneNumberControl"><span class="phoneCountryPrefix" id="instructorMobilePrefix">+91</span><input class="phoneNumberInput" id="instructorMobile" name="mobile" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="15" autocomplete="tel-national" placeholder="Enter mobile number" data-mobile-number required /></span>
+              </label>
+              <label class="instructorField" for="instructorEmail">
+                <span>Email address (optional)</span>
+                <input id="instructorEmail" name="email" type="email" autocomplete="email" placeholder="example@mail.com" />
+              </label>
+              <label class="instructorField" for="instructorGender">
+                <span>Gender</span>
+                <span class="instructorSelectControl">
+                  <select id="instructorGender" name="gender">
+                    <option value="">Select gender</option>
+                    <option value="Female">Female</option>
+                    <option value="Male">Male</option>
+                    <option value="Other">Other</option>
+                    <option value="Prefer not to say">Prefer not to say</option>
+                  </select>
+                  <span class="instructorSelectArrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5" /></svg></span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+          <fieldset class="instructorFormSection">
+            <legend>Communication address</legend>
+            <div class="instructorAddressFields">
+              <label class="instructorField instructorAddressFieldWide" for="instructorAddressLine1">
+                <span>Address line 1 <span class="requiredMark" aria-hidden="true">*</span></span>
+                <input id="instructorAddressLine1" name="addressLine1" autocomplete="address-line1" required />
+              </label>
+              <label class="instructorField instructorAddressFieldWide" for="instructorAddressLine2">
+                <span>Address line 2</span>
+                <input id="instructorAddressLine2" name="addressLine2" autocomplete="address-line2" />
+              </label>
+              <label class="instructorField" for="instructorCity">
+                <span>City <span class="requiredMark" aria-hidden="true">*</span></span>
+                <input id="instructorCity" name="city" autocomplete="address-level2" required />
+              </label>
+              <label class="instructorField" for="instructorState">
+                <span><span id="instructorRegionName">Province</span> <span class="requiredMark" aria-hidden="true">*</span></span>
+                <span class="instructorSelectControl">
+                  <select id="instructorState" name="state" autocomplete="address-level1" required>
+                    <option value="" disabled selected>Select province</option>
+                  </select>
+                  <span class="instructorSelectArrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5" /></svg></span>
+                </span>
+              </label>
+              <label class="instructorField" for="instructorCountry">
+                <span>Country <span class="requiredMark" aria-hidden="true">*</span></span>
+                <input id="instructorCountry" name="country" autocomplete="country-name" readonly required />
+              </label>
+              <label class="instructorField" for="instructorPostalCode">
+                <span>PIN / Postal code <span class="requiredMark" aria-hidden="true">*</span></span>
+                <input id="instructorPostalCode" name="postalCode" autocomplete="postal-code" required />
+              </label>
+            </div>
+          </fieldset>
+          <fieldset class="instructorFormSection">
+            <legend>Instructor documents</legend>
+            <label class="instructorDocumentPicker" for="instructorDocumentInput">
+              <span class="instructorDocumentPickerTitle">Upload documents</span>
+              <span class="instructorDocumentPickerCopy">Choose PDF, JPG, or PNG files. You can select more than one.</span>
+              <input id="instructorDocumentInput" name="documents" type="file" accept="application/pdf,image/jpeg,image/png" multiple />
+            </label>
+            <ul class="instructorDocumentList" id="instructorDocumentList" aria-label="Selected instructor documents"></ul>
+            <p class="instructorFormError" id="instructorDocumentError" role="alert" hidden></p>
+          </fieldset>
+          <fieldset class="instructorFormSection">
+            <legend>Teaching modules</legend>
+            <p class="instructorFormHint">Choose the vehicle types this instructor is qualified to teach.</p>
+            <div class="instructorChoiceGrid" id="instructorModuleChoices">
+              <label><input type="checkbox" name="instructorModules" value="Car" />Car</label>
+              <label><input type="checkbox" name="instructorModules" value="Bike" />Bike</label>
+              <label><input type="checkbox" name="instructorModules" value="Auto" />Auto</label>
+              <label><input type="checkbox" name="instructorModules" value="Landmaster" />Landmaster</label>
+              <label><input type="checkbox" name="instructorModules" value="Lorry" />Lorry</label>
+              <label><input type="checkbox" name="instructorModules" value="Bus" />Bus</label>
+            </div>
+            <p class="instructorFormError" id="instructorModuleError" hidden>Select at least one teaching module.</p>
+          </fieldset>
+          <fieldset class="instructorFormSection">
+            <legend>Weekly availability</legend>
+            <p class="instructorFormHint">Availability hours describe working hours and do not book lessons.</p>
+            <div class="instructorChoiceGrid instructorDayChoices" id="instructorAvailabilityChoices">
+              <label><input type="checkbox" name="instructorDays" value="Monday" />Monday</label>
+              <label><input type="checkbox" name="instructorDays" value="Tuesday" />Tuesday</label>
+              <label><input type="checkbox" name="instructorDays" value="Wednesday" />Wednesday</label>
+              <label><input type="checkbox" name="instructorDays" value="Thursday" />Thursday</label>
+              <label><input type="checkbox" name="instructorDays" value="Friday" />Friday</label>
+              <label><input type="checkbox" name="instructorDays" value="Saturday" />Saturday</label>
+              <label><input type="checkbox" name="instructorDays" value="Sunday" />Sunday</label>
+            </div>
+            <p class="instructorFormError" id="instructorAvailabilityError" hidden>Select at least one available day.</p>
+            <div class="instructorTimeFields">
+              <label class="instructorField" for="instructorStartTime">
+                <span>Start time <span class="requiredMark" aria-hidden="true">*</span></span>
+                <input id="instructorStartTime" name="availabilityStart" type="time" value="08:00" required />
+              </label>
+              <label class="instructorField" for="instructorEndTime">
+                <span>End time <span class="requiredMark" aria-hidden="true">*</span></span>
+                <input id="instructorEndTime" name="availabilityEnd" type="time" value="17:00" required />
+              </label>
+            </div>
+          </fieldset>
+          <p class="instructorAllocationNote">Student allocations are managed from each student profile.</p>
+          <div class="instructorFormActions">
+            <button class="secondaryAction" id="cancelInstructorDialog" type="button">Cancel</button>
+            <button class="primaryAction" type="submit">Save instructor</button>
+          </div>
+        </form>
+      </section>
+    </dialog>
+    <!-- BACKEND HANDOFF: issue a short-lived instructor app invitation after the instructor record is saved; use the authenticated service URL to generate the QR and channel links. -->
+    <dialog class="appInviteDialog" id="instructorInviteDialog" aria-labelledby="instructorInviteTitle">
+      <button class="dialogClose" id="closeInstructorInvite" type="button" aria-label="Close instructor invitation">×</button>
+      <div class="invitePanel">
+        <header class="inviteHeader">
+          <div>
+            <p class="pageEyebrow">INSTRUCTOR ACCESS</p>
+            <h2 id="instructorInviteTitle">Share instructor app access</h2>
+            <p id="instructorInviteDescription">Send the app link to the instructor or let them scan the code.</p>
+          </div>
+        </header>
+        <div class="inviteContent">
+          <div class="inviteQrFrame" id="instructorInviteQr" aria-label="QR code for the instructor app link"></div>
+          <div class="inviteSharePanel">
+            <label class="instructorField" for="instructorInviteLink">
+              <span>Instructor app link</span>
+              <span class="inviteLinkControl"><input id="instructorInviteLink" type="url" readonly /><button class="secondaryAction" id="copyInstructorInvite" type="button">Copy link</button></span>
+            </label>
+            <p class="inviteCopyFeedback" id="instructorInviteCopyFeedback" role="status" aria-live="polite"></p>
+            <p class="inviteShareCopy">Choose how you would like to share the link.</p>
+            <div class="inviteShareActions">
+              <a class="shareAction shareWhatsapp" id="shareInstructorWhatsapp" href="#whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              <a class="shareAction" id="shareInstructorEmail" href="mailto:">Email</a>
+              <a class="shareAction" id="shareInstructorMessage" href="sms:">Text message</a>
+            </div>
+          </div>
+        </div>
+        <footer class="dialogActions inviteActions"><button class="primaryAction" id="finishInstructorInvite" type="button">Done</button></footer>
+      </div>
+    </dialog>
+    <!-- Instructor deletion requires an explicit record review, a second confirmation, and a five-second undo window. -->
+    <dialog class="instructorDeleteDialog" id="instructorDeleteConfirmDialog" aria-labelledby="instructorDeleteTitle">
+      <button class="dialogClose" id="instructorDeleteCloseButton" type="button" aria-label="Close delete confirmation">×</button>
+      <section class="instructorDeletePanel">
+        <header class="instructorDeleteHeader">
+          <div>
+            <p class="pageEyebrow">INSTRUCTOR REMOVAL</p>
+            <h2 id="instructorDeleteTitle">Delete this instructor?</h2>
+            <p>Review this instructor’s details before confirming.</p>
+          </div>
+        </header>
+        <dl class="instructorDeleteDetails">
+          <div><dt>Instructor</dt><dd id="instructorDeleteName"></dd></div>
+          <div><dt>Instructor ID</dt><dd id="instructorDeleteCode"></dd></div>
+          <div><dt>Contact</dt><dd id="instructorDeleteContact"></dd></div>
+          <div><dt>Teaching modules</dt><dd id="instructorDeleteModules"></dd></div>
+          <div><dt>Allocated students</dt><dd id="instructorDeleteStudents"></dd></div>
+          <div><dt>Status</dt><dd id="instructorDeleteStatus"></dd></div>
+        </dl>
+        <p class="instructorDeleteNote">You can undo the deletion for 5 seconds after confirming.</p>
+        <!-- BACKEND HANDOFF: make this an institution-scoped reversible archive, preserve completed lesson history, and apply the agreed policy to active student allocations. -->
+        <footer class="instructorDeleteActions">
+          <button class="secondaryAction" id="instructorDeleteCancelButton" type="button">Cancel</button>
+          <button class="instructorDeleteConfirmButton" id="instructorDeleteConfirmButton" type="button">Delete instructor</button>
+        </footer>
+      </section>
+    </dialog>
+    <div class="instructorDeleteUndoToast" id="instructorDeleteUndoToast" role="status" aria-live="polite" hidden>
+      <span id="instructorDeleteUndoMessage"></span>
+      <button id="instructorDeleteUndoButton" type="button">Undo (5s)</button>
+    </div>
+    <div class="toastMessage" id="toastMessage" role="status" aria-live="polite"></div>
     <script src="../JavaScript/variables.js" defer></script>
+    <script src="../JavaScript/customDropdowns.js" defer></script>
+    <script src="../JavaScript/inputValidation.js" defer></script>
     <script src="../JavaScript/workspace.js" defer></script>
+    <script src="../JavaScript/qrcode.min.js" defer></script>
+    <script src="../JavaScript/instructors.js" defer></script>
   </body>
 </html>

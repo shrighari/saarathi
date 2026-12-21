@@ -11,14 +11,66 @@ function setIdentityMode(mode) {
     ? "Enter your mobile number"
     : "Enter your IC number";
   identityInput.autocomplete = isMobile ? "username" : "off";
+  identityInput.inputMode = isMobile ? "numeric" : "text";
+  if (isMobile) {
+    identityInput.setAttribute("data-mobile-number", "");
+    identityInput.setAttribute("pattern", "[0-9]*");
+    identityInput.setAttribute("maxlength", "15");
+  } else {
+    identityInput.removeAttribute("data-mobile-number");
+    identityInput.removeAttribute("pattern");
+    identityInput.removeAttribute("maxlength");
+  }
+  loginCountryCodeWrap.hidden = !isMobile;
   identityHint.textContent = isMobile
     ? "Use the mobile number registered with your institution."
     : "Use the identity card number registered with your institution.";
   identityInput.focus();
 }
+
+// Set the visible calling code and close the custom country code menu.
+function setLoginCountryCode(countryCode) {
+  loginCountryCode.value = countryCode;
+  loginCountryCodeLabel.textContent = countryCode;
+  loginCountryCodeOptions.forEach((countryCodeOption) => {
+    countryCodeOption.setAttribute("aria-selected", String(countryCodeOption.dataset.countryCode === countryCode));
+  });
+  loginCountryCodeMenu.hidden = true;
+  loginCountryCodeButton.setAttribute("aria-expanded", "false");
+}
+
 // Identifier controls switch the field prompt while preserving typed content for convenience.
 mobileOption.addEventListener("click", () => setIdentityMode("mobile"));
 icOption.addEventListener("click", () => setIdentityMode("ic"));
+// Toggle the custom country code menu without invoking a browser-native select box.
+loginCountryCodeButton.addEventListener("click", () => {
+  const isExpanded = loginCountryCodeButton.getAttribute("aria-expanded") === "true";
+  loginCountryCodeMenu.hidden = isExpanded;
+  loginCountryCodeButton.setAttribute("aria-expanded", String(!isExpanded));
+  if (!isExpanded) {
+    const selectedCountryOption = Array.from(loginCountryCodeOptions).find((countryCodeOption) => countryCodeOption.dataset.countryCode === loginCountryCode.value);
+    selectedCountryOption?.focus();
+  }
+});
+// Apply a selected country code and close its custom menu.
+loginCountryCodeOptions.forEach((countryCodeOption) => {
+  countryCodeOption.addEventListener("click", () => setLoginCountryCode(countryCodeOption.dataset.countryCode));
+});
+// Close the country code menu when the user clicks outside it.
+document.addEventListener("click", (event) => {
+  if (!loginCountryCodeWrap.contains(event.target)) {
+    loginCountryCodeMenu.hidden = true;
+    loginCountryCodeButton.setAttribute("aria-expanded", "false");
+  }
+});
+// Close the country code menu from the keyboard.
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !loginCountryCodeMenu.hidden) {
+    loginCountryCodeMenu.hidden = true;
+    loginCountryCodeButton.setAttribute("aria-expanded", "false");
+    loginCountryCodeButton.focus();
+  }
+});
 // Password visibility toggle supports keyboard and touch users with an accessible pressed state.
 togglePassword.addEventListener("click", () => {
   const isVisible = passwordInput.type === "text";
@@ -39,7 +91,9 @@ loginForm.addEventListener("submit", (event) => {
     return;
   }
   const loginPayload = {
-    loginId: identityInput.value.trim(),
+    loginId: mobileOption.classList.contains("isActive")
+      ? `${loginCountryCode.value}${identityInput.value.trim()}`
+      : identityInput.value.trim(),
     loginType: mobileOption.classList.contains("isActive") ? "mobile" : "ic",
     password: passwordInput.value,
     rememberMe: document.getElementById("rememberMe").checked,

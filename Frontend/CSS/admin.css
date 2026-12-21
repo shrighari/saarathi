@@ -338,9 +338,8 @@ svg {
   background: var(--colorSurfaceSoft);
 }
 
-/* Controls the layout and visual presentation of profile avatar and top avatar. */
-.profileAvatar,
-.topAvatar {
+/* Controls the layout and visual presentation of the sidebar profile avatar. */
+.profileAvatar {
   display: grid;
   inline-size: var(--sizeAvatar);
   block-size: var(--sizeAvatar);
@@ -421,10 +420,12 @@ svg {
 /* Controls the layout and visual presentation of top bar end and has notifications. */
 .topBarEnd.hasNotifications {
   display: grid;
-  grid-template-columns: minmax(
+  grid-template-columns:
+    minmax(
       var(--sizeSearchMin),
       min(var(--sizeInputMedium), var(--sizeSearchWide))
-    ) var(--sizeAvatar) var(--sizeAvatar);
+    )
+    var(--sizeAvatar) var(--sizeAvatar);
   align-items: center;
   gap: var(--space3);
 }
@@ -488,12 +489,6 @@ svg {
 .notificationButton svg {
   inline-size: var(--space5);
   block-size: var(--space5);
-}
-
-/* Controls the layout and visual presentation of top avatar. */
-.topAvatar {
-  background: var(--colorBlueSoft);
-  color: var(--colorBlue);
 }
 
 /* Controls the layout and visual presentation of menu button. */
@@ -579,6 +574,67 @@ svg {
   font-size: var(--fontSizeSmall);
   font-weight: var(--fontWeightSemibold);
   cursor: pointer;
+}
+
+/* Styles the close control consistently across student and instructor dialogs. */
+.dialogClose {
+  position: sticky;
+  inset-block-start: var(--space3);
+  z-index: 2;
+  display: grid;
+  inline-size: var(--space8);
+  block-size: var(--space8);
+  flex: 0 0 auto;
+  align-self: flex-end;
+  place-items: center;
+  margin-inline-start: auto;
+  margin-block-end: calc(var(--space8) * -1);
+  border: var(--borderThin) solid var(--colorCloseLine);
+  border-radius: var(--radiusPill);
+  background: var(--colorCloseWash);
+  color: var(--colorCloseAccent);
+  font-size: var(--fontSizeLarge);
+  cursor: pointer;
+  transform-origin: center;
+  transition:
+    transform var(--transitionFast),
+    background-color var(--transitionFast),
+    border-color var(--transitionFast),
+    box-shadow var(--transitionFast);
+}
+
+/* Reserves room for the floating close control in every dialog header. */
+.dialogHeader,
+.instructorDialogHeader,
+.inviteHeader,
+.deleteConfirmHeader,
+.instructorDeleteHeader {
+  padding-inline-end: calc(var(--space8) + var(--space4));
+}
+
+/* Shows the shared close control hover state. */
+.dialogClose:hover {
+  background: var(--colorCloseWashHover);
+  box-shadow: var(--shadowSelected);
+  transform: scale(1.1) rotate(90deg);
+}
+
+/* Presses the floating close control inward while it is activated. */
+.dialogClose:active {
+  transform: scale(0.94);
+}
+
+/* Shows a clear keyboard focus ring around the floating close control. */
+.dialogClose:focus-visible {
+  outline: var(--borderMedium) solid var(--colorBrandDeep);
+  outline-offset: var(--borderThin);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Removes close-control movement for users who request reduced motion. */
+  .dialogClose {
+    transition: none;
+  }
 }
 
 /* Controls the layout and visual presentation of primary action. */
@@ -938,10 +994,9 @@ svg {
 /* Controls the layout and visual presentation of lesson row. */
 .lessonRow {
   display: grid;
-  grid-template-columns: var(--sizeLessonTime) var(--space1) minmax(
-      var(--sizeLessonDetailsMin),
-      1fr
-    ) minmax(var(--sizeLessonInstructorMin), 0.9fr) auto;
+  grid-template-columns:
+    var(--sizeLessonTime) var(--space1) minmax(var(--sizeLessonDetailsMin), 1fr)
+    minmax(var(--sizeLessonInstructorMin), 0.9fr) auto;
   min-block-size: var(--sizeLessonRow);
   align-items: center;
   gap: var(--space3);
@@ -1358,7 +1413,7 @@ svg {
   cursor: pointer;
 }
 
-/* Controls the layout and visual presentation of empty search. */
+/* Styles empty result messages shared by the student and instructor directories. */
 .emptySearch {
   margin: var(--space4);
   color: var(--colorInkMuted);
@@ -1520,11 +1575,6 @@ svg {
     min-inline-size: 9rem;
     padding-inline: var(--space2);
   }
-  /* Controls the layout and visual presentation of top avatar. */
-  .topAvatar {
-    inline-size: var(--space8);
-    block-size: var(--space8);
-  }
   /* Controls the layout and visual presentation of dashboard main. */
   .dashboardMain {
     padding: var(--space6) var(--space4) var(--space4);
@@ -1620,10 +1670,12 @@ svg {
 @media (max-width: 42rem) {
   /* Controls the layout and visual presentation of top bar end and has notifications. */
   .topBarEnd.hasNotifications {
-    grid-template-columns: minmax(
+    grid-template-columns:
+      minmax(
         var(--sizeSearchMobileMin),
         min(var(--sizeSearchMobileMax), var(--sizeSearchMobileWidth))
-      ) var(--space8) var(--space8);
+      )
+      var(--space8) var(--space8);
   }
   /* Controls the layout and visual presentation of top bar end and has notifications. */
   .topBarEnd.hasNotifications .notificationButton {

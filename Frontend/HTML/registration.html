@@ -134,25 +134,28 @@
                   required
               /></label>
               <label class="registrationField" for="adminEmail"
-                ><span class="fieldLabel">Work email <span class="requiredMark" aria-hidden="true">*</span></span
+                ><span class="fieldLabel">Work email (optional)</span
                 ><input
                   id="adminEmail"
                   name="adminEmail"
                   type="email"
                   autocomplete="email"
-                  placeholder="Enter work email address"
-                  required
+                  placeholder="example@mail.com"
               /></label>
               <label class="registrationField" for="adminMobile"
                 ><span class="fieldLabel">Mobile number <span class="requiredMark" aria-hidden="true">*</span></span
-                ><input
+                ><span class="phoneNumberControl"><span class="phoneCountryPrefix"><svg class="phoneCountryIcon" id="adminMobilePrefixIcon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2" /><path d="M10 5h4M11 18h2" /></svg><span class="phoneCountryPrefixText" id="adminMobilePrefixText" hidden></span></span><input class="phoneNumberInput"
                   id="adminMobile"
                   name="adminMobile"
-                  type="tel"
-                  autocomplete="tel"
-                  placeholder="Enter mobile number with country code"
+                  type="text"
+                  inputmode="numeric"
+                  pattern="[0-9]*"
+                  maxlength="15"
+                  autocomplete="tel-national"
+                  placeholder="Enter mobile number"
+                  data-mobile-number
                   required
-              /></label>
+              /></span></label>
               <label class="registrationField" for="adminPassword"
                 ><span class="fieldLabel">Create password <span class="requiredMark" aria-hidden="true">*</span></span
                 ><input
@@ -299,6 +302,8 @@
       </section>
     </main>
     <script src="../JavaScript/variables.js" defer></script>
+    <script src="../JavaScript/customDropdowns.js" defer></script>
+    <script src="../JavaScript/inputValidation.js" defer></script>
     <script src="../JavaScript/registration.js" defer></script>
   </body>
 </html>

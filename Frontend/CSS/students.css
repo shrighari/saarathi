@@ -181,7 +181,7 @@
 .studentDialog {
   box-sizing: border-box;
   inline-size: min(
-    var(--sizeDashboardContent),
+    var(--sizeInstructorDialog),
     calc(var(--sizeFull) - var(--space8))
   );
   max-block-size: calc(var(--sizeViewport) - var(--space8));
@@ -198,178 +198,6 @@
 .studentDialog::backdrop {
   background: var(--colorInk06);
   backdrop-filter: blur(var(--space1));
-}
-
-/* Controls the layout and visual presentation of student invite dialog. */
-.studentInviteDialog {
-  box-sizing: border-box;
-  inline-size: min(
-    var(--sizeContentMax),
-    calc(var(--sizeFull) - var(--space8))
-  );
-  max-block-size: calc(var(--sizeViewport) - var(--space8));
-  overflow: auto;
-  padding: var(--space6);
-  border: var(--borderThin) solid var(--colorLine);
-  border-radius: var(--radiusCard);
-  background: var(--colorPanel);
-  color: var(--colorInk);
-  box-shadow: var(--shadowCard);
-}
-
-/* Styles the backdrop behind student invite dialog. */
-.studentInviteDialog::backdrop {
-  background: var(--colorInk06);
-  backdrop-filter: blur(var(--space1));
-}
-
-/* Controls the layout and visual presentation of student invite panel. */
-.studentInvitePanel {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space5);
-}
-
-/* Controls the layout and visual presentation of invite header. */
-.inviteHeader {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--space4);
-}
-
-/* Controls the layout and visual presentation of invite header. */
-.inviteHeader h2 {
-  margin: var(--space2) var(--space0);
-  font-family: var(--fontFamilyDisplay);
-  font-size: var(--fontSizeSection);
-  font-weight: var(--fontWeightSemibold);
-  letter-spacing: -0.035em;
-}
-
-/* Controls the layout and visual presentation of invite header. */
-.inviteHeader p:last-child {
-  margin: var(--space0);
-  color: var(--colorInkMuted);
-  font-size: var(--fontSizeSmall);
-}
-
-/* Controls the layout and visual presentation of invite content. */
-.inviteContent {
-  display: grid;
-  grid-template-columns: auto minmax(var(--space0), 1fr);
-  align-items: center;
-  gap: var(--space5);
-}
-
-/* Controls the layout and visual presentation of invite qr frame. */
-.inviteQrFrame {
-  display: grid;
-  inline-size: var(--sizeStudentQr);
-  block-size: var(--sizeStudentQr);
-  place-items: center;
-  padding: var(--space3);
-  border: var(--borderThin) solid var(--colorLineSoft);
-  border-radius: var(--radiusMedium);
-  background: var(--colorPanel);
-}
-
-/* Controls the layout and visual presentation of invite qr frame. */
-.inviteQrFrame img,
-.inviteQrFrame canvas {
-  display: block;
-  max-inline-size: var(--sizeFull);
-  max-block-size: var(--sizeFull);
-}
-
-/* Controls the layout and visual presentation of invite share panel. */
-.inviteSharePanel {
-  display: flex;
-  min-inline-size: var(--space0);
-  flex-direction: column;
-  gap: var(--space3);
-}
-
-/* Controls the layout and visual presentation of invite link control. */
-.inviteLinkControl {
-  display: flex;
-  gap: var(--space2);
-}
-
-/* Controls the layout and visual presentation of invite link control. */
-.inviteLinkControl input {
-  box-sizing: border-box;
-  min-inline-size: var(--space0);
-  flex: 1;
-  padding: var(--space3);
-  border: var(--borderThin) solid var(--colorLineStrong);
-  border-radius: var(--radiusSmall);
-  background: var(--colorSurfaceSoft);
-  color: var(--colorInk);
-  font-size: var(--fontSizeTiny);
-}
-
-/* Controls the layout and visual presentation of invite link control and secondary action. */
-.inviteLinkControl .secondaryAction {
-  flex: 0 0 auto;
-  padding-inline: var(--space3);
-}
-
-/* Controls the layout and visual presentation of invite share copy. */
-.inviteShareCopy {
-  margin: var(--space0);
-  color: var(--colorInkMuted);
-  font-size: var(--fontSizeTiny);
-}
-
-/* Controls the layout and visual presentation of invite copy feedback. */
-.inviteCopyFeedback { min-block-size: var(--space4); margin: var(--space0); color: var(--colorSuccess); font-size: var(--fontSizeTiny); }
-
-/* Controls the layout and visual presentation of invite share actions. */
-.inviteShareActions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space2);
-}
-
-/* Controls the layout and visual presentation of share action. */
-.shareAction {
-  display: inline-flex;
-  min-block-size: var(--space10);
-  align-items: center;
-  justify-content: center;
-  padding-inline: var(--space3);
-  border: var(--borderThin) solid var(--colorLine);
-  border-radius: var(--radiusSmall);
-  background: var(--colorPanel);
-  color: var(--colorInk);
-  font-size: var(--fontSizeTiny);
-  font-weight: var(--fontWeightSemibold);
-  text-decoration: none;
-}
-
-/* Shows hover feedback on share action. */
-.shareAction:hover {
-  border-color: var(--colorBrand);
-  background: var(--colorBrandWash);
-}
-
-/* Controls the layout and visual presentation of share whatsapp. */
-.shareWhatsapp {
-  border-color: var(--colorSuccess);
-  background: var(--colorSuccess);
-  color: var(--colorWhite);
-}
-
-/* Shows hover feedback on share whatsapp. */
-.shareWhatsapp:hover {
-  border-color: var(--colorSuccess);
-  background: var(--colorSuccess);
-}
-
-/* Controls the layout and visual presentation of invite actions. */
-.inviteActions {
-  padding-block-start: var(--space3);
 }
 
 /* Controls the layout and visual presentation of student form. */
@@ -411,91 +239,9 @@
   margin-inline-start: auto;
 }
 
-/* Controls the layout and visual presentation of student photo picker. */
-.studentPhotoPicker {
-  position: relative;
-  display: grid;
-  inline-size: var(--sizeStudentPhoto);
-  block-size: var(--sizeStudentPhoto);
-  flex: 0 0 auto;
-  place-items: center;
-  overflow: hidden;
-  border: var(--borderThin) dashed var(--colorLineStrong);
-  border-radius: var(--radiusMedium);
-  background: var(--colorSurfaceSoft);
-  color: var(--colorBlue);
-  cursor: pointer;
-}
-
-/* Highlights student photo picker when one of its controls has focus. */
-.studentPhotoPicker:hover,
-.studentPhotoPicker:focus-within {
-  border-color: var(--colorBrandDeep);
-  background: var(--colorBrandWash);
-}
-
-/* Controls the layout and visual presentation of student photo picker. */
-.studentPhotoPicker img {
-  display: block;
-  inline-size: var(--sizeFull);
-  block-size: var(--sizeFull);
-  object-fit: cover;
-}
-
-/* Hides student photo picker when its hidden attribute is set. */
-.studentPhotoPicker img[hidden] {
-  display: none;
-}
-
-/* Controls the layout and visual presentation of student photo placeholder. */
-.studentPhotoPlaceholder {
-  display: grid;
-  justify-items: center;
-  gap: var(--space1);
-  color: var(--colorBlue);
-  font-size: var(--fontSizeMicro);
-  font-weight: var(--fontWeightMedium);
-}
-
-/* Hides student photo placeholder when its hidden attribute is set. */
-.studentPhotoPlaceholder[hidden] {
-  display: none;
-}
-
-/* Controls the layout and visual presentation of student photo placeholder. */
-.studentPhotoPlaceholder svg {
-  inline-size: var(--sizeStudentPhotoIcon);
-  block-size: var(--sizeStudentPhotoIcon);
-  fill: none;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: var(--iconStrokeWidth);
-}
-
 /* Controls the layout and visual presentation of student status field. */
 .studentStatusField {
   inline-size: var(--sizeStudentStatus);
-}
-
-/* Controls the layout and visual presentation of dialog close. */
-.dialogClose {
-  display: grid;
-  inline-size: var(--space8);
-  block-size: var(--space8);
-  flex: 0 0 auto;
-  place-items: center;
-  border: var(--borderThin) solid var(--colorCloseLine);
-  border-radius: var(--radiusPill);
-  background: var(--colorCloseWash);
-  color: var(--colorCloseAccent);
-  font-size: var(--fontSizeLarge);
-  cursor: pointer;
-}
-
-/* Shows hover feedback on dialog close. */
-.dialogClose:hover {
-  background: var(--colorCloseWashHover);
 }
 
 /* Controls the layout and visual presentation of student form section. */
@@ -588,6 +334,13 @@
   font: inherit;
   font-size: var(--fontSizeSmall);
   font-weight: var(--fontWeightRegular);
+}
+
+/* Matches the student mobile control height to other student form fields. */
+.studentField .phoneNumberControl,
+.studentField .phoneCountryPrefix,
+.studentField .phoneNumberControl .phoneNumberInput {
+  min-block-size: var(--space10);
 }
 
 /* Controls the layout and visual presentation of student select control. */
@@ -755,12 +508,6 @@
     max-block-size: calc(var(--sizeViewport) - var(--space4));
     padding: var(--space4);
   }
-  /* Controls the layout and visual presentation of student invite dialog. */
-  .studentInviteDialog {
-    inline-size: calc(var(--sizeFull) - var(--space4));
-    max-block-size: calc(var(--sizeViewport) - var(--space4));
-    padding: var(--space4);
-  }
   /* Controls the layout and visual presentation of dialog header. */
   .dialogHeader {
     flex-wrap: wrap;
@@ -797,33 +544,6 @@
   .studentStatusField {
     flex: 1;
   }
-  /* Controls the layout and visual presentation of invite content. */
-  .inviteContent {
-    grid-template-columns: 1fr;
-    justify-items: center;
-  }
-  /* Controls the layout and visual presentation of invite share panel. */
-  .inviteSharePanel {
-    inline-size: var(--sizeFull);
-  }
-  /* Controls the layout and visual presentation of invite link control. */
-  .inviteLinkControl {
-    flex-direction: column;
-  }
-  /* Controls the layout and visual presentation of invite link control and secondary action. */
-  .inviteLinkControl .secondaryAction {
-    inline-size: var(--sizeFull);
-  }
-  /* Controls the layout and visual presentation of invite share actions. */
-  .inviteShareActions {
-    display: grid;
-    grid-template-columns: 1fr;
-  }
-  /* Controls the layout and visual presentation of share action. */
-  .shareAction {
-    inline-size: var(--sizeFull);
-    box-sizing: border-box;
-  }
   /* Controls the layout and visual presentation of field wide. */
   .fieldWide {
     grid-column: auto;
@@ -839,89 +559,266 @@
 }
 
 /* Hold-to-delete requires an intentional press and leaves a short undo window before removal is final. */
-.studentRowActions { display: flex; align-items: center; justify-content: flex-end; gap: var(--space2); }
+.studentRowActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space2);
+}
 
 /* Controls the layout and visual presentation of delete student button. */
-.deleteStudentButton { position: relative; isolation: isolate; display: inline-flex; min-block-size: var(--space8); align-items: center; justify-content: center; gap: var(--space1); overflow: hidden; padding-inline: var(--space2); border: var(--borderThin) solid var(--colorCloseLine); border-radius: var(--radiusSmall); background: var(--colorCloseWash); color: var(--colorCloseAccent); font-size: var(--fontSizeTiny); font-weight: var(--fontWeightSemibold); cursor: pointer; touch-action: none; user-select: none; }
+.deleteStudentButton {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  min-block-size: var(--space8);
+  align-items: center;
+  justify-content: center;
+  gap: var(--space1);
+  overflow: hidden;
+  padding-inline: var(--space2);
+  border: var(--borderThin) solid var(--colorCloseLine);
+  border-radius: var(--radiusSmall);
+  background: var(--colorCloseWash);
+  color: var(--colorCloseAccent);
+  font-size: var(--fontSizeTiny);
+  font-weight: var(--fontWeightSemibold);
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
 
 /* Adds a decorative or layered element for delete student button. */
-.deleteStudentButton::before { position: absolute; z-index: 0; inset: var(--borderThin); border-radius: inherit; background: var(--colorCloseAccent); content: ""; pointer-events: none; transform: scaleX(0); transform-origin: left center; }
+.deleteStudentButton::before {
+  position: absolute;
+  z-index: 0;
+  inset: var(--borderThin);
+  border-radius: inherit;
+  background: var(--colorCloseAccent);
+  content: "";
+  pointer-events: none;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
 
 /* Controls the layout and visual presentation of delete student button and is holding. */
-.deleteStudentButton.isHolding { color: var(--colorWhite); }
+.deleteStudentButton.isHolding {
+  color: var(--colorWhite);
+}
 
 /* Adds a decorative or layered element for delete student button and is holding. */
-.deleteStudentButton.isHolding::before { animation: studentDeleteHoldFill var(--durationStudentDeleteHold) linear forwards; }
+.deleteStudentButton.isHolding::before {
+  animation: studentDeleteHoldFill var(--durationStudentDeleteHold) linear
+    forwards;
+}
 
 /* Controls the layout and visual presentation of delete student button. */
-.deleteStudentButton > svg, .deleteStudentButton > [data-delete-label] { position: relative; z-index: 1; }
+.deleteStudentButton > svg,
+.deleteStudentButton > [data-delete-label] {
+  position: relative;
+  z-index: 1;
+}
 
 /* Controls the layout and visual presentation of delete student button. */
-.deleteStudentButton svg { inline-size: var(--space4); block-size: var(--space4); }
+.deleteStudentButton svg {
+  inline-size: var(--space4);
+  block-size: var(--space4);
+}
 
 /* Shows hover feedback on delete student button and is holding. */
-.deleteStudentButton:hover, .deleteStudentButton.isHolding { border-color: var(--colorCloseAccent); background: var(--colorCloseWashHover); }
+.deleteStudentButton:hover,
+.deleteStudentButton.isHolding {
+  border-color: var(--colorCloseAccent);
+  background: var(--colorCloseWashHover);
+}
 @keyframes studentDeleteHoldFill {
-/* Defines the to keyframe for the current animation. */
-to { transform: scaleX(1); } }
+  /* Defines the to keyframe for the current animation. */
+  to {
+    transform: scaleX(1);
+  }
+}
 
 /* Controls the layout and visual presentation of delete confirm dialog. */
-.deleteConfirmDialog { box-sizing: border-box; inline-size: min(var(--sizeContentMax), calc(var(--sizeFull) - var(--space8))); max-block-size: calc(var(--sizeViewport) - var(--space8)); overflow: auto; padding: var(--space6); border: var(--borderThin) solid var(--colorLine); border-radius: var(--radiusCard); background: var(--colorPanel); color: var(--colorInk); box-shadow: var(--shadowCard); }
+.deleteConfirmDialog {
+  box-sizing: border-box;
+  inline-size: min(
+    var(--sizeContentMax),
+    calc(var(--sizeFull) - var(--space8))
+  );
+  max-block-size: calc(var(--sizeViewport) - var(--space8));
+  overflow: auto;
+  padding: var(--space6);
+  border: var(--borderThin) solid var(--colorLine);
+  border-radius: var(--radiusCard);
+  background: var(--colorPanel);
+  color: var(--colorInk);
+  box-shadow: var(--shadowCard);
+}
 
 /* Styles the backdrop behind delete confirm dialog. */
-.deleteConfirmDialog::backdrop { background: var(--colorInk06); backdrop-filter: blur(var(--space1)); }
+.deleteConfirmDialog::backdrop {
+  background: var(--colorInk06);
+  backdrop-filter: blur(var(--space1));
+}
 
 /* Controls the layout and visual presentation of delete confirm panel. */
-.deleteConfirmPanel { display: flex; flex-direction: column; gap: var(--space4); }
+.deleteConfirmPanel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space4);
+}
 
 /* Controls the layout and visual presentation of delete confirm header. */
-.deleteConfirmHeader { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space4); }
+.deleteConfirmHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space4);
+}
 
 /* Controls the layout and visual presentation of delete confirm header. */
-.deleteConfirmHeader h2 { margin: var(--space2) var(--space0); font-family: var(--fontFamilyDisplay); font-size: var(--fontSizeSection); font-weight: var(--fontWeightSemibold); }
+.deleteConfirmHeader h2 {
+  margin: var(--space2) var(--space0);
+  font-family: var(--fontFamilyDisplay);
+  font-size: var(--fontSizeSection);
+  font-weight: var(--fontWeightSemibold);
+}
 
 /* Controls the layout and visual presentation of delete confirm header. */
-.deleteConfirmHeader p:last-child { margin: var(--space0); color: var(--colorInkMuted); font-size: var(--fontSizeSmall); }
+.deleteConfirmHeader p:last-child {
+  margin: var(--space0);
+  color: var(--colorInkMuted);
+  font-size: var(--fontSizeSmall);
+}
 
 /* Controls the layout and visual presentation of delete student details. */
-.deleteStudentDetails { display: grid; gap: var(--space2); margin: var(--space0); padding: var(--space4); border: var(--borderThin) solid var(--colorLineSoft); border-radius: var(--radiusMedium); background: var(--colorSurfaceSoft); }
+.deleteStudentDetails {
+  display: grid;
+  gap: var(--space2);
+  margin: var(--space0);
+  padding: var(--space4);
+  border: var(--borderThin) solid var(--colorLineSoft);
+  border-radius: var(--radiusMedium);
+  background: var(--colorSurfaceSoft);
+}
 
 /* Controls the layout and visual presentation of delete student details. */
-.deleteStudentDetails > div { display: grid; grid-template-columns: minmax(var(--sizeStudentSalutation), var(--ratioStudentDeleteLabel)) minmax(var(--space0), var(--ratioStudentDeleteValue)); gap: var(--space3); padding-block: var(--space1); }
+.deleteStudentDetails > div {
+  display: grid;
+  grid-template-columns:
+    minmax(var(--sizeStudentSalutation), var(--ratioStudentDeleteLabel))
+    minmax(var(--space0), var(--ratioStudentDeleteValue));
+  gap: var(--space3);
+  padding-block: var(--space1);
+}
 
 /* Controls the layout and visual presentation of delete student details. */
-.deleteStudentDetails dt { color: var(--colorInkMuted); font-size: var(--fontSizeTiny); }
+.deleteStudentDetails dt {
+  color: var(--colorInkMuted);
+  font-size: var(--fontSizeTiny);
+}
 
 /* Controls the layout and visual presentation of delete student details. */
-.deleteStudentDetails dd { margin: var(--space0); color: var(--colorInk); font-size: var(--fontSizeTiny); font-weight: var(--fontWeightSemibold); overflow-wrap: anywhere; }
+.deleteStudentDetails dd {
+  margin: var(--space0);
+  color: var(--colorInk);
+  font-size: var(--fontSizeTiny);
+  font-weight: var(--fontWeightSemibold);
+  overflow-wrap: anywhere;
+}
 
 /* Controls the layout and visual presentation of delete confirm note. */
-.deleteConfirmNote { margin: var(--space0); color: var(--colorInkMuted); font-size: var(--fontSizeTiny); }
+.deleteConfirmNote {
+  margin: var(--space0);
+  color: var(--colorInkMuted);
+  font-size: var(--fontSizeTiny);
+}
 
 /* Controls the layout and visual presentation of delete confirm actions. */
-.deleteConfirmActions { align-items: center; }
+.deleteConfirmActions {
+  align-items: center;
+}
 
 /* Controls the layout and visual presentation of delete confirm button. */
-.deleteConfirmButton { min-block-size: var(--space10); padding-inline: var(--space4); border: var(--borderThin) solid var(--colorCloseAccent); border-radius: var(--radiusSmall); background: var(--colorCloseAccent); color: var(--colorWhite); font-size: var(--fontSizeSmall); font-weight: var(--fontWeightSemibold); cursor: pointer; }
+.deleteConfirmButton {
+  min-block-size: var(--space10);
+  padding-inline: var(--space4);
+  border: var(--borderThin) solid var(--colorCloseAccent);
+  border-radius: var(--radiusSmall);
+  background: var(--colorCloseAccent);
+  color: var(--colorWhite);
+  font-size: var(--fontSizeSmall);
+  font-weight: var(--fontWeightSemibold);
+  cursor: pointer;
+}
 
 /* Shows hover feedback on delete confirm button. */
-.deleteConfirmButton:hover { background: var(--colorDanger); }
+.deleteConfirmButton:hover {
+  background: var(--colorDanger);
+}
 
 /* Controls the layout and visual presentation of delete undo toast. */
-.deleteUndoToast { position: fixed; z-index: 12; inset-inline-start: var(--space4); inset-inline-end: var(--space4); inset-block-end: var(--space6); display: flex; inline-size: max-content; max-inline-size: calc(var(--sizeFull) - var(--space8)); align-items: center; justify-content: space-between; gap: var(--space4); margin-inline: auto; padding: var(--space3) var(--space4); border: var(--borderThin) solid var(--colorNightSoft); border-radius: var(--radiusPill); background: var(--colorNight); color: var(--colorWhite); box-shadow: var(--shadowCard); font-size: var(--fontSizeSmall); }
+.deleteUndoToast {
+  position: fixed;
+  z-index: 12;
+  inset-inline-start: var(--space4);
+  inset-inline-end: var(--space4);
+  inset-block-end: var(--space6);
+  display: flex;
+  inline-size: max-content;
+  max-inline-size: calc(var(--sizeFull) - var(--space8));
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space4);
+  margin-inline: auto;
+  padding: var(--space3) var(--space4);
+  border: var(--borderThin) solid var(--colorNightSoft);
+  border-radius: var(--radiusPill);
+  background: var(--colorNight);
+  color: var(--colorWhite);
+  box-shadow: var(--shadowCard);
+  font-size: var(--fontSizeSmall);
+}
 
 /* Hides delete undo toast when its hidden attribute is set. */
-.deleteUndoToast[hidden] { display: none; }
+.deleteUndoToast[hidden] {
+  display: none;
+}
 
 /* Controls the layout and visual presentation of delete undo toast. */
-.deleteUndoToast button { flex: 0 0 auto; padding: var(--space2) var(--space3); border: 0; border-radius: var(--radiusPill); background: var(--colorBrand); color: var(--colorInk); font-size: var(--fontSizeTiny); font-weight: var(--fontWeightBold); cursor: pointer; }
+.deleteUndoToast button {
+  flex: 0 0 auto;
+  padding: var(--space2) var(--space3);
+  border: 0;
+  border-radius: var(--radiusPill);
+  background: var(--colorBrand);
+  color: var(--colorInk);
+  font-size: var(--fontSizeTiny);
+  font-weight: var(--fontWeightBold);
+  cursor: pointer;
+}
 @media (max-width: 52rem) {
-/* Controls the layout and visual presentation of delete confirm dialog. */
-.deleteConfirmDialog { inline-size: calc(var(--sizeFull) - var(--space4)); max-block-size: calc(var(--sizeViewport) - var(--space4)); padding: var(--space4); } }
+  /* Controls the layout and visual presentation of delete confirm dialog. */
+  .deleteConfirmDialog {
+    inline-size: calc(var(--sizeFull) - var(--space4));
+    max-block-size: calc(var(--sizeViewport) - var(--space4));
+    padding: var(--space4);
+  }
+}
 @media (max-width: 36rem) {
-/* Controls the layout and visual presentation of delete student details. */
-.deleteStudentDetails > div { grid-template-columns: 1fr; gap: var(--space1); }
-/* Controls the layout and visual presentation of student row actions. */
-.studentRowActions { flex-direction: column; }
-/* Controls the layout and visual presentation of delete undo toast. */
-.deleteUndoToast { inline-size: calc(var(--sizeFull) - var(--space8)); max-inline-size: none; border-radius: var(--radiusMedium); } }
+  /* Controls the layout and visual presentation of delete student details. */
+  .deleteStudentDetails > div {
+    grid-template-columns: 1fr;
+    gap: var(--space1);
+  }
+  /* Controls the layout and visual presentation of student row actions. */
+  .studentRowActions {
+    flex-direction: column;
+  }
+  /* Controls the layout and visual presentation of delete undo toast. */
+  .deleteUndoToast {
+    inline-size: calc(var(--sizeFull) - var(--space8));
+    max-inline-size: none;
+    border-radius: var(--radiusMedium);
+  }
+}

@@ -13,9 +13,11 @@
     <link rel="stylesheet" href="../CSS/root.css" />
     <link rel="stylesheet" href="../CSS/admin.css" />
     <link rel="stylesheet" href="../CSS/students.css" />
+    <link rel="stylesheet" href="../CSS/invites.css" />
+    <link rel="stylesheet" href="../CSS/workspace.css" />
   </head>
-  <!-- <body data-institution-country="Sri Lanka"> -->
-  <body data-institution-country="India">
+  <body data-institution-country="Sri Lanka">
+    <!-- <body data-institution-country="India"> -->
     <!-- BACKEND HANDOFF: set data-institution-country from the authenticated admin's selected institution record before loading student fields. -->
     <!-- Student workspace: keep student records, status, and school allocations in one responsive admin view. -->
     <div class="appShell">
@@ -163,14 +165,12 @@
                 placeholder="Search students"
                 autocomplete="off"
             /></label>
-            <span class="topAvatar">AD</span>
           </div>
         </header>
         <!-- BACKEND HANDOFF: load GET /api/students?search=&status= within the authenticated institution scope; do not trust a client-supplied institution ID. -->
         <main class="dashboardMain studentsMain">
           <section class="studentsHeader">
             <div>
-              <p class="pageEyebrow">SCHOOL RECORDS</p>
               <h1>Students</h1>
               <p class="welcomeCopy">
                 Manage student profiles, learning status, and school
@@ -183,6 +183,12 @@
               >Add student
             </button>
           </section>
+          <!-- Student summary cards mirror the instructor workspace and refresh with directory changes. -->
+          <section
+            class="workspaceMetrics studentSummaryMetrics"
+            id="studentSummaryMetrics"
+            aria-label="Student summary"
+          ></section>
           <section
             class="surfaceCard studentWorkspace"
             aria-labelledby="studentListTitle"
@@ -264,6 +270,14 @@
       id="studentDialog"
       aria-labelledby="studentDialogTitle"
     >
+      <button
+        class="dialogClose"
+        id="closeStudentDialog"
+        type="button"
+        aria-label="Close form"
+      >
+        ×
+      </button>
       <form class="studentForm" id="studentForm">
         <header class="dialogHeader">
           <div>
@@ -273,7 +287,7 @@
           </div>
           <div class="studentHeaderTools">
             <label
-              class="studentPhotoPicker"
+              class="profilePhotoPicker"
               for="studentPhotoInput"
               title="Add or change student photo"
             >
@@ -283,7 +297,7 @@
                 hidden
               />
               <span
-                class="studentPhotoPlaceholder"
+                class="profilePhotoPlaceholder"
                 id="studentPhotoPlaceholder"
                 aria-hidden="true"
               >
@@ -313,14 +327,6 @@
                     <path d="m7 10 5 5 5-5" /></svg></span></span
             ></label>
           </div>
-          <button
-            class="dialogClose"
-            id="closeStudentDialog"
-            type="button"
-            aria-label="Close form"
-          >
-            ×
-          </button>
         </header>
         <fieldset class="studentFormSection">
           <legend>Personal details</legend>
@@ -447,10 +453,6 @@
             ><input id="studentNationalId" required
           /></label>
           <label class="studentField"
-            ><span>Academy admission number <i>*</i></span
-            ><input id="studentAdmissionNumber" required
-          /></label>
-          <label class="studentField"
             ><span>L plate / learner licence number <i>*</i></span
             ><input id="studentLearnerLicence" required
           /></label>
@@ -476,10 +478,22 @@
                 ><svg viewBox="0 0 24 24">
                   <path d="m7 10 5 5 5-5" /></svg></span></span
           ></label>
-          <label class="studentField"
+          <label class="studentField" for="studentMobile"
             ><span>Mobile number</span
-            ><input id="studentMobile" type="tel" autocomplete="tel"
-          /></label>
+            ><span class="phoneNumberControl"
+              ><span class="phoneCountryPrefix" id="studentMobilePrefix"
+                >+91</span
+              ><input
+                class="phoneNumberInput"
+                id="studentMobile"
+                type="text"
+                inputmode="numeric"
+                pattern="[0-9]*"
+                maxlength="15"
+                autocomplete="tel-national"
+                placeholder="Enter mobile number"
+                data-mobile-number /></span
+          ></label>
         </fieldset>
         <fieldset class="studentFormSection">
           <legend>Training allocation</legend>
@@ -570,35 +584,97 @@
       </form>
     </dialog>
     <!-- BACKEND HANDOFF: request a one-time student invitation token and mobile-app URL after POST /api/students succeeds. -->
-    <dialog class="studentInviteDialog" id="studentInviteDialog" aria-labelledby="studentInviteTitle">
-      <div class="studentInvitePanel">
+    <dialog
+      class="appInviteDialog"
+      id="studentInviteDialog"
+      aria-labelledby="studentInviteTitle"
+    >
+      <button
+        class="dialogClose"
+        id="closeStudentInvite"
+        type="button"
+        aria-label="Close student invitation"
+      >
+        ×
+      </button>
+      <div class="invitePanel">
         <header class="inviteHeader">
           <div>
             <p class="pageEyebrow">STUDENT ACCESS</p>
             <h2 id="studentInviteTitle">Share student app access</h2>
-            <p id="studentInviteDescription">Send this link to the student or let them scan the code.</p>
+            <p id="studentInviteDescription">
+              Send this link to the student or let them scan the code.
+            </p>
           </div>
-          <button class="dialogClose" id="closeStudentInvite" type="button" aria-label="Close student invitation">×</button>
         </header>
         <div class="inviteContent">
-          <div class="inviteQrFrame" id="studentInviteQr" aria-label="QR code for the student app link"></div>
+          <div
+            class="inviteQrFrame"
+            id="studentInviteQr"
+            aria-label="QR code for the student app link"
+          ></div>
           <div class="inviteSharePanel">
-            <div class="studentField"><span><label for="studentInviteLink">Student app link</label></span>
-              <span class="inviteLinkControl"><input id="studentInviteLink" type="url" readonly /><button class="secondaryAction" id="copyStudentInvite" type="button">Copy link</button></span>
+            <div class="studentField">
+              <span
+                ><label for="studentInviteLink">Student app link</label></span
+              >
+              <span class="inviteLinkControl"
+                ><input id="studentInviteLink" type="url" readonly /><button
+                  class="secondaryAction"
+                  id="copyStudentInvite"
+                  type="button"
+                >
+                  Copy link
+                </button></span
+              >
             </div>
-            <p class="inviteCopyFeedback" id="inviteCopyFeedback" role="status" aria-live="polite"></p>
-            <p class="inviteShareCopy">Choose how you would like to share the link.</p>
+            <p
+              class="inviteCopyFeedback"
+              id="inviteCopyFeedback"
+              role="status"
+              aria-live="polite"
+            ></p>
+            <p class="inviteShareCopy">
+              Choose how you would like to share the link.
+            </p>
             <div class="inviteShareActions">
-              <a class="shareAction shareWhatsapp" id="shareStudentWhatsapp" href="#whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-              <a class="shareAction" id="shareStudentEmail" href="mailto:">Email</a>
-              <a class="shareAction" id="shareStudentMessage" href="sms:">Text message</a>
+              <a
+                class="shareAction shareWhatsapp"
+                id="shareStudentWhatsapp"
+                href="#whatsapp"
+                target="_blank"
+                rel="noopener noreferrer"
+                >WhatsApp</a
+              >
+              <a class="shareAction" id="shareStudentEmail" href="mailto:"
+                >Email</a
+              >
+              <a class="shareAction" id="shareStudentMessage" href="sms:"
+                >Text message</a
+              >
             </div>
           </div>
         </div>
-        <footer class="dialogActions inviteActions"><button class="primaryAction" id="finishStudentInvite" type="button">Done</button></footer>
+        <footer class="dialogActions inviteActions">
+          <button class="primaryAction" id="finishStudentInvite" type="button">
+            Done
+          </button>
+        </footer>
       </div>
     </dialog>
-    <dialog class="deleteConfirmDialog" id="deleteConfirmDialog" aria-labelledby="deleteConfirmTitle">
+    <dialog
+      class="deleteConfirmDialog"
+      id="deleteConfirmDialog"
+      aria-labelledby="deleteConfirmTitle"
+    >
+      <button
+        class="dialogClose"
+        id="closeDeleteConfirm"
+        type="button"
+        aria-label="Close delete confirmation"
+      >
+        ×
+      </button>
       <section class="deleteConfirmPanel">
         <header class="deleteConfirmHeader">
           <div>
@@ -606,23 +682,57 @@
             <h2 id="deleteConfirmTitle">Delete this student?</h2>
             <p>Confirm the student record before proceeding.</p>
           </div>
-          <button class="dialogClose" id="closeDeleteConfirm" type="button" aria-label="Close delete confirmation">×</button>
         </header>
         <dl class="deleteStudentDetails">
-          <div><dt>Student</dt><dd id="deleteStudentName"></dd></div>
-          <div><dt>Admission number</dt><dd id="deleteStudentAdmission"></dd></div>
-          <div><dt>Learning modules</dt><dd id="deleteStudentModules"></dd></div>
-          <div><dt>Instructor allocation</dt><dd id="deleteStudentInstructors"></dd></div>
-          <div><dt>Status</dt><dd id="deleteStudentStatus"></dd></div>
+          <div>
+            <dt>Student</dt>
+            <dd id="deleteStudentName"></dd>
+          </div>
+          <div>
+            <dt>Admission number</dt>
+            <dd id="deleteStudentAdmission"></dd>
+          </div>
+          <div>
+            <dt>Learning modules</dt>
+            <dd id="deleteStudentModules"></dd>
+          </div>
+          <div>
+            <dt>Instructor allocation</dt>
+            <dd id="deleteStudentInstructors"></dd>
+          </div>
+          <div>
+            <dt>Status</dt>
+            <dd id="deleteStudentStatus"></dd>
+          </div>
         </dl>
-        <p class="deleteConfirmNote">You can undo the deletion for 5 seconds after confirming.</p>
+        <p class="deleteConfirmNote">
+          You can undo the deletion for 5 seconds after confirming.
+        </p>
         <footer class="dialogActions deleteConfirmActions">
-          <button class="secondaryAction" id="cancelDeleteStudent" type="button">Cancel</button>
-          <button class="deleteConfirmButton" id="confirmDeleteStudent" type="button">Delete student</button>
+          <button
+            class="secondaryAction"
+            id="cancelDeleteStudent"
+            type="button"
+          >
+            Cancel
+          </button>
+          <button
+            class="deleteConfirmButton"
+            id="confirmDeleteStudent"
+            type="button"
+          >
+            Delete student
+          </button>
         </footer>
       </section>
     </dialog>
-    <div class="deleteUndoToast" id="deleteUndoToast" role="status" aria-live="polite" hidden>
+    <div
+      class="deleteUndoToast"
+      id="deleteUndoToast"
+      role="status"
+      aria-live="polite"
+      hidden
+    >
       <span id="deleteUndoMessage"></span>
       <button id="undoDeleteStudent" type="button">Undo (5s)</button>
     </div>
@@ -633,6 +743,8 @@
       aria-live="polite"
     ></div>
     <script src="../JavaScript/variables.js" defer></script>
+    <script src="../JavaScript/customDropdowns.js" defer></script>
+    <script src="../JavaScript/inputValidation.js" defer></script>
     <script src="../JavaScript/qrcode.min.js" defer></script>
     <script src="../JavaScript/students.js" defer></script>
   </body>

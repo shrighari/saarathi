@@ -3,6 +3,11 @@
 // Rebuild the region list whenever the country changes and initialize it for browser autofill.
 function updateInstitutionRegions() {
   const country = institutionCountry.value;
+  const callingCode = countryCallingCodeByCountry[country] || "";
+  adminMobilePrefixIcon.hidden = Boolean(callingCode);
+  adminMobilePrefixText.hidden = !callingCode;
+  adminMobilePrefixText.textContent = callingCode;
+  adminMobile.disabled = !callingCode;
   const regions = registrationRegionsByCountry[country] || [];
   const isIndia = country === "India";
   regionLabel.textContent = isIndia ? "State / Union territory" : "Province";
@@ -11,7 +16,9 @@ function updateInstitutionRegions() {
   placeholderOption.value = "";
   placeholderOption.disabled = true;
   placeholderOption.selected = true;
-  placeholderOption.textContent = country ? "Select a region" : "Select a country first";
+  placeholderOption.textContent = country
+    ? "Select a region"
+    : "Select a country first";
   institutionRegion.append(placeholderOption);
   regions.forEach((region) => {
     const regionOption = document.createElement("option");
@@ -66,7 +73,9 @@ registrationForm.addEventListener("submit", (event) => {
     admin: {
       fullName: document.getElementById("adminFullName").value.trim(),
       email: document.getElementById("adminEmail").value.trim(),
-      mobile: document.getElementById("adminMobile").value.trim(),
+      mobile: adminMobile.value.trim()
+        ? `${adminMobilePrefixText.textContent}${adminMobile.value.trim()}`
+        : "",
       password: adminPassword.value,
     },
     termsAccepted: document.getElementById("termsAccepted").checked,
